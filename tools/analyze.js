@@ -80,10 +80,22 @@ function boardSummary(g, side) {
 // ---------------------------------------------------------------- math block
 function mathBlock(r) {
   const m = r.math;
-  const row = (s) => s.rows.map(x => `${x.n}×${x.unit} @${x.value}`).join(" + ") || "—";
   const L = [];
-  L.push(`  - Attacker: ${row(m.attacker)} → expected hits/round = ${m.attacker.rows.map(x => `${x.n}×${x.value}/6`).join(" + ") || 0} = **${f1(m.attacker.expectedHitsPerRound)}**; hit points ${m.attacker.hitPoints}`);
-  L.push(`  - Defender: ${row(m.defender)} → expected hits/round = ${m.defender.rows.map(x => `${x.n}×${x.value}/6`).join(" + ") || 0} = **${f1(m.defender.expectedHitsPerRound)}**; hit points ${m.defender.hitPoints}`);
+  const label = r.sea ? "Sea" : "Land";
+  L.push(`  ${label} battle grid — attack value for the attacker, defense value for the defender (hits on that number or less):`);
+  L.push("");
+  L.push("  | Side | Unit | # | Value each | Total (# × value) | Hits to kill |");
+  L.push("  |---|---|--:|--:|--:|--:|");
+  const rowsOf = (name, s) => {
+    for (const x of s.rows) {
+      L.push(`  | ${name} | ${x.unit} | ${x.n} | ${x.transport ? "—" : x.value} | ${x.transport ? "0" : x.n + " × " + x.value + " = " + x.total} | ${x.transport ? "taken last" : x.hp} |`);
+    }
+    L.push(`  | **${name} total** | | **${s.units}** | | **${s.totalValue}** → ${s.totalValue}/6 = **${f1(s.expectedHitsPerRound)} hits/round** | **${s.hitPoints}** |`);
+  };
+  rowsOf("Attacker", m.attacker);
+  rowsOf("Defender", m.defender);
+  L.push("");
+  L.push(`  - **Strength: ${m.attacker.totalValue} vs ${m.defender.totalValue}** (attacker total vs defender total) · ${f1(m.attacker.expectedHitsPerRound)} vs ${f1(m.defender.expectedHitsPerRound)} hits per round · ${m.attacker.hitPoints} vs ${m.defender.hitPoints} hits to wipe out`);
   if (m.aaShots) L.push(`  - AA fire first: ${m.aaShots} shot(s) at aircraft, hit on a 1 → ${f1(m.aaExpectedHits)} expected planes lost before combat`);
   if (m.bombardment.length) L.push(`  - Shore bombardment (one shot, first round only): ${m.bombardment.map(b => b.unit + " @" + b.value).join(" + ")} → ${f1(m.bombardExpectedHits)} expected hits`);
   if (m.subs && (m.subs.attackerSubs || m.subs.defenderSubs)) {

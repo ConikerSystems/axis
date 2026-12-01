@@ -212,17 +212,25 @@ function battleMath(tpl) {
     const rows = {};
     let exp = 0, hp = 0;
     for (const u of units) {
-      if (UNITS[u.type].transport) { hp += 0; continue; } // never fire; taken only when nothing else is left
+      if (UNITS[u.type].transport) { // never fire; taken only when nothing else is left
+        rows.transport = rows.transport || { unit: "transport", n: 0, value: 0, total: 0, hp: 0, transport: true };
+        rows.transport.n++;
+        continue;
+      }
       let v = attacking ? UNITS[u.type].attack : UNITS[u.type].defense;
-      let tag = u.type;
+      let tag = u.type + (u.hits ? " (damaged)" : "");
       if (attacking && land && u.type === "infantry" && support > 0) { v = 2; support--; tag = "infantry+artillery"; }
-      if (UNITS[u.type].transport) v = 0;
-      rows[tag] = rows[tag] || { unit: tag, n: 0, value: v };
+      const h = UNITS[u.type].twoHit && !u.hits ? 2 : 1;
+      rows[tag] = rows[tag] || { unit: tag, n: 0, value: v, total: 0, hp: 0 };
       rows[tag].n++;
+      rows[tag].total += v;
+      rows[tag].hp += h;
       exp += v / 6;
-      hp += UNITS[u.type].twoHit && !u.hits ? 2 : 1;
+      hp += h;
     }
-    return { rows: Object.values(rows), expectedHitsPerRound: exp, hitPoints: hp };
+    const list = Object.values(rows).sort((x, y) => (x.transport - y.transport) || y.value - x.value);
+    return { rows: list, units: list.filter(r => !r.transport).reduce((s, r) => s + r.n, 0),
+      totalValue: list.reduce((s, r) => s + r.total, 0), expectedHitsPerRound: exp, hitPoints: hp };
   };
   const a = side(attackers, true), d = side(defenders, false);
   const aa = land ? defenders.filter(u => u.type === "aaa").length : 0;
