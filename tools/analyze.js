@@ -66,14 +66,26 @@ function boardSummary(g, side) {
   const vcA = g.victoryCityCount("axis"), vcL = g.victoryCityCount("allies");
   L.push(`Victory cities: Axis ${vcA} (wins at 9) · Allies ${vcL} (wins at 10) — checked at the end of each round (after the US turn).`);
   L.push(`Economy: Axis earn ${tot.axis.inc}/round vs Allies ${tot.allies.inc}/round; unit value on the board Axis ${tot.axis.tuv} vs Allies ${tot.allies.tuv}.`);
-  // factories for my side
+  // factories, every power: where it can place, and the sea zones its ships can go in
+  const seaOf = (id) => (g.space(id).conn || []).filter(c => g.space(c) && g.space(c).sea);
   L.push("");
-  L.push("Your factories (units placeable per turn = territory IPC value − damage):");
-  for (const p of POWERS.filter(p => SIDES[p] === side)) {
+  L.push("Factories — units placeable per turn = territory IPC value − damage. Ships and new fighters on carriers go ONLY in the sea zones listed:");
+  for (const p of POWERS) {
     const ics = g.units.filter(u => u.type === "factory" && g.owner[u.space] === p);
     if (!ics.length) continue;
-    L.push(`- ${NAMES[p]}: ` + ics.map(f => `${name(g, f.space)} ${g.mobilizeCapacity(f.space)}${g.icDamage[f.space] ? ` (damage ${g.icDamage[f.space]})` : ""}`).join(" · "));
+    L.push(`- ${NAMES[p]}${SIDES[p] === side ? "" : " (enemy)"}: ` + ics.map(f => {
+      const zones = seaOf(f.space);
+      return `${name(g, f.space)} ${g.mobilizeCapacity(f.space)}${g.icDamage[f.space] ? ` (damage ${g.icDamage[f.space]})` : ""}${zones.length ? ` [ships: ${zones.map(z => name(g, z).replace("Sea Zone ", "sz")).join(", ")}]` : " [landlocked]"}`;
+    }).join(" · "));
   }
+  // new-factory candidates for the power to move (15 IPC; rulebook p.21: held since the start of
+  // the turn, income value at least 1; usable from the NEXT turn; places up to its IPC value)
+  const me = g.current;
+  const has = new Set(g.units.filter(u => u.type === "factory").map(u => u.space));
+  const cands = Object.keys(g.owner).filter(id => g.owner[id] === me && !has.has(id) && (g.space(id).ipc || 0) >= 2)
+    .sort((a, b) => g.space(b).ipc - g.space(a).ipc).slice(0, 6);
+  if (cands.length) L.push(`\nNew factory options for ${NAMES[me]} (15 IPC, first usable next turn, builds up to the territory's IPC per turn): ` +
+    cands.map(id => `${name(g, id)} ${g.space(id).ipc}${seaOf(id).length ? " (coastal: " + seaOf(id).map(z => name(g, z).replace("Sea Zone ", "sz")).join("/") + ")" : ""}`).join(" · "));
   return L.join("\n");
 }
 

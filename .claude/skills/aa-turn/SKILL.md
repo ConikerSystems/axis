@@ -1,0 +1,100 @@
+---
+name: aa-turn
+description: Live Axis & Allies 1942 2nd Edition game-time analysis from Joe's iPad screenshots (A&A 1942 Online vs his brother Robert; Joe plays all Allies). For every turn — his or the enemy's — give purchase, combat, casualty, noncombat and placement recommendations with the unit-by-unit count grid and the odds, under the standard rules. Use whenever Joe sends a game screenshot, says whose turn it is ("UK turn", "Japan's turn"), or asks what to buy, attack, take as a casualty, where to land or place, or whether a position will hold.
+---
+
+# Axis & Allies turn analysis (live game)
+
+Joe is mid-game and moves when he's ready. **Speed first:** a recommendation within a few tool
+calls, then refine. He has already moved without waiting once when the analysis ran long.
+
+## 0. Ground rules
+
+- **Standard 1942 2nd Edition rules only** (`RULES.md`, checked against Joe's rulebook). The
+  analyzer forces every house rule off. Never apply Super Bomber/Fighter or closed straits.
+- **Never present a guess as a fact.** If a stack or count is hidden on the screenshot, say what
+  you assumed and ask. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
+- **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
+  4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
+- Game data stays local in `games/vs-brother/` (gitignored). Never commit it.
+
+## 1. Update the position (fast)
+
+Reuse the newest position file in `games/vs-brother/` (`ls -t games/vs-brother/r*.json | head`)
+and change **only what the screenshots show changed**: losses, moves, purchases placed, captures
+(`control` holds only territories whose owner differs from the printed start), banks, `toMove`,
+`phase`, `round`. Save as `r<round>-<power>[-note].json`. Format: header of
+`tools/analyzer/position.js`.
+
+Battle screens are exact: read each row (value 1 to 4, attacker left, defender right, `xN`
+counts, the fuel stack `1/4` / `2/4` on fighters) and use those numbers over the map.
+
+## 2. Run the numbers
+
+```bash
+node tools/analyze.js games/vs-brother/<pos>.json                                  # whole board: threats + attacks
+node tools/analyze.js games/vs-brother/<pos>.json --battle games/vs-brother/b-<x>.json --trials 10000
+```
+
+Battle file: `{"battles":[{"attacker":"uk","target":"sz5","from":{"sz8":{"cruiser":3},"united_kingdom":{"fighter":3}},"amphib":{"sz8":{"inf":3,"tank":2}},"bombard":{"sz8":{"cruiser":3}},"add_defenders":{"inf":2}}]}`.
+Put several options in one file and compare them in one run. For a mid-battle question (after
+round 1), write a small position with only the survivors and simulate the rest.
+
+**Every battle shown to Joe gets the grid** (the analyzer prints it):
+
+| Side | Unit | # | Value | # × value | Hits to kill |
+|---|---|--:|--:|--:|--:|
+
+plus totals: **Strength X vs Y** (sum of attack values vs sum of defense values), X/6 vs Y/6
+expected hits per round, hit points each side, then **win %**, expected IPC lost each side, and
+the casualty order. Joe asked for this for every attack AND every defensive position
+("fighter attacks at 3, defends at 4 — so it is 3 vs 4").
+
+If the iPad's own label ("UNLIKELY", "LIKELY") disagrees with the simulation, say so plainly
+and trust the simulation once the unit counts match the battle screen. The sz5 attack the iPad
+called UNLIKELY was 75% and won.
+
+## 3. Answer in this order (Joe's turn)
+
+1. **The move, one line**, with the odds.
+2. **Purchase.** Options with costs and what each buys toward the plan; check the placement
+   limit (factory IPC value − damage) and the sea zones listed under "Factories" in the
+   analyzer output — **ships go only there** (a UK destroyer cannot go to sz9). Consider the
+   whole board, including a new factory (15 IPC, territory held since the start of the turn,
+   income ≥ 1, usable from next turn, places up to its IPC value). The analyzer lists the
+   candidates. Say why one is or isn't worth it (e.g. UK in South Africa: 2 units a turn, far
+   from the fight).
+3. **Combat**, each attack with its grid and odds, plus the counterattack it invites.
+4. **Casualties.** Default order: cheapest attack value first (carrier 1, then destroyer 2,
+   then cruiser/fighter 3, bomber 4), with these exceptions:
+   - a plane that **cannot reach a landing spot** (fuel 1/4 with no carrier) dies anyway: take
+     it first;
+   - keep **one destroyer** while enemy subs live, or your planes can't hit them;
+   - sub hits go only on ships; a battleship's first hit is free;
+   - enemy transports sink only when no enemy combat unit is left (killing carriers does not
+     sink them);
+   - a cruiser that fought a sea battle cannot also bombard, and ships that fought cannot move
+     in noncombat.
+5. **Noncombat and landing.** Every plane needs a legal landing (no territory captured this
+   turn; carriers hold 2). Then the **defensive grid for each exposed stack** against everything
+   that can reach it before Joe's next turn, with "add N infantry to hold".
+   Move transports under the fleet's cover when they can reach it.
+6. **Placement**: exactly where each purchased unit goes and why.
+
+## 4. Enemy's turn (Robert: Germany or Japan)
+
+Joe sends the board before or during Robert's turn. Show what Robert can hit, with the grid and
+odds for each threat Joe cares about (capitals: Moscow, London, Washington, plus Honolulu, San
+Francisco, Paris), and his most likely purchase and attacks. Then say what Joe should prepare
+on his next power's turn. Order of play: Soviet Union → Germany → UK → Japan → US.
+
+## 5. Strategy anchor
+
+Kill Germany first: Rome → Leningrad → Berlin, then one Pacific victory city. Hold Moscow,
+London, Honolulu, San Francisco and Paris. Victory is checked after the US turn: Axis need 9 of
+13 cities, Allies 10.
+
+## 6. Keep it improving
+
+When Joe corrects a rule or a read, fix it here (and in the analyzer if it's a rule), then
+commit the skill and tool change. Game files stay local.
