@@ -248,7 +248,7 @@ function explicitBattles(g, spec, trials) {
     }
     if (b.sbr) {
       const r = simulateSBR(g, target, desc.attackers.filter(u => u.type === "bomber"), { trials });
-      L.push(`**Strategic bombing of ${name(g, target)}** with ${r.bombers} bomber(s): expected factory damage ${f1(r.expDamage)} (cap ${r.damageCap}, existing ${r.existingDamage}); AA guns ${r.aaGuns} → expected bombers lost ${f1(r.expBombersLost)} (${f1(r.expIPCLost)} IPC). Each bomber that survives rolls 1d6 damage (avg 3.5).`);
+      L.push(`**Strategic bombing of ${name(g, target)}** with ${r.bombers} bomber(s): expected factory damage ${f1(r.expDamage)} (cap ${r.damageCap}, existing ${r.existingDamage}); the factory fires 1 die per bomber (hit on 1) → expected bombers lost ${f1(r.expBombersLost)} (${f1(r.expIPCLost)} IPC). Each bomber that survives rolls 1d6 damage (avg 3.5).`);
       continue;
     }
     const r = simulate(g, desc, { trials, seed: 77 });

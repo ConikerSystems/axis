@@ -509,23 +509,22 @@ t("strategic bombing damages IC with cap", () => {
   ok(b.done);
   ok((g.icDamage["karelia_s_s_r"] || 0) <= 4, "cap 2x ipc(2)=4");
 });
-t("bombing raid: AA fires only when an AA gun defends the IC", () => {
-  // no AA gun in karelia → no antiaircraft fire, bomber survives to bomb
-  const g = mk({ seed: 5 }); g.turnIndex = 1; g.phase = "combatMove";
-  const bmb = g._spawn("bomber", "germany", "germany");
-  g.moveUnit(bmb.id, "karelia_s_s_r", "combatMove"); g.setSBR(bmb.id);
-  g.endCombatMove();
-  const b1 = autoBattle(g, "karelia_s_s_r", { sbr: true });
-  ok(!b1.events.some(e => e.label === "Antiaircraft fire"), "no AA fire without a gun present");
-  ok(!bmb.dead, "bomber not lost to phantom IC air defense");
-  // with an AA gun present → antiaircraft fire occurs
-  const g2 = mk({ seed: 5 }); g2.turnIndex = 1; g2.phase = "combatMove";
-  g2._spawn("aaa", "soviet", "karelia_s_s_r");
-  const bmb2 = g2._spawn("bomber", "germany", "germany");
-  g2.moveUnit(bmb2.id, "karelia_s_s_r", "combatMove"); g2.setSBR(bmb2.id);
-  g2.endCombatMove();
-  const b2 = autoBattle(g2, "karelia_s_s_r", { sbr: true });
-  ok(b2.events.some(e => e.label === "Antiaircraft fire"), "AA fires when a gun defends");
+t("bombing raid: the factory's own air defense fires one die per bomber; AA guns don't (rulebook p.14 / p.24)", () => {
+  // no AA gun in Karelia → the industrial complex still fires at every bomber
+  const raid = (seed, withGun, bombers) => {
+    const g = mk({ seed }); g.turnIndex = 1; g.phase = "combatMove";
+    if (withGun) for (let i = 0; i < 2; i++) g._spawn("aaa", "soviet", "karelia_s_s_r");
+    const bs = [];
+    for (let i = 0; i < bombers; i++) { const b = g._spawn("bomber", "germany", "germany"); g.moveUnit(b.id, "karelia_s_s_r", "combatMove"); g.setSBR(b.id); bs.push(b); }
+    g.endCombatMove();
+    return autoBattle(g, "karelia_s_s_r", { sbr: true });
+  };
+  const b1 = raid(5, false, 4);
+  const aa1 = b1.events.find(e => e.label === "Antiaircraft fire");
+  ok(aa1, "factory fires even with no AA gun present");
+  eq(aa1.dice.length, 4, "one die per bomber (not capped at 3)");
+  const b2 = raid(5, true, 4);
+  eq(b2.events.find(e => e.label === "Antiaircraft fire").dice.length, 4, "AA guns add no dice to a raid");
 });
 t("amphibious assault from transport", () => {
   const g = mk(); g.turnIndex = 1; g.phase = "combatMove"; // germany
@@ -1026,6 +1025,26 @@ t("a defending sub sunk by the attacker's surprise strike still fires its own su
     if (ds.dead && as.dead && b.round === 1) mutualRound1++;
   }
   ok(mutualRound1 > 0, "both subs can sink each other in the same surprise strike");
+});
+
+t("territory with only AA guns: they fire at the planes, then are destroyed with no combat rolls (p.16)", () => {
+  const g = mk({ seed: 3 }); g.turnIndex = 1; g.phase = "combat";
+  g.units = g.units.filter(u => u.space !== "archangel");
+  g._spawn("aaa", "soviet", "archangel");
+  const t1 = g._spawn("tank", "germany", "archangel"); t1.moved = 1;
+  const f = g._spawn("fighter", "germany", "archangel"); f.moved = 1;
+  const b = autoBattle(g, "archangel");
+  ok(b.events.some(e => e.label === "Antiaircraft fire"), "AA fired at the fighter");
+  ok(!b.events.some(e => e.label === "Attacker fires"), "no combat rolls needed");
+  eq(g.owner.archangel, "germany", "captured");
+});
+t("transports with only subs beside them are defenseless against planes (p.18)", () => {
+  const g = mk({ seed: 3 }); g.turnIndex = 2; g.phase = "combat"; // UK attacks with planes only
+  g.units = g.units.filter(u => u.space !== "sz5");
+  const tr = g._spawn("transport", "germany", "sz5"); g._spawn("submarine", "germany", "sz5");
+  const f = g._spawn("fighter", "uk", "sz5"); f.moved = 1;
+  autoBattle(g, "sz5");
+  ok(tr.dead, "transport destroyed: the planes and the sub can't hit each other");
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

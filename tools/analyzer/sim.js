@@ -204,13 +204,15 @@ function battleMath(tpl) {
   const amph = tpl.units.filter(u => u.amphibTarget === tpl.target);
   const attackers = att.concat(amph);
   const bombards = tpl.units.filter(u => u.power === tpl.attacker && UNITS[u.type].bombard && u.space !== tpl.target && !u.amphibTarget);
-  const defenders = tpl.units.filter(u => u.power !== tpl.attacker && !UNITS[u.type].facility);
+  // land units aboard a transport at sea are cargo: they never fire or take hits
+  const defenders = tpl.units.filter(u => u.power !== tpl.attacker && !UNITS[u.type].facility &&
+    !(tpl.sea && UNITS[u.type].land));
   const side = (units, attacking) => {
     let support = attacking && land ? units.filter(u => u.type === "artillery").length : 0;
     const rows = {};
     let exp = 0, hp = 0;
     for (const u of units) {
-      if (land && UNITS[u.type].transport) continue;
+      if (UNITS[u.type].transport) { hp += 0; continue; } // never fire; taken only when nothing else is left
       let v = attacking ? UNITS[u.type].attack : UNITS[u.type].defense;
       let tag = u.type;
       if (attacking && land && u.type === "infantry" && support > 0) { v = 2; support--; tag = "infantry+artillery"; }
@@ -238,17 +240,18 @@ function battleMath(tpl) {
   };
 }
 
-/** Strategic bombing raid: expected damage and bomber losses (standard 1942.2: AA gun only if present). */
+/** Strategic bombing raid: expected damage and bomber losses. Rulebook p.14: the factory's
+    own air defense rolls one die per bomber (hit on 1); AA guns don't fire at raids. */
 function simulateSBR(game, target, bombers, opts = {}) {
   const trials = opts.trials || 10000;
   const s = game.space(target);
   const cap = 2 * (s.ipc || 0), cur = game.icDamage[target] || 0;
-  const aa = game.unitsAt(target, u => u.type === "aaa" && !game.isFriendly(bombers[0].power, u.power)).length;
+  const aa = 0; // AA guns never fire at a bombing raid
   const rng = Engine.mulberry32(opts.seed || 777);
   let dmgSum = 0, lostSum = 0;
   for (let i = 0; i < trials; i++) {
     let alive = bombers.length;
-    const shots = Math.min(aa * 3, alive);
+    const shots = alive; // the factory fires one die at every bomber
     for (let k = 0; k < shots; k++) if (1 + Math.floor(rng() * 6) === 1) alive--;
     let d = 0; for (let k = 0; k < alive; k++) d += 1 + Math.floor(rng() * 6);
     dmgSum += Math.min(d, Math.max(0, cap - cur)); lostSum += bombers.length - alive;

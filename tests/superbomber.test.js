@@ -187,10 +187,11 @@ t("US fighters are super on spawn; other powers' fighters never are", () => {
 t("US fighters fire as attack 6 when the super bomber option is on", () => {
   const g = mk({ options: { superBomber: true } });
   g.turnIndex = 4; g.phase = "combat"; // US turn
-  // Clear belorussia and leave a lone enemy AA gun (defense 0 — never fires back).
+  // Clear belorussia and leave one enemy infantry (a lone AA gun is now removed
+  // automatically per the rulebook, so it can't serve as a dice target).
   for (const u of g.unitsAt("belorussia", x => x.power === "germany")) u.dead = true;
   g.units = g.units.filter(u => !u.dead);
-  const aa = g._spawn("aaa", "germany", "belorussia");
+  const aa = g._spawn("infantry", "germany", "belorussia");
   g._spawn("fighter", "us", "belorussia");
   force(g, 6); // worst die: a base fighter (attack 3) would MISS; the buffed pip (6) hits
   autoBattle(g, "belorussia");
@@ -202,7 +203,7 @@ t("option off: US fighters keep their ordinary attack of 3 (a 6 misses)", () => 
   g.turnIndex = 4; g.phase = "combat";
   for (const u of g.unitsAt("belorussia", x => x.power === "germany")) u.dead = true;
   g.units = g.units.filter(u => !u.dead);
-  const aa = g._spawn("aaa", "germany", "belorussia");
+  const aa = g._spawn("infantry", "germany", "belorussia");
   g._spawn("fighter", "us", "belorussia");
   force(g, 6); // attack 3 vs a die of 6 → never hits
   const b = new Combat.Battle(g, "belorussia");

@@ -1,7 +1,7 @@
 /* Axis 1942 service worker — NETWORK-FIRST with cached offline fallback.
    Fully self-contained app (no external assets) so it plays offline.
    Bump VERSION together with static/js/version.js on every deploy. */
-const VERSION = "axis-v60";
+const VERSION = "axis-v61";
 const SHELL = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const SHELL = [
   "static/js/map-data.js",
   "static/js/engine.js",
   "static/js/combat.js",
+  "static/js/position.js",
   "static/js/ai.js",
   "static/js/online.js",
   "static/js/unit-icons.js",

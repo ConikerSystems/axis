@@ -1,5 +1,7 @@
 # Axis & Allies 1942 Second Edition — standard rules reference
 
+Checked against the official 1942 Second Edition rulebook (Joe's PDF, 2026-11-30).
+
 This is what the game engine (`static/js/engine.js`, `static/js/combat.js`) and the
 position analyzer (`tools/analyze.js`) apply. It is a working summary in our own words, not
 the rulebook. **The analyzer always uses these standard rules.** The app's house rules
@@ -80,22 +82,28 @@ Planes alone can destroy defenders but never take ground.
 - **Capital capture:** the attacker takes the whole bank of the power whose capital falls.
 - **Canals:** Suez (Egypt + Trans-Jordan) and Panama (Central America). Ships pass only if your
   side held both canal territories at the start of your turn.
-- **Strategic bombing:** only plain bombers. AA guns in the territory fire first, hit on a 1,
-  up to 3 bombers per gun. Each surviving bomber rolls one die of damage. A factory's damage
-  is capped at twice the territory's IPC value. Damage cuts what the factory can build.
-  No interceptors in the standard game.
+- **Strategic bombing:** only plain bombers. The **factory itself** has built-in air defense
+  and rolls one die against **every** bomber raiding it; each 1 shoots one down. AA guns in
+  the territory do **not** fire at a raid (rulebook p.14 and p.24). Each surviving bomber rolls
+  one die of damage. A factory's damage is capped at twice the territory's IPC value. Damage
+  cuts what the factory can build. Escort and interceptor fighters are an optional rule, off.
 - **Victory:** at the end of a full round (after the US turn), the Axis win with **9** of the
   13 victory cities, the Allies with **10**. At the start the Axis hold 6 and the Allies 7.
 
 ## Known simplifications (engine)
 
 - Shore bombardment ships are counted per battle, not per sea zone.
-- An AA gun left alone in a territory attacked by planes fires before it is removed; some
-  readings of the rulebook remove it without firing.
 - Allied fighters may land on any friendly carrier with room (the rulebook's owner-only cases
   are not distinguished).
 
-## Rules points fixed on 2026-11-30 (v1.16.1)
+## Rules points fixed on 2026-11-30 (v1.16.1 – v1.16.3)
+
+- (v1.16.3) Bombing raids: the factory's own air defense fires one die per bomber; AA guns
+  don't fire at raids. The app had this backwards since v1.9.1.
+- (v1.16.3) A territory holding only AA guns: the guns fire at attacking planes, then are
+  destroyed automatically (rulebook p.16, p.25). No dice needed to remove them.
+- (v1.16.2) When an attacker's hits came in two kinds (sub + normal, air + normal), a later
+  batch could be wasted on a unit already on the casualty strip.
 
 - Land units aboard a transport attacked at sea used to defend at their land values and
   absorb hits. They are cargo: they never fight at sea and are lost with the transport.

@@ -121,6 +121,9 @@
       const q = this.queue = [];
       if (first && !this.sea) {
         if (this.def.some(u => u.type === "aaa") && this.att.some(isAir)) q.push({ step: "aaFire" });
+        // Rulebook p.16 / p.25: a territory holding only AA guns (no combat units) needs no
+        // combat — the guns fire at attacking aircraft, then are destroyed automatically.
+        if (this.def.length && this.def.every(u => u.type === "aaa")) { q.push({ step: "aaOnly" }); return; }
       }
       // Super Bomber strike: one shot, after AA (so AA/fighter-soak resolves first). Land or sea.
       if (first && this.att.some(u => u.type === "superbomber" && !u.superFired)) q.push({ step: "superStrike" });
@@ -249,6 +252,13 @@
           this._ev("dice", { side: "defender", label: "Antiaircraft fire", dice, hits });
           if (hits) this._askCasualties("attacker",
             [{ count: hits, pool: airs, immediate: true, label: "AA hits — air units" }]);
+          break;
+        }
+        case "aaOnly": {
+          for (const u of this.def) if (!u.dead) this._reallyKill(u);
+          this._ev("info", { text: "Antiaircraft guns with no combat units are destroyed" });
+          this.queue = [];
+          this._finish();
           break;
         }
         case "superStrike": {
@@ -396,11 +406,10 @@
           // Super Bombers are immune to AA even on a bombing raid.
           const hittable = () => this.alive(this.bombers).filter(b => b.type !== "superbomber");
           if (!hittable().length) break;
-          // 1942.2: bombers are fired on during a raid only if an antiaircraft gun is
-          // present in the target territory (an IC has no inherent air defense).
-          const aaGuns = g.unitsAt(this.space, u => u.type === "aaa" && !g.isFriendly(this.attacker, u.power));
-          if (!aaGuns.length) break;
-          const shots = Math.min(aaGuns.length * 3, hittable().length); // 1 die/bomber, max 3 per gun
+          // 1942 Second Edition rulebook (p.14, p.24): every industrial complex has its own
+          // built-in air defense and rolls one die against EACH bomber raiding it; a "1"
+          // shoots that bomber down. AA guns in the territory do not fire at bombing raids.
+          const shots = hittable().length;
           const dice = g.roll(shots, "AA fire (bombing raid)");
           const hits = dice.filter(d => d === 1).length;
           this._ev("dice", { side: "defender", label: "Antiaircraft fire", dice, hits });
@@ -452,11 +461,20 @@
       for (const id of ids) { const u = this.g.unit(id); if (u && isSub(u)) { u.submerged = true; n++; } }
       if (n) this._ev("info", { text: `${n} submarine(s) submerged` });
     }
+    // Rulebook p.18: if the defender has only transports left — or the only combat units
+    // left on both sides can't hit each other (e.g. defending subs vs attacking planes with no
+    // destroyer) — and the attacker can still attack, the transports and their cargo are lost.
     _defenselessTransports() {
       const d = this.defAlive.filter(u => !u.submerged);
-      if (!d.length || !d.every(isTransport)) return false;
-      return this.attAlive.some(u => !u.submerged &&
-        (isSub(u) ? UNITS[u.type].attack > 0 : (isAir(u) || UNITS[u.type].attack > 0)));
+      const a = this.attAlive.filter(u => !u.submerged && pip(u, true) > 0);
+      if (!d.length || !a.length || !d.some(isTransport)) return false;
+      const others = d.filter(u => !isTransport(u));
+      if (!others.length) return true;
+      const attDD = a.some(u => UNITS[u.type].antiSub);
+      const hits = (x, y, dd) => !(isSub(y) && isAir(x) && !dd) && !(isAir(y) && isSub(x));
+      const attCanHit = a.some(x => others.some(y => hits(x, y, attDD)));
+      const defCanHit = others.some(x => pip(x, false) > 0 && a.some(y => hits(x, y, false)));
+      return !attCanHit && !defCanHit;
     }
 
     _retreatOptions() {

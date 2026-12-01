@@ -2068,6 +2068,44 @@ window.UI = (function () {
   }
   const pause = (ms) => new Promise(r => setTimeout(r, ms));
 
+  // ================= load a real game's position =================
+  // Paste a position file (the same JSON the analyzer reads — tools/analyzer/README.md) to
+  // set the board up exactly like a game being played elsewhere, on the STANDARD rules.
+  // Every power is a hotseat human seat, so nothing moves until you move it.
+  function openLoadPosition() {
+    const body = div("");
+    body.appendChild(div("modal-note",
+      "Paste a position (JSON) to set the board up like your real game — every unit, every " +
+      "territory owner, every bank. Standard 1942 Second Edition rules; house rules are off. " +
+      "All five powers are hotseat seats, so nothing moves until you move it."));
+    const ta = document.createElement("textarea");
+    ta.className = "position-input"; ta.rows = 10; ta.spellcheck = false;
+    ta.placeholder = '{ "side": "allies", "toMove": "us", "units": { ... } }';
+    body.appendChild(ta);
+    const m = openModal("LOAD A GAME POSITION", body, [
+      { label: "CANCEL", value: false },
+      { label: "LOAD", cls: "primary", value: true },
+    ]);
+    m.then((ok) => {
+      if (!ok) return;
+      let res;
+      try { res = Position.loadPosition(JSON.parse(ta.value)); }
+      catch (e) { banner("Couldn't load that position: " + esc(e.message)); return; }
+      const g = res.game;
+      const names = (JSON.parse(ta.value).names) || {};
+      g.players = {};
+      for (const p of POWERS) {
+        const side = Engine.SIDES[p];
+        g.players[p] = { type: "human", name: String(names[p] || names[side] || POWER_NAMES[p]).slice(0, 24) };
+      }
+      g.title = "Position — round " + g.round;
+      online = null; game = g;
+      enterGame();
+      if (res.warnings.length) banner("Loaded, with notes: " + res.warnings.map(esc).join(" · "));
+      else banner("Position loaded — round " + g.round + ", " + POWER_NAMES[g.current] + " to play.");
+    });
+  }
+
   // ================= admin =================
   // Admin/reference panel. Explains the behind-the-scenes online-play plumbing
   // (so it's documented in the app itself) and will host experimental feature
@@ -2207,6 +2245,7 @@ window.UI = (function () {
       initNewGameScreen(); show("#screen-new");
     };
     $("#btn-continue").onclick = () => loadAutosave();
+    $("#btn-load-position").onclick = openLoadPosition;
     $("#btn-delete-save").onclick = async () => {
       let d = null; try { d = JSON.parse(localStorage.getItem(saveKey) || "null"); } catch (e) {}
       const isOnline = d && d.online;

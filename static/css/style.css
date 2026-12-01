@@ -480,3 +480,7 @@ button, .btn, .mini-btn, .tab, .stepper button, .bc-btn { touch-action: manipula
 /* Admin panel sections */
 .admin-sec { margin: 0 0 14px; }
 .admin-h { font-size: .95rem; margin: 0 0 6px; color: var(--gold); text-align: left; }
+
+/* Load a game position (paste JSON) */
+.position-input { width: 100%; box-sizing: border-box; min-height: 180px; font: 12px/1.4 ui-monospace, Menlo, monospace;
+  background: #1b1b1b; color: #eee; border: 1px solid #555; border-radius: 6px; padding: 8px; resize: vertical; }

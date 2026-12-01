@@ -1,6 +1,23 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-11-30 (v1.16.2 — wasted-hit combat fix; first real-game analysis done)_
+_Updated: 2026-11-30 (v1.16.3 — checked against the official rulebook; Load a game position)_
+
+## v1.16.3 (2026-11-30) — official rulebook check + Load a game position
+Joe supplied the official 1942 Second Edition rulebook PDF (text extracted with macOS PDFKit
+via `osascript -l JavaScript`; no poppler on this Mac). Rules fixed to match it:
+- **Bombing raids:** the factory's own air defense rolls one die per bomber (hit on 1); AA
+  guns do NOT fire at raids (p.14, p.24). v1.9.1 had made it AA-gun-only — that was wrong.
+- **AA-only territory:** the guns fire at attacking planes, then are destroyed automatically,
+  no combat rolls (p.16, p.25). Joe confirmed the AA fires first.
+- **Defenseless transports** also when the remaining units can't hit each other (p.18).
+- Confirmed already right: sub surprise strike timing, destroyers cancel it, sea units stop in
+  hostile zones (subs pass unless a destroyer), bombardment limit, battleship 2 hits, carriers
+  1 hit, victory 9 / 10 checked after the US turn.
+- **New home button "📋 LOAD A GAME POSITION":** paste a position JSON to set the board up
+  exactly like a real game (`static/js/position.js`, shared with the analyzer; all seats
+  hotseat; optional `"names": {"axis": "...", "allies": "..."}`). Verified in the browser with
+  Joe's round-4 position (VC 7/9 · 6/10, US 44 IPC).
+- Joe's "tracking chart" PDF is the Global 1940 IPC sheet — not a 1942 rule.
 
 ## v1.16.2 (2026-11-30) — hits split across classes were wasted
 When an attacker's hits came in more than one class (sub hits + normal hits, or air +
@@ -277,8 +294,8 @@ Moved verbatim to [HANDOFF_ARCHIVE.md](HANDOFF_ARCHIVE.md). None hold open items
 ## Where things stand
 A **complete, playable** digital edition of Axis & Allies 1942 Second Edition as an
 installable PWA. Engine, combat resolver, AI opponent, SVG board, and full UI are built
-and verified. **Current version: v1.16.2** (`static/js/version.js`; `sw.js` cache `axis-v60`),
-live at https://conikersystems.github.io/axis/. As of v1.16.1 (2026-11-30): engine tests 72,
+and verified. **Current version: v1.16.3** (`static/js/version.js`; `sw.js` cache `axis-v61`),
+live at https://conikersystems.github.io/axis/. As of v1.16.1 (2026-11-30): engine tests 74,
 AI-amphib 12, super-bomber 16, analyzer 12 and AI-vs-AI smoke games all green.
 Verified end-to-end in a browser: setup → purchase → drag-drop combat move → dice battle
 board (with artillery support, casualties, capture) → noncombat with stranded-air rescue
