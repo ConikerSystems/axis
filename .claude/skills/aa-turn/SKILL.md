@@ -17,8 +17,13 @@ calls, then refine. He has already moved without waiting once when the analysis 
 - **Aircraft counts decide threats — confirm them.** On the iPad map, artillery and AA icons can
   look like planes at a glance. The first US round-5 Moscow check counted 8 Japanese fighters in
   range; Joe corrected it to 1 fighter + 1 bomber. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
-- **Fighters cannot land on a carrier bought this turn** (placement comes after noncombat moves);
-  they join it next turn.
+- **A carrier bought this turn can take fighters** (Joe, 2026-12-01): in noncombat, existing
+  fighters may land in a sea zone next to a factory where the new carrier will be placed, and a
+  newly bought fighter may be placed on a new or existing carrier there. Count those fighters in
+  the defense. Carrier capacity is 2.
+- **Ship cover decides Atlantic convoys.** Germany's fighters staged in France reach sz8, sz9 and
+  sz13 and can get home; Robert adds 1-2 fighters when he sees a target. Check the escort against
+  3-5 German fighters before sending transports, and don't buy transports the convoy can't protect.
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
 - Game data stays local in `games/vs-brother/` (gitignored). Never commit it.
