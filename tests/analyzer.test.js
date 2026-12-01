@@ -58,6 +58,14 @@ t("loaded transport attacked alone: defenseless, cargo lost with it", () => {
   ok(r.expAttackerLoss === 0, "cargo never fires");
 });
 
+t("mixed hit types are never wasted: 6 subs + 1 destroyer vs 7 destroyers is close to even", () => {
+  // all units fire at 2 on both sides; the attacker's sub hits and destroyer hits are
+  // assigned in two batches — the second batch must not land on a ship already sunk
+  const g = pos({ sz52: { japan: { sub: 6, dd: 1 } }, sz53: { us: { dd: 7 } } }, { toMove: "japan" });
+  const r = simulate(g, { target: "sz53", attackers: g.units.filter(u => u.space === "sz52") }, { trials: 8000 });
+  near(r.attackerWins, 0.49, 0.03, "attacker");
+});
+
 console.log("— standard rules only —");
 t("house rules forced off even if a position file asks for them", () => {
   const g = loadPosition({ side: "axis", toMove: "us", options: { superBomber: true, aiLevel: "hard" } }).game;

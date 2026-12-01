@@ -138,9 +138,13 @@
     // Sequential class-constrained asks. spec: [{count, pool, immediate}]
     _askCasualties(side, specs, then) {
       const next = (i) => {
-        while (i < specs.length && (specs[i].count <= 0 || !specs[i].pool.length)) i++;
+        // A unit already taken as a casualty by an earlier class of hits (sub, then air, then
+        // normal) can't absorb another — drop dead and casualty-strip units from each pool as
+        // it comes up, or a later hit is wasted on a unit that is already lost.
+        const livePool = (sp) => sp.pool.filter(u => !u.dead && !(side === "defender" && u.doomedFlag));
+        while (i < specs.length && (specs[i].count <= 0 || !livePool(specs[i]).length)) i++;
         if (i >= specs.length) { if (then) then(); return; }
-        const sp = specs[i];
+        const sp = Object.assign({}, specs[i], { pool: livePool(specs[i]) });
         const capacity = sp.pool.reduce((s, u) => s + ((UNITS[u.type].twoHit && u.hits === 0) ? 2 : 1), 0);
         const count = Math.min(sp.count, capacity);
         if (!count) { next(i + 1); return; }

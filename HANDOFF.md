@@ -1,6 +1,15 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-11-30 (v1.16.1 — position analyzer for real games + two combat rules fixes)_
+_Updated: 2026-11-30 (v1.16.2 — wasted-hit combat fix; first real-game analysis done)_
+
+## v1.16.2 (2026-11-30) — hits split across classes were wasted
+When an attacker's hits came in more than one class (sub hits + normal hits, or air +
+normal), the second batch could be assigned to a defender already on the casualty strip
+from the first, wasting the hit. Mixed attacking fleets were under-rated (6 subs + 1 DD vs
+7 DD came out 37% instead of ~49%) in the app's own battles and in the analyzer.
+`_askCasualties` now drops dead / casualty-strip units from each pool as it comes up. New
+analyzer test pins the mirror-battle odds. Found while analyzing Joe's live game (round 4,
+US turn): position in `games/vs-brother/` (local only).
 
 ## v1.16.1 (2026-11-30) — analyze a real game (standard rules) + combat fixes
 Joe is playing a live game on his iPad (A&A 1942 Online) as the **Allies** against his
@@ -268,9 +277,9 @@ Moved verbatim to [HANDOFF_ARCHIVE.md](HANDOFF_ARCHIVE.md). None hold open items
 ## Where things stand
 A **complete, playable** digital edition of Axis & Allies 1942 Second Edition as an
 installable PWA. Engine, combat resolver, AI opponent, SVG board, and full UI are built
-and verified. **Current version: v1.16.1** (`static/js/version.js`; `sw.js` cache `axis-v59`),
+and verified. **Current version: v1.16.2** (`static/js/version.js`; `sw.js` cache `axis-v60`),
 live at https://conikersystems.github.io/axis/. As of v1.16.1 (2026-11-30): engine tests 72,
-AI-amphib 12, super-bomber 16, analyzer 11 and AI-vs-AI smoke games all green.
+AI-amphib 12, super-bomber 16, analyzer 12 and AI-vs-AI smoke games all green.
 Verified end-to-end in a browser: setup → purchase → drag-drop combat move → dice battle
 board (with artillery support, casualties, capture) → noncombat with stranded-air rescue
 → mobilize/income → hotseat handoff → AI turns → round rollover and victory-city tracking.
