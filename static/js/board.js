@@ -10,6 +10,14 @@ window.Board = (function () {
   const POWER_FILL = { // muted historical map fills, aged-chart style
     soviet: "#c8917a", germany: "#95a7ad", uk: "#d8c191", japan: "#df9a4e", us: "#8fbf6b",
   };
+  // painted-miniature tones for the unit figures: light (top), dark (bottom), outline
+  const FIGURE = {
+    soviet:  ["#d4655c", "#7a1f1f", "#2a0b0b"],
+    germany: ["#9aa2aa", "#3c4248", "#0f1114"],
+    uk:      ["#b8904a", "#5e441a", "#241806"],
+    japan:   ["#f6b062", "#b8621a", "#3b1e06"],
+    us:      ["#93c46b", "#3f6e2a", "#13240c"],
+  };
   const NEUTRAL_FILL = "#d8cfba";
   const SEA_FILL = "#8f9d97"; // aged sea-chart grey-teal
   const GLYPH = { infantry: "I", artillery: "A", tank: "T", aaa: "AA", factory: "IC",
@@ -78,6 +86,11 @@ window.Board = (function () {
         <stop offset="72%" stop-color="#000" stop-opacity="0"/>
         <stop offset="100%" stop-color="#000" stop-opacity="0.34"/>
       </radialGradient>
+      ${Object.entries(FIGURE).map(([p, c]) => `<linearGradient id="fig-${p}" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0%" stop-color="${c[0]}"/><stop offset="100%" stop-color="${c[1]}"/></linearGradient>`).join("")}
+      <filter id="figShadow" x="-40%" y="-40%" width="180%" height="190%">
+        <feDropShadow dx="0.8" dy="1.4" stdDeviation="0.9" flood-color="#000" flood-opacity="0.45"/>
+      </filter>
       <marker id="star" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10">
         <path d="M5 0l1.4 3.4L10 3.8 7.3 6.2l.9 3.8L5 8 1.8 10l.9-3.8L0 3.8l3.6-.4z" fill="#fff"/>
       </marker>`;
@@ -536,28 +549,37 @@ window.Board = (function () {
           }, gUnits);
           // generous invisible touch target so finger taps land on the piece, not the map
           el("circle", { r: 36, fill: "rgba(0,0,0,0)" }, node);
-          el("circle", { r: 23, fill: POWER_COLOR[gr.power], stroke: "#0c0e12", "stroke-width": 1.8 }, node);
-          el("circle", { r: 21.5, fill: "url(#chipDome)", "pointer-events": "none" }, node); // plastic sheen
+          // the piece: a painted miniature in its nation's colours on a light round token
+          // (rimmed in the nation colour) so it reads on any territory, even its own colour
+          const fc = FIGURE[gr.power] || FIGURE.germany;
+          el("circle", { cx: 1.2, cy: 2.2, r: 23.5, fill: "#000", opacity: 0.3, "pointer-events": "none" }, node);
+          el("circle", { r: 23, fill: "#efe7d2", stroke: fc[2], "stroke-width": 1.4, "pointer-events": "none" }, node);
+          el("circle", { r: 20.5, fill: "none", stroke: POWER_COLOR[gr.power], "stroke-width": 3.4, "pointer-events": "none" }, node);
+          el("circle", { r: 18.8, fill: "url(#chipDome)", opacity: 0.6, "pointer-events": "none" }, node);
           const markup = (window.UNIT_ICONS && UNIT_ICONS[gr.type]) || "";
           if (markup) {
-            // sculpted relief: dark offset shadow layer under a light top layer, scaled up
-            const sh = el("g", { class: "stack-icon", fill: "#0a0b0e", color: "#0a0b0e",
-              opacity: 0.32, transform: "translate(1,1.5) scale(1.5)", "pointer-events": "none" }, node);
-            sh.innerHTML = markup;
-            const ic = el("g", { class: "stack-icon", fill: "#f6f1e6", color: "#f6f1e6",
-              transform: "scale(1.5)", "pointer-events": "none" }, node);
+            const T = window.Engine && Engine.UNITS && Engine.UNITS[gr.type];
+            const k = T && T.sea ? 1.75 : T && T.air ? 1.55 : 1.45; // ships are long and thin: draw them bigger
+            const fig = el("g", Object.assign({ "pointer-events": "none" },
+              LOW_GFX ? {} : { filter: "url(#figShadow)" }), node);
+            // outline: the same silhouette, dark and slightly fattened by a stroke
+            const ol = el("g", { class: "stack-icon", fill: fc[2], color: fc[2], stroke: fc[2],
+              "stroke-width": 1.5, "stroke-linejoin": "round", transform: `scale(${k})` }, fig);
+            ol.innerHTML = markup;
+            const ic = el("g", { class: "stack-icon", fill: `url(#fig-${gr.power in FIGURE ? gr.power : "germany"})`,
+              color: fc[1], transform: `scale(${k})` }, fig);
             ic.innerHTML = markup;
           } else el("text", { y: 5, class: "stack-glyph" }, node).textContent = GLYPH[gr.type];
           // subtle gold ring marks the active power's movable pieces
-          if (isCur) el("circle", { r: 26, fill: "none", stroke: "#e8b23a", "stroke-width": 1.6,
-            opacity: 0.5, "pointer-events": "none" }, node);
+          if (isCur) el("circle", { r: 26, fill: "none", stroke: "#e8b23a", "stroke-width": 2,
+            opacity: 0.6, "pointer-events": "none" }, node);
           // bright ring marks stacks currently chosen to move
           if (selectedSet && selectedSet.space === id && selectedSet.types.has(gr.type))
             el("circle", { r: 28, fill: "none", stroke: "#fff", "stroke-width": 3, class: "sel-ring",
               "pointer-events": "none" }, node);
           if (gr.n > 1) {
-            el("circle", { cx: 18, cy: 17, r: 12.5, class: "count-badge" }, node);
-            el("text", { x: 18, y: 22.5, class: "count-text" }, node).textContent = gr.n;
+            el("circle", { cx: 19, cy: 17, r: 12.5, class: "count-badge" }, node);
+            el("text", { x: 19, y: 22.5, class: "count-text" }, node).textContent = gr.n;
           }
           if (gr.cargo) {
             el("circle", { cx: -18, cy: -16, r: 10.5, class: "cargo-badge" }, node);

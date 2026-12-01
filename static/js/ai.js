@@ -1,4 +1,4 @@
-/* Axis & Allies 1942.2 — computer opponent (v1: solid heuristics, always rules-legal).
+/* Axis & Allies 1942.2 — computer opponent (heuristics + Monte Carlo battle odds, always rules-legal).
    The AI only acts through engine APIs (reachable/moveUnit/buy/place/Battle answers),
    so it can never make an illegal move. It also answers battle decisions when a
    human attacks an AI-defended space.
@@ -20,9 +20,9 @@
   // original behaviour, so existing games are unchanged. "hard" also gets a small income
   // bonus (applied in the engine) so it can field a genuinely tougher force.
   const LEVELS = {
-    easy:   { winThresh: 0.80, forceMul: 3.6, advance: false, mix: "turtle" },
-    normal: { winThresh: 0.60, forceMul: 2.5, advance: true,  mix: "balanced" },
-    hard:   { winThresh: 0.55, forceMul: 2.2, advance: true,  mix: "aggressive" },
+    easy:   { winThresh: 0.80, advance: false, mix: "turtle" },
+    normal: { winThresh: 0.60, advance: true,  mix: "balanced" },
+    hard:   { winThresh: 0.55, advance: true,  mix: "aggressive" },
   };
   const MIXES = {
     turtle:     [["infantry", 1]],                                 // easy: a passive infantry wall
@@ -31,36 +31,126 @@
   };
   const level = (g) => LEVELS[(g.options && g.options.aiLevel)] || LEVELS.normal;
 
-  // ---------- quick battle estimator (expected-value rounds, no dice) ----------
-  function punch(units, attacking, land) {
-    let support = attacking && land ? units.filter(u => u.type === "artillery").length : 0;
-    let p = 0;
-    for (const u of units) {
-      let v = attacking ? UNITS[u.type].attack : UNITS[u.type].defense;
-      if (u.type === "fighter" && u.super) v = 6; // US super fighter: attack & defense 6
-      else if (attacking && land && u.type === "infantry" && support > 0) { v = 2; support--; }
-      p += v;
-    }
-    return p / 6;
+  // ---------- battle estimator: a small Monte Carlo of the real rules ----------
+  // v2 (2026-12): the old estimator averaged expected hits and capped wins at 95%, so it
+  // could not tell a 75% sea battle from a 0.3% one once fighters sat on the defender's
+  // carriers. This one plays the battle out a few hundred times with the standard rules:
+  // artillery support, battleship 2 hits, AA guns (first round, up to 3 planes each, hit
+  // on 1), submarine surprise strike unless the enemy has a destroyer, planes can't hit
+  // subs without a friendly destroyer, subs never hit planes, transports never fight and
+  // are taken last. It uses its own seeded generator, so it never touches the game's dice.
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
   }
-  function hitPoints(units) {
-    return units.reduce((s, u) => s + (UNITS[u.type].twoHit ? 2 : 1), 0);
+  function simUnit(u, attacking) {
+    const T = UNITS[u.type];
+    let v = attacking ? T.attack : T.defense;
+    if (u.type === "fighter" && u.super) v = 6; // US super fighter (house rule)
+    return { type: u.type, v: v || 0, hp: T.twoHit && !u.hits ? 2 : 1, cost: T.cost,
+      air: !!T.air, sub: !!T.sub, dd: !!T.antiSub, tr: !!T.transport, land: !!T.land && u.type !== "aaa",
+      aaa: u.type === "aaa", fac: !!T.facility };
   }
-  // returns {winProb approx 0..1, expectedSurvivors}
-  function estimate(att, def, land) {
-    let a = att.slice().sort((x, y) => UNITS[x.type].cost - UNITS[y.type].cost);
-    let d = def.slice().sort((x, y) => UNITS[x.type].cost - UNITS[y.type].cost);
-    let aHP = hitPoints(a), dHP = hitPoints(d);
-    for (let round = 0; round < 30 && aHP > 0 && dHP > 0; round++) {
-      const aHits = punch(a, true, land), dHits = punch(d, false, land);
-      dHP -= aHits; aHP -= dHits;
-      // trim casualty lists roughly (cheapest die first)
-      while (a.length && hitPoints(a) > Math.max(0, aHP)) a.shift();
-      while (d.length && hitPoints(d) > Math.max(0, dHP)) d.shift();
+  // order in which a side gives up units (index 0 first): free battleship hit, then the
+  // weakest fighting value, then the cheaper unit; transports last; keep the last land
+  // unit when attacking a territory, and the last destroyer while enemy subs live.
+  function lossOrder(units, attacking, land, enemySubs) {
+    const list = units.slice().sort((a, b) => (a.tr - b.tr) || (a.v - b.v) || (a.cost - b.cost));
+    if (attacking && land) {
+      const ls = list.filter(x => x.land);
+      if (ls.length) { const keep = ls[ls.length - 1]; list.splice(list.indexOf(keep), 1); list.push(keep); }
     }
-    if (dHP <= 0 && aHP > 0) return { win: Math.min(0.95, 0.6 + 0.35 * (aHP / Math.max(1, hitPoints(att)))), survivors: a.length };
-    if (aHP <= 0) return { win: 0.05, survivors: 0 };
-    return { win: 0.4, survivors: a.length };
+    if (enemySubs && list.some(x => x.air)) {
+      const dds = list.filter(x => x.dd);
+      if (dds.length) { const keep = dds[dds.length - 1]; list.splice(list.indexOf(keep), 1); list.push(keep); }
+    }
+    return list;
+  }
+  function assign(side, hits, ok, enemySubs, attacking, land) {
+    for (let h = 0; h < hits; h++) {
+      const alive = side.filter(x => x.hp > 0);
+      if (!alive.length) return;
+      const bb = alive.find(x => x.hp === 2 && ok(x));
+      if (bb) { bb.hp = 1; continue; }
+      const pool = alive.filter(ok);
+      const nonTr = pool.filter(x => !x.tr);
+      const order = lossOrder(nonTr.length ? nonTr : pool, attacking, land, enemySubs);
+      if (!order.length) return;
+      order[0].hp = 0;
+    }
+  }
+  function simulateOnce(A0, D0, land, rnd) {
+    const A = A0.map(x => Object.assign({}, x)), D = D0.map(x => Object.assign({}, x));
+    const roll = (v) => (v > 0 && 1 + Math.floor(rnd() * 6) <= v) ? 1 : 0;
+    const alive = (s) => s.filter(x => x.hp > 0);
+    const fighting = (s) => alive(s).filter(x => !x.tr && !x.aaa && !x.fac);
+    // AA guns fire once, before the first round, at attacking planes
+    if (land) {
+      const guns = D.filter(x => x.aaa).length;
+      const planes = A.filter(x => x.air);
+      let shots = Math.min(guns * 3, planes.length), hits = 0;
+      for (let i = 0; i < shots; i++) hits += roll(1);
+      for (let i = 0; i < hits && i < planes.length; i++) planes[i].hp = 0;
+    }
+    for (let round = 0; round < 15; round++) {
+      const fa = fighting(A), fd = fighting(D);
+      if (!fa.length || !fd.length) break;
+      const aDD = fa.some(x => x.dd), dDD = fd.some(x => x.dd);
+      const canHit = (shooter, target, friendlyDD) => !(target.sub && shooter.air && !friendlyDD) && !(target.air && shooter.sub);
+      if (!fa.some(x => x.v > 0 && fd.some(y => canHit(x, y, aDD))) &&
+          !fd.some(x => x.v > 0 && fa.some(y => canHit(x, y, dDD)))) break; // nobody can hit anybody
+      // surprise strikes (subs whose enemy has no destroyer) — casualties removed before firing back
+      const aStrike = fa.filter(x => x.sub && !dDD), dStrike = fd.filter(x => x.sub && !aDD);
+      let ah = 0, dh = 0;
+      for (const x of aStrike) ah += roll(x.v);
+      for (const x of dStrike) dh += roll(x.v);
+      const dSubsAlive = () => D.some(x => x.hp > 0 && x.sub), aSubsAlive = () => A.some(x => x.hp > 0 && x.sub);
+      assign(D, ah, y => !y.air, aSubsAlive(), false, land);
+      assign(A, dh, y => !y.air, dSubsAlive(), true, land);
+      // normal fire: both sides at once (defender casualties fire back)
+      const fa2 = fighting(A).filter(x => !(x.sub && !dDD)), fd2 = fighting(D).filter(x => !(x.sub && !aDD));
+      let aAir = 0, aSub = 0, aN = 0, dAir = 0, dSub = 0, dN = 0;
+      for (const x of fa2) { const r = roll(x.v); if (x.air) aAir += r; else if (x.sub) aSub += r; else aN += r; }
+      for (const x of fd2) { const r = roll(x.v); if (x.air) dAir += r; else if (x.sub) dSub += r; else dN += r; }
+      const aHasDD = A.some(x => x.hp > 0 && x.dd), dHasDD = D.some(x => x.hp > 0 && x.dd);
+      assign(D, aSub, y => !y.air, aSubsAlive(), false, land);
+      assign(D, aAir, y => !y.sub || aHasDD, aSubsAlive(), false, land);
+      assign(D, aN, () => true, aSubsAlive(), false, land);
+      assign(A, dSub, y => !y.air, dSubsAlive(), true, land);
+      assign(A, dAir, y => !y.sub || dHasDD, dSubsAlive(), true, land);
+      assign(A, dN, () => true, dSubsAlive(), true, land);
+    }
+    // transports left with no escort are lost to any attacker still able to fight
+    if (fighting(A).length && !fighting(D).length) for (const x of D) if (x.tr) x.hp = 0;
+    const aLeft = alive(A).filter(x => !x.aaa), dLeft = alive(D).filter(x => !x.fac && !x.aaa);
+    const lost = (s0, s) => s0.reduce((t, x, i) => t + (s[i].hp > 0 ? 0 : x.cost), 0);
+    const cleared = !dLeft.length && aLeft.length > 0;
+    return { win: land ? cleared && aLeft.some(x => x.land) : cleared, survivors: aLeft.length,
+      aLoss: lost(A0, A), dLoss: lost(D0, D) };
+  }
+  // returns { win: 0..1, survivors: expected attackers left, aLoss/dLoss: expected IPC lost }
+  function estimate(att, def, land, trials) {
+    const A = att.map(u => simUnit(u, true)).filter(x => !x.fac);
+    const D = def.map(u => simUnit(u, false)).filter(x => !x.fac && !(!land && x.land));
+    if (!D.filter(x => !x.aaa).length) return { win: A.some(x => x.land) || !land ? 1 : 0, survivors: A.length, aLoss: 0, dLoss: 0 };
+    if (!A.length) return { win: 0, survivors: 0, aLoss: 0, dLoss: 0 };
+    const n = trials || 200;
+    const rnd = mulberry(A.length * 7919 + D.length * 104729 + A.reduce((s, x) => s + x.v, 0) * 31);
+    let w = 0, sv = 0, al = 0, dl = 0;
+    for (let i = 0; i < n; i++) {
+      const r = simulateOnce(A, D, land, rnd);
+      w += r.win ? 1 : 0; sv += r.survivors; al += r.aLoss; dl += r.dLoss;
+    }
+    return { win: w / n, survivors: sv / n, aLoss: al / n, dLoss: dl / n };
+  }
+
+  function aircraftCanLand(g, u) {
+    try { return typeof g.airCanLandAfter !== "function" || g.airCanLandAfter(u, u.space, 0); }
+    catch (e) { return true; }
   }
 
   const val = (g, id) => {
@@ -72,15 +162,20 @@
   // ---------- battle decisions ----------
   function answer(g, battle, d) {
     if (d.type === "casualties") {
+      // same policy the estimator plays: free battleship hit, weakest fighting value first,
+      // cheaper unit on ties, keep the last land unit when attacking a territory and the last
+      // destroyer while enemy subs are alive, planes that can't land anyway go first
       const units = d.pool.map(id => g.unit(id)).filter(Boolean);
-      // absorb with undamaged battleships first, then lose cheapest (transports auto-last via pool)
-      units.sort((a, b) => {
-        const aBB = UNITS[a.type].twoHit && a.hits === 0 ? -1 : 0;
-        const bBB = UNITS[b.type].twoHit && b.hits === 0 ? -1 : 0;
-        if (aBB !== bBB) return aBB - bBB;
-        return UNITS[a.type].cost - UNITS[b.type].cost;
-      });
-      return { units: units.map(u => u.id) };
+      const attacking = d.side === "attacker";
+      const land = !battle.sea;
+      const enemy = attacking ? battle.defAlive : battle.attAlive;
+      const enemySubs = enemy.some(u => !u.dead && UNITS[u.type].sub);
+      const sims = units.map(u => Object.assign(simUnit(u, attacking), { id: u.id, unit: u }));
+      const doomed = attacking ? sims.filter(x => x.air && !aircraftCanLand(g, x.unit)) : [];
+      const rest = sims.filter(x => !doomed.includes(x));
+      const bbs = rest.filter(x => x.hp === 2);
+      const order = doomed.concat(bbs, lossOrder(rest.filter(x => !bbs.includes(x)), attacking, land, enemySubs));
+      return { units: order.map(x => x.id) };
     }
     if (d.type === "submerge") {
       // submerge if we're clearly outgunned
@@ -290,18 +385,28 @@
         const est = estimate(avail.map(a => a.u), def, !g.space(t.id).sea);
         if (est.win < L.winThresh) continue;
       }
-      // send land units first, then support; cap force per difficulty (higher = more wasteful)
-      avail.sort((a, b) => UNITS[a.u.type].cost - UNITS[b.u.type].cost);
-      const capN = def.length ? Math.max(2, Math.ceil(def.length * L.forceMul)) : 1;
-      let sent = 0;
-      for (const a of avail) {
-        if (sent >= capN) break;
+      // send the smallest force that reaches the goal odds: cheapest land units first (one
+      // is needed to capture), then aircraft and ships, re-checking the real odds each time
+      const landT = !g.space(t.id).sea;
+      avail.sort((a, b) => (landT ? (UNITS[b.u.type].land ? 1 : 0) - (UNITS[a.u.type].land ? 1 : 0) : 0) ||
+        UNITS[a.u.type].cost - UNITS[b.u.type].cost);
+      const goal = Math.min(0.97, L.winThresh + 0.3);
+      let pick = avail;
+      if (def.length) {
+        pick = [];
+        for (const a of avail) {
+          pick.push(a);
+          if (landT && !pick.some(x => UNITS[x.u.type].land)) continue;
+          if (estimate(pick.map(x => x.u), def, landT, 120).win >= goal) break;
+        }
+      } else pick = avail.filter(a => UNITS[a.u.type].land).slice(0, 1); // walk-in: one land unit
+      for (const a of pick) {
         try {
           const r = g.reachable(a.u, "combatMove");
           if (!r.has(t.id)) continue;
           if (UNITS[a.u.type].air && !g.airCanLandAfter(a.u, t.id, r.get(t.id).cost)) continue;
           g.moveUnit(a.u.id, t.id, "combatMove");
-          used.add(a.u.id); sent++;
+          used.add(a.u.id);
         } catch (e) { /* another move changed legality — skip */ }
       }
       // if we couldn't actually send anyone meaningful to a defended space, that's fine —
