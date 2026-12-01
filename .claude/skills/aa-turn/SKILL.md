@@ -90,9 +90,16 @@ on his next power's turn. Order of play: Soviet Union → Germany → UK → Jap
 
 ## 5. Strategy anchor
 
-Kill Germany first: Rome → Leningrad → Berlin, then one Pacific victory city. Hold Moscow,
-London, Honolulu, San Francisco and Paris. Victory is checked after the US turn: Axis need 9 of
-13 cities, Allies 10.
+**Joe and Robert play for capitals, not victory-city counts** (Joe, 2026-12-01: "we are playing
+for total capital wins, not wins at 9"). The game ends when capitals fall: Washington, London,
+Moscow for the Allies; Berlin and Tokyo for the Axis. A victory city like Honolulu or Manila is
+worth its income and position only — never treat "Axis at 8/13" as a threat in itself (the first
+US round-5 plan did, and recommended a Pacific buy that the real rule does not justify).
+
+Kill Germany first: Berlin is the target. Moscow is the capital most at risk (Japan's land stacks
+and fighters border it): every Allied turn checks Moscow's defense, counting what Russia can
+build, the Vologda fighters, and the UK fighters on the sz5 carrier (3 moves to Moscow; London's
+fighters are 5 and cannot).
 
 ## 6. Keep it improving
 
