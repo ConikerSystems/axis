@@ -993,5 +993,40 @@ t("a fighter is refused at sea when the factory can't fit the carrier too", () =
     "sea zone not offered — placing the fighter would leave no room for its carrier");
 });
 
+console.log("— cargo aboard a defending transport never fights at sea —");
+
+t("loaded transport alone is defenseless: cargo neither defends nor absorbs hits, and sinks with it", () => {
+  const g = mk(); g.turnIndex = 2; g.phase = "combat"; // UK attacks
+  g.units = g.units.filter(u => u.space !== "sz2");
+  const tr = g._spawn("transport", "germany", "sz2");
+  const inf = g._spawn("infantry", "germany", "sz2"); inf.onTransport = tr.id;
+  const tank = g._spawn("tank", "germany", "sz2"); tank.onTransport = tr.id;
+  const dd = g._spawn("destroyer", "uk", "sz2"); dd.moved = 1;
+  const b = autoBattle(g, "sz2");
+  eq(b.def.length, 1, "only the transport is a combatant");
+  ok(tr.dead && inf.dead && tank.dead, "transport and its cargo are lost");
+  ok(!dd.dead, "the cargo never fired back");
+});
+
+t("a defending sub sunk by the attacker's surprise strike still fires its own surprise strike", () => {
+  // run many seeds: sub vs sub, no destroyers. If the defender's sub could not answer
+  // after being hit, the attacker would never lose its sub in round 1 when it hit first.
+  let mutualRound1 = 0;
+  for (let seed = 1; seed <= 400; seed++) {
+    const g = mk({ seed }); g.turnIndex = 2; g.phase = "combat";
+    g.units = g.units.filter(u => u.space !== "sz2");
+    const ds = g._spawn("submarine", "germany", "sz2");
+    const as = g._spawn("submarine", "uk", "sz2"); as.moved = 1;
+    const b = new Combat.Battle(g, "sz2", {});
+    let d;
+    while ((d = b.pending())) {
+      if (d.type === "retreat") break;
+      b.decide(d.type === "casualties" ? { units: d.pool } : { units: [] });
+    }
+    if (ds.dead && as.dead && b.round === 1) mutualRound1++;
+  }
+  ok(mutualRound1 > 0, "both subs can sink each other in the same surprise strike");
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

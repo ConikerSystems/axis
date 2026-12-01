@@ -26,3 +26,6 @@ node_modules/
 venv/
 __pycache__/
 .DS_Store
+
+# Real-game positions transcribed for the analyzer — game data stays local
+games/

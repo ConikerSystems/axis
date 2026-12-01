@@ -69,7 +69,10 @@
         this.att = this.att.concat(this.amphibUnits.filter(u => !this.att.includes(u)));
       }
       if (this.sea) this.att = this.att.filter(u => !isLand(u)); // cargo isn't a combatant
-      this.def = game.unitsAt(spaceId, u => !game.isFriendly(this.attacker, u.power) && !UNITS[u.type].facility);
+      // Land units aboard a defending transport are cargo: they never fire or take hits at
+      // sea — they go down with the transport if it is sunk (see _reallyKill).
+      this.def = game.unitsAt(spaceId, u => !game.isFriendly(this.attacker, u.power) && !UNITS[u.type].facility &&
+        !(this.sea && isLand(u)));
       for (const d of this.def) if (d.onCarrier) delete d.onCarrier; // defending fighters launch
 
       this.defPower = this.def.length ? this.def[0].power : (game.owner[spaceId] || null);
@@ -287,8 +290,11 @@
           const defSubs = attDD ? [] : this.defAlive.filter(isSub);
           const strike = () => {
             const aStrikers = attSubs.filter(u => !u.submerged && !u.dead);
+            // Both sides' surprise strikes happen in the same step, so a defending sub sunk by
+            // the attacker's strike still gets its own shot (it was already firing).
+            const dStrikers0 = defSubs.filter(u => !u.submerged && !u.dead);
             const afterAtt = () => {
-              const dStrikers = defSubs.filter(u => !u.submerged && !u.dead);
+              const dStrikers = dStrikers0;
               if (dStrikers.length) {
                 const dice = g.roll(dStrikers.length, "Defending sub surprise strike");
                 const hits = dice.filter(d => d <= 1).length;
