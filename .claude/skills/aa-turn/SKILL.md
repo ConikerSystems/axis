@@ -12,8 +12,13 @@ calls, then refine. He has already moved without waiting once when the analysis 
 
 - **Standard 1942 2nd Edition rules only** (`RULES.md`, checked against Joe's rulebook). The
   analyzer forces every house rule off. Never apply Super Bomber/Fighter or closed straits.
-- **Never present a guess as a fact.** If a stack or count is hidden on the screenshot, say what
-  you assumed and ask. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
+- **Never present a guess as a fact.** If a stack or count is hidden or unclear on the screenshot,
+  ask Joe with an AskUserQuestion **form** (options he can tap), before building on it.
+- **Aircraft counts decide threats — confirm them.** On the iPad map, artillery and AA icons can
+  look like planes at a glance. The first US round-5 Moscow check counted 8 Japanese fighters in
+  range; Joe corrected it to 1 fighter + 1 bomber. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
+- **Fighters cannot land on a carrier bought this turn** (placement comes after noncombat moves);
+  they join it next turn.
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
 - Game data stays local in `games/vs-brother/` (gitignored). Never commit it.
