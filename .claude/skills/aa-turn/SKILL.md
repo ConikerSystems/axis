@@ -83,6 +83,15 @@ called UNLIKELY was 75% and won.
    income ≥ 1, usable from next turn, places up to its IPC value). The analyzer lists the
    candidates. Say why one is or isn't worth it (e.g. UK in South Africa: 2 units a turn, far
    from the fight).
+   **Think at least two turns ahead** (Joe, 2026-12-02): for every option, work out the turn
+   its units can actually fight. New units are placed at end of turn in the factory zone, so
+   measure the distance from there (BFS on `map-data.js`). Then simulate that battle against
+   Robert's likely builds for every enemy turn before it: low, usual (what he bought last turn,
+   e.g. Japan +1 carrier +2 fighters) and all-in. Prefer units that keep options open.
+   Lessons from US round 8:
+   - A transport and 2 infantry left the Pacific short when Japan grew its navy.
+   - Subs placed in sz56 cannot hit sz60 next turn, because it is 3 moves away. Bombers from
+     Western US can, then land on Iwo Jima at exactly 6 moves.
 3. **Combat**, each attack with its grid and odds, plus the counterattack it invites.
 4. **Casualties.** Default order: cheapest attack value first (carrier 1, then destroyer 2,
    then cruiser/fighter 3, bomber 4), with these exceptions:
