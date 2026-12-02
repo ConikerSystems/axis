@@ -158,6 +158,7 @@ function simulate(game, desc, opts = {}) {
   for (let i = 0; i < trials; i++) {
     const g = trialGame(game, tpl, seed0 + i * 7919);
     const b = runOne(g, tpl, opts);
+    if (opts.onTrial) opts.onTrial(b);
     const attAlive = b.att.filter(u => !u.dead);
     const defAlive = b.def.filter(u => !u.dead);
     const aLoss = tuv(b.att.filter(u => u.dead)), dLoss = tuv(b.def.filter(u => u.dead));
