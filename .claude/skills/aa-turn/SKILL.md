@@ -28,6 +28,10 @@ calls, then refine. He has already moved without waiting once when the analysis 
   fix `tools/convert-triplea.js` (`BOARD_FIXES_REMOVE`) and `static/js/map-data.js` together, and
   add a test. Known: sea zone 5 does NOT touch Norway (only Finland, Karelia, Baltic States, plus
   Germany, NW Europe, Sweden, sz6).
+- **Check every coast a sea zone touches before saying a transport can't load.** US round 8:
+  I said a transport in sz65 couldn't pick up the Western US infantry. It can: they walk to
+  Western Canada, which touches sz65, as does Alaska. Read `MAP_DATA.spaces[sz].conn` and don't
+  go from memory.
 - **Liberation returns land to its original owner.** Karelia, Archangel etc. taken back from
   Germany by the UK go to Russia: Russia collects the IPC and gets the factory, not the UK.
 - **Fighter range counts every friendly landing spot, including small islands.** German fighters

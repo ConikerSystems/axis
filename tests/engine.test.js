@@ -18,6 +18,14 @@ const PLAYERS = {};
 for (const p of Engine.POWERS) PLAYERS[p] = { type: "human", name: p };
 const mk = (opts) => new Game(Object.assign({ mapData: MAP, seed: 42, players: PLAYERS }, opts));
 
+t("board matches the official 1942 Online map: sea zone 65 touches Western Canada and Alaska", () => {
+  // Joe, 2026-12-02: transports in sz65 load from Western Canada. The data already had it; this keeps it.
+  for (const id of ["western_canada", "alaska"]) {
+    ok(MAP.spaces.sz65.conn.includes(id), "sz65 should touch " + id);
+    ok(MAP.spaces[id].conn.includes("sz65"), id + " should touch sz65");
+  }
+});
+
 t("board matches the official 1942 Online map: sea zone 5 does not touch Norway", () => {
   // Joe's iPad game, 2026-12-01. The TripleA port had this connection; tools/convert-triplea.js removes it.
   ok(!MAP.spaces.sz5.conn.includes("norway"), "sz5 lists norway");
