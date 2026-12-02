@@ -24,6 +24,15 @@ calls, then refine. He has already moved without waiting once when the analysis 
 - **Ship cover decides Atlantic convoys.** Germany's fighters staged in France reach sz8, sz9 and
   sz13 and can get home; Robert adds 1-2 fighters when he sees a target. Check the escort against
   3-5 German fighters before sending transports, and don't buy transports the convoy can't protect.
+- **Joe's iPad board is the reference map.** Where it differs from the TripleA-derived map data,
+  fix `tools/convert-triplea.js` (`BOARD_FIXES_REMOVE`) and `static/js/map-data.js` together, and
+  add a test. Known: sea zone 5 does NOT touch Norway (only Finland, Karelia, Baltic States, plus
+  Germany, NW Europe, Sweden, sz6).
+- **Liberation returns land to its original owner.** Karelia, Archangel etc. taken back from
+  Germany by the UK go to Russia: Russia collects the IPC and gets the factory, not the UK.
+- **Fighter range counts every friendly landing spot, including small islands.** German fighters
+  reach sz3 by landing in Iceland (German-held). Check Iceland, Wake, Iwo Jima-type islands before
+  calling a sea zone safe for a lone transport.
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
 - Game data stays local in `games/vs-brother/` (gitignored). Never commit it.
