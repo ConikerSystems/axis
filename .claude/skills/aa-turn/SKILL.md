@@ -52,6 +52,15 @@ and change **only what the screenshots show changed**: losses, moves, purchases 
 Battle screens are exact: read each row (value 1 to 4, attacker left, defender right, `xN`
 counts, the fuel stack `1/4` / `2/4` on fighters) and use those numbers over the map.
 
+**Reading the board yourself — iPhone Mirroring** (tested 2026-12-02): Joe runs the game on his
+iPhone and mirrors it to the Mac (app `com.apple.ScreenContinuity`). `app_screenshot` +
+`app_zoom` read stacks clearly; `app_drag` pans the map (it has momentum: drag ~100-200 px);
+the ☰ menu (top right) opens War Diary / War Report. Needs: Mac unlocked, the Claude window NOT
+in full screen (a full-screen Space refuses every click and drag), and the iPhone locked
+("iPhone in Use" otherwise). Scrolling inside the War Report did not work. "Follow Player"
+snaps the camera to the moving power. **Never end a phase, buy, move or commit anything** —
+read only (Joe's rule). Joe's iPad screenshots are still sharper for small counts.
+
 ## 2. Run the numbers
 
 ```bash
