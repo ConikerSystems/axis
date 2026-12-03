@@ -1,4 +1,7 @@
-# What the first game vs Robert taught (Joe = Allies, rounds 1-11, Nov-Dec 2026)
+# What the games vs Robert taught
+
+Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-11, Nov-Dec 2026.
+Game 2 (`robert-2-axis`): Joe = Axis, Robert = Allies, started 2026-12-02. Add its lessons here.
 
 Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
 and corrections showed: the board, the timing, how Robert plays, how Joe plays, and the mistakes
@@ -61,7 +64,9 @@ Order of play: **Soviet Union → Germany → UK → Japan → US.**
 - **Planes need a landing spot that was friendly at the start of the turn** (not one captured
   this turn). Carriers hold 2.
 
-## 3. How Robert plays (Germany and Japan)
+## 3. How Robert plays
+
+As Germany and Japan (game 1). How he plays the Allies is not known yet: watch game 2.
 
 Patterns seen over this game. Use them for "what will he do", but still show the low / usual /
 all-in cases.
@@ -84,7 +89,8 @@ all-in cases.
 
 ## 4. How Joe plays (match the advice to it)
 
-- **The long game for capitals.** Hold Moscow as a fortress, let Russia build, cut Japan's IPC
+- **Total conquest** (every territory, not just capitals), so he plays a long game. As Allies:
+  hold Moscow as a fortress, let Russia build, cut Japan's IPC
   from the Pacific, surround Germany (Normandy and Karelia) instead of a long-shot Berlin attack.
 - **Forward factories.** Built US industrial complexes on the Philippines and Borneo to place
   units near Japan. Check where those units can be next turn.

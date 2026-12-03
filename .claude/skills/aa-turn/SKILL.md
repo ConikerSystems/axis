@@ -1,9 +1,17 @@
 ---
 name: aa-turn
-description: Live Axis & Allies 1942 2nd Edition game-time analysis from Joe's iPad screenshots (A&A 1942 Online vs his brother Robert; Joe plays all Allies). For every turn — his or the enemy's — give purchase, combat, casualty, noncombat and placement recommendations with the unit-by-unit count grid and the odds, under the standard rules. Use whenever Joe sends a game screenshot, says whose turn it is ("UK turn", "Japan's turn"), or asks what to buy, attack, take as a casualty, where to land or place, or whether a position will hold.
+description: Live Axis & Allies 1942 2nd Edition game-time analysis from Joe's iPad screenshots (A&A 1942 Online, usually vs his brother Robert). Joe may have several games going at once and picks Axis or Allies per game. For every turn — his or the enemy's — give purchase, combat, casualty, noncombat and placement recommendations with the unit-by-unit count grid and the odds, under the standard rules. Use whenever Joe sends a game screenshot, says whose turn it is ("UK turn", "Japan's turn"), or asks what to buy, attack, take as a casualty, where to land or place, or whether a position will hold.
 ---
 
 # Axis & Allies turn analysis (live game)
+
+**Which game, which side.** Joe can run several games at once, Axis in one and Allies in
+another. Run `node tools/game.js list` first. Each game folder (`games/<id>/`) has a `game.json`
+with Joe's side, his powers, the opponent and the win rule. If more than one game is active and
+the screenshot or message does not make it obvious (e.g. "Germany's turn" is Joe's move in an
+Axis game and Robert's in an Allies game), ask with a form which game it is. Start a new one with
+`node tools/game.js new <id> --side axis|allies --opponent Robert` (it writes a round-1 position
+from the standard setup). "Joe's turn" below means a power on his side in THAT game.
 
 **Read [LEARNINGS.md](LEARNINGS.md) first**: the routes that decided the first game, turn-order
 timing, how Robert plays Germany and Japan, how Joe plays, and the mistakes made so far.
@@ -42,14 +50,15 @@ calls, then refine. He has already moved without waiting once when the analysis 
   calling a sea zone safe for a lone transport.
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
-- Game data stays local in `games/vs-brother/` (gitignored). Never commit it.
+- Game data stays local in `games/<id>/` (gitignored). Never commit it.
 
 ## 1. Update the position (fast)
 
-Reuse the newest position file in `games/vs-brother/` (`ls -t games/vs-brother/r*.json | head`)
+Reuse the newest position file in the game's folder (`node tools/game.js show <id>` names it)
 and change **only what the screenshots show changed**: losses, moves, purchases placed, captures
 (`control` holds only territories whose owner differs from the printed start), banks, `toMove`,
-`phase`, `round`. Save as `r<round>-<power>[-note].json`. Format: header of
+`phase`, `round`. Save as `r<round>-<power>[-note].json` in that folder. `"side"` can be left out: the
+analyzer takes it from `game.json` (and warns if a file says otherwise). Format: header of
 `tools/analyzer/position.js`.
 
 Battle screens are exact: read each row (value 1 to 4, attacker left, defender right, `xN`
@@ -67,8 +76,8 @@ read only (Joe's rule). Joe's iPad screenshots are still sharper for small count
 ## 2. Run the numbers
 
 ```bash
-node tools/analyze.js games/vs-brother/<pos>.json                                  # whole board: threats + attacks
-node tools/analyze.js games/vs-brother/<pos>.json --battle games/vs-brother/b-<x>.json --trials 10000
+node tools/analyze.js games/<id>/<pos>.json                                  # whole board: threats + attacks
+node tools/analyze.js games/<id>/<pos>.json --battle games/<id>/b-<x>.json --trials 10000
 ```
 
 Battle file: `{"battles":[{"attacker":"uk","target":"sz5","from":{"sz8":{"cruiser":3},"united_kingdom":{"fighter":3}},"amphib":{"sz8":{"inf":3,"tank":2}},"bombard":{"sz8":{"cruiser":3}},"add_defenders":{"inf":2}}]}`.
@@ -125,25 +134,47 @@ called UNLIKELY was 75% and won.
    Move transports under the fleet's cover when they can reach it.
 6. **Placement**: exactly where each purchased unit goes and why.
 
-## 4. Enemy's turn (Robert: Germany or Japan)
+## 4. Enemy's turn (the opponent's powers in that game)
 
 Joe sends the board before or during Robert's turn. Show what Robert can hit, with the grid and
-odds for each threat Joe cares about (capitals: Moscow, London, Washington, plus Honolulu, San
-Francisco, Paris), and his most likely purchase and attacks. Then say what Joe should prepare
+odds for each threat Joe cares about (Joe's capitals and factories first: as Allies Moscow,
+London, Washington, Honolulu, San Francisco; as Axis Berlin, Tokyo, Rome, plus forward factories),
+and his most likely purchase and attacks. Then say what Joe should prepare
 on his next power's turn. Order of play: Soviet Union → Germany → UK → Japan → US.
 
 ## 5. Strategy anchor
 
-**Joe and Robert play for capitals, not victory-city counts** (Joe, 2026-12-01: "we are playing
-for total capital wins, not wins at 9"). The game ends when capitals fall: Washington, London,
-Moscow for the Allies; Berlin and Tokyo for the Axis. A victory city like Honolulu or Manila is
-worth its income and position only — never treat "Axis at 8/13" as a threat in itself (the first
-US round-5 plan did, and recommended a Pacific buy that the real rule does not justify).
+**Win rule: total conquest** (Joe, 2026-12-02: "all territories have to be conquered, not just the
+winning capitals"). Each `game.json` records it (`"win": "total-conquest"`). The game does not end
+at 9 or 10 victory cities, and not when one capital falls: a power that loses its capital stops
+collecting income and cannot buy, but its units keep fighting until every territory is taken.
+So:
+- **Capitals are the economic kill**: taking one turns off that power's income for good unless
+  it is liberated. Still the top target.
+- **The game is long.** Trading units at a loss to grab a city early is worse than it looks;
+  income over many rounds wins. Never treat a victory-city count as a threat in itself.
+- **Every territory must fall in the end**, so leftover enemy islands, Africa and Siberia matter
+  late. Plan transports and forward factories for the mop-up, not only the main front.
 
-Kill Germany first: Berlin is the target. Moscow is the capital most at risk (Japan's land stacks
-and fighters border it): every Allied turn checks Moscow's defense, counting what Russia can
-build, the Vologda fighters, and the UK fighters on the sz5 carrier (3 moves to Moscow; London's
-fighters are 5 and cannot).
+**When Joe plays the Allies**: kill Germany first (Berlin), hold Moscow as the fortress, squeeze
+Japan's income from the Pacific (island factories, cut the money islands), surround Germany
+through Karelia and Normandy rather than a long-shot Berlin attack. Every Allied turn checks
+Moscow's defense, counting what Russia can build, the Vologda fighters, and UK fighters on the
+sz5 carrier (3 moves to Moscow; London's are 5 and cannot).
+
+**When Joe plays the Axis**: the Axis start poorer (71 vs 97 IPC) but stronger on the board, so
+they must win income early before the US arrives.
+- **Germany**: knock out the UK's Atlantic fleet and fighters in round 1 if the odds are good,
+  build land units for the push on Moscow, and keep enough at home and in France against UK/US
+  landings. Hold Karelia and the Baltic coast; take Africa's income when it is cheap.
+- **Japan**: destroy the US and UK ships in reach in round 1 (Pearl Harbor sz53, sz35 / sz37 near
+  India), then take China, India and the money islands with transports. Build a factory on the
+  Asian coast (Manchuria, Kiangsu or French Indochina) so land units reach the front, and drive on
+  India and Moscow from the east.
+- **Together**: converge on Moscow (Germany from the west, Japan from India/Caucasus/Kazakh)
+  while the US is still building up. Moscow falling turns off Russia's income; then London.
+- **Defend the capitals**: watch the US+UK shuck into France/Germany and US pressure on Tokyo.
+  Every Axis turn checks Berlin's and Tokyo's defense against everything that can reach.
 
 ## 6. Keep it improving
 

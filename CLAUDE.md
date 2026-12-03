@@ -12,7 +12,8 @@ read **[HANDOFF.md](HANDOFF.md)** first for current state and next steps.
   into `static/js/map-data.js` (verified against the official rulebook: incomes
   24/41/31/30/42, 13 victory cities). Don't hand-edit `map-data.js`.
 - **Analyzing a real game** (Joe's games on the iPad, vs another person): transcribe the
-  screenshots into a position file under `games/` (gitignored — game data stays local) and
+  screenshots into a position file under `games/<id>/` (gitignored — game data stays local;
+  one folder per game, `node tools/game.js list|new` — each has Joe's side and win rule) and
   run `node tools/analyze.js <file>`. Standard 1942 2E rules only — see `RULES.md` and
   `tools/analyzer/README.md`. Show Joe the arithmetic and the odds, not just a verdict.
 - Rules live in `static/js/engine.js` (state machine) + `static/js/combat.js` (battle
@@ -21,8 +22,8 @@ read **[HANDOFF.md](HANDOFF.md)** first for current state and next steps.
 - Tests: `node tests/engine.test.js` (rules unit tests), `node tests/superbomber.test.js`,
   `node tests/ai-amphib.test.js` (AI seaborne invasions), `node tests/analyzer.test.js`
   (position analyzer odds), `node tests/ai-odds.test.js` (the computer opponent's battle odds
-  vs the real rules), and `node tests/smoke.test.js` (full AI-vs-AI games). Run all
-  six before any deploy. Live-game turn analysis: the `aa-turn` skill (`.claude/skills/`). (`tests/online.test.js` is manual —
+  vs the real rules), `node tests/games.test.js` (several live games, Joe's side per game) and
+  `node tests/smoke.test.js` (full AI-vs-AI games). Run all seven before any deploy. Live-game turn analysis: the `aa-turn` skill (`.claude/skills/`). (`tests/online.test.js` is manual —
   it needs a network token.)
 
 ## Source of truth: GitHub — one rule for every program
