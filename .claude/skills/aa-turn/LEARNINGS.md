@@ -1,7 +1,8 @@
 # What the games vs Robert taught
 
-Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-11, Nov-Dec 2026.
-A game with Joe as Axis has not started yet; when one does, add its lessons here.
+Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-13 so far, Nov-Dec 2026.
+Game 2 (`robert-axis`): Joe = Axis, Robert = Allies, started 2026-12-03. Add its lessons here,
+and say which game each lesson came from.
 
 Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
 and corrections showed: the board, the timing, how Robert plays, how Joe plays, and the mistakes
@@ -32,6 +33,17 @@ board. Check the file again before relying on one that is not listed.
 - A German tank reaches Archangel only by blitzing through an **empty** West Russia. One unit in
   West Russia stops it (and that unit is usually lost).
 
+**Southeast Asia and the islands (US, game 1 round 12).**
+- sz36 touches Burma, French Indochina, Malaya, sz35, sz37, sz47, sz48, sz61. A fleet in sz36
+  covers landings on all three and reaches Kwangtung/Kiangsu/Yunnan (via sz61) next turn.
+- East Indies (4) is sz37 only: from sz49 go sz47 → sz37. sz37 and sz47 are 3 moves from sz62, so
+  Japanese subs placed at Japan cannot reach them; sz36, sz48 and sz61 they can (2 moves).
+- India touches Persia: Japanese tanks reach India from Caucasus only through Persia
+  (Caucasus → Kazakh → Afghanistan → India is 3). Whoever holds Persia decides that route.
+- Kazakh (2) touches Caucasus, Russia, Novosibirsk, Persia, Sinkiang, Szechwan, Afghanistan.
+- Japan without transports cannot retake an island or a coastal territory with no land
+  neighbour of its own: one infantry holds it (planes kill it but cannot capture).
+
 **Russia's back country.** Vologda (2), Novosibirsk (1), Evenki, Kazakh (2) are worth taking
 with single infantry or a tank when empty. Caucasus (4, factory) touches Russia and West Russia
 directly: whoever holds it threatens Moscow every turn.
@@ -59,6 +71,11 @@ Order of play: **Soviet Union → Germany → UK → Japan → US.**
 - **Liberated land goes back to its original owner.** Karelia, Archangel and the rest taken back
   by the UK pay Russia. A captured factory can be used only by a power that held it at the start
   of its turn.
+- **Germany moves between the Soviets and the UK.** "Let the UK attack it" gives Germany a turn
+  to stack the territory first. Game 1 R13: West Russia held 4 Japanese units; Soviets now 96%
+  for ~2 infantry, UK after a German stack 72% risking the whole UK army.
+- **The UK places in India before Japan moves.** India with 6 infantry fell 75% to Japan's
+  Caucasus tanks and fighters; 3 more UK infantry placed on the UK turn made it 14%.
 - **Count when a bought unit can fight**: placed at end of turn, moves next turn. Subs placed in
   sz56 do not reach sz60 next turn (3 moves).
 - **Planes need a landing spot that was friendly at the start of the turn** (not one captured
@@ -87,6 +104,14 @@ all-in cases.
   minor territory like Archangel; he needs them defending at 4. Expect plane attacks only where
   the prize is big or the losses small.
 
+- **After a fleet trade he bought submarines** (game 1 R12: 5 subs, no surface ships). Count
+  them against every transport within 2 sea moves of Japan; destroyers are the answer.
+- **He leaves the rear empty.** Japan's Southeast Asia, East Indies and China had no units at
+  R12 while the army sat in Caucasus. List every empty enemy territory each Allied turn.
+- **He shares territories between his powers.** Japanese infantry and artillery sat in
+  German-owned West Russia; Japan's lone tank took Egypt.
+- **As the Allies:** not known yet (game 2 is the first). Record his openings here.
+
 ## 4. How Joe plays (match the advice to it)
 
 - **Total conquest** (every territory, not just capitals), so he plays a long game. As Allies:
@@ -102,6 +127,12 @@ all-in cases.
   buying more bombers. Answer with the escort's odds against the planes in range.
 - **He wants the numbers.** Every battle: the unit grid, "Strength X vs Y", win %, expected
   losses, and the counterattack. Read-aloud prose, short. Think two turns ahead.
+- **He will not spend a tank on a minor grab** that the enemy retakes next turn: use infantry
+  for grabs, keep tanks and artillery where they survive (game 1 R13, Kazakh).
+- **He asks "why not X instead?"** Answer with the two options side by side: odds, losses,
+  and what the enemy can do in between (turn order).
+- **He likes submarines.** When subs are the wrong tool (no enemy surface fleet, transports to
+  protect), say why and offer destroyers at the same cost.
 - **He corrects reads fast.** When his count differs from the screenshot read, his count wins.
 
 ## 5. Mistakes made in this game (do not repeat)
@@ -117,3 +148,6 @@ all-in cases.
 | Proposed a 59% Tokyo attack that risked every US plane | A capital attack is worth it near 90%+, or when losing the planes still leaves the Pacific won |
 | Splitting a stack where air can hit both halves | One stack the air cannot crack beats two it can |
 | Counted 8 Japanese fighters near Moscow; it was 1 fighter + 1 bomber | Artillery and AA icons look like planes: confirm aircraft counts |
+| Missed the UK's 4 inf + 1 art in Archangel and planned without them | Read every territory touching the capital and list them back before the plan |
+| Carried two big Pacific fleets forward in the position file after they were gone | Rebuild every fleet from the newest screenshot; never copy sea zones forward unread |
+| Sent a tank on a grab the enemy would retake | Grab with infantry; check who can retake it and with what |

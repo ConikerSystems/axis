@@ -1,6 +1,32 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-11-30 (v1.16.3 — checked against the official rulebook; Load a game position)_
+_Updated: 2026-12-03 (v1.17.0 — live-game coaching: aa-turn skill, two games vs Robert, one as each side)_
+
+## 2026-12-03 — live games vs Robert: aa-turn skill, two games, one per side
+Since 2026-11-30 the work has been coaching Joe through real A&A 1942 Online games against his
+brother Robert, plus the app changes that grew out of it (merged from `ai-odds-figures`):
+- **v1.17.0:** the computer AI plays with real battle odds; units drawn as nation-coloured
+  figures; board fixes (sz5 does not touch Norway; sz65 touches Western Canada and Alaska).
+- **Analyzer:** unit-by-unit battle grid with additive totals; factory sea zones and
+  new-factory options; optional per-trial hook in `simulate()`.
+- **`aa-turn` skill** (`.claude/skills/aa-turn/`): SKILL.md is the method (grid + "Strength X vs
+  Y" + win % + expected losses for every attack and every next-round defense; two turns ahead;
+  confirm unclear reads with a form). **LEARNINGS.md** holds what the games taught: routes,
+  turn-order timing, how Robert plays, how Joe plays, and mistakes not to repeat.
+- **Several games at once:** `node tools/game.js list | new <id> --side axis|allies | show | set`.
+  Each `games/<id>/game.json` holds Joe's side and the win rule (Joe's: **total conquest**).
+  The analyzer takes the side from it and warns on a mismatch. `tests/games.test.js` (6).
+
+**Live games (data in `games/`, gitignored, Mac only):**
+
+| Game | Joe | Where it stands |
+|---|---|---|
+| `vs-brother` | Allies | Soviet R13 being played. Newest position `r13-soviet.json`. Plan given: West Russia (4 inf, 1 art, 2 F, 98.7%) and Kazakh (2 Moscow inf + Sinkiang inf, 89%), tank stays home, buy 5 inf. US R12 grabbed SE Asia and the East Indies with the whole fleet massed in sz36. |
+| `robert-axis` | Axis | Started 2026-12-03; Robert's Soviet R1 already played. Only `r1-soviet.json` (standard opening) so far. |
+
+**Never act in the game** — advice only, never end a phase (Joe's rule).
+**One session per game:** keep each game's screenshots in its own session, and confirm which
+game a screenshot belongs to (`node tools/game.js list`).
 
 ## v1.16.3 (2026-11-30) — official rulebook check + Load a game position
 Joe supplied the official 1942 Second Edition rulebook PDF (text extracted with macOS PDFKit
@@ -117,184 +143,13 @@ noncombat ends cleanly — and that a 3rd fighter is refused rather than silentl
   amphibious assault declared on Finland.
 - Version `1.15.6 → 1.16.0`; `sw.js` cache `axis-v57 → axis-v58`.
 
-## v1.15.6 (2026-08-04) — security hardening + relay repo de-hardcoded
-- **Online play is OFF by default** and gated: the two 🌐 home buttons are grayed/locked
-  (solo & hotseat unaffected); a tap explains what it needs (a **private** relay repo — not
-  public — + a scoped token) and the risk. Admin has an enable toggle; accepting an invite
-  opts in automatically. Runs on **free GitHub** — the app site stays a public GitHub Pages
-  repo (Pages needs public on free; nothing secret is committed), and online play uses a
-  **separate private** relay repo.
-- **No relay account is hardcoded anymore.** `DEFAULT_REPO` in `online.js` is now empty; the
-  host enters their own **`owner/repo`** in Online Setup (stored in config, shared via the
-  invite `&r=`). This keeps any specific relay account out of the public source. Earlier notes
-  below mention a specific account — that is no longer baked into the code.
-- **XSS hardening + CSP:** all user/opponent-controlled strings (titles, names, ids, summary,
-  log) are HTML-escaped before `innerHTML`; a Content-Security-Policy meta blocks inline-script
-  execution and limits network to self + `api.github.com`; invite-link params (id/repo/token)
-  are validated at the entry point. See `LEARNINGS.md` for the reusable write-up.
-
-## v1.15.5 (2026-08-04) — enforce carrier deck limit (2 fighters)
-Stops a carrier from being offered to more fighters than its two-fighter deck holds.
-- **`combat.js`**: new `_seaLandingRoom(power, zone, excludeId)` = open deck slots minus
-  fighters already waiting (unseated) in the zone. `airLandingSpots` and `strandedAir` use it,
-  so a 3rd fighter isn't offered a slot two others already claimed.
-- **`combat.js`**: `airCanLandAfter` now requires an **open** deck (`carrierFighters < 2`) —
-  fixes a latent bug where `if (unitsAt(...))` on an array was always truthy, letting a fighter
-  attack when its only "landing" was a full (or nonexistent) carrier.
-- **`engine.js`**: carrier placement seats only up to remaining deck room.
-- **Tests:** `tests/engine.test.js` (+4) — 3rd-fighter-lost, room accounting, no-offer of a full
-  deck, airCanLandAfter full-carrier.
-
-## v1.15.4 (2026-08-04) — fighters land on a carrier bought this round
-Any power's fighter may now end noncombat over a sea zone where a **just-purchased carrier**
-will be placed, and land on it when it mobilizes (rulebook p.16). Applies to super fighters too
-(they're the `fighter` type). Combat-move eligibility (`airCanLandAfter`) already allowed the
-attack; this fills in the landing resolution:
-- **`engine.js`**: `_pendingCarrierZone(power, zone)` — bought a carrier + zone borders an owned
-  factory. `place()` seats waiting friendly fighters when a carrier is placed. `endMobilize()`
-  sweeps any fighter left with no deck (lost at sea).
-- **`combat.js`**: `endNoncombatMove` lets a fighter wait over a pending-carrier zone instead of
-  crashing; `strandedAir` no longer false-warns for it.
-- **Tests:** `tests/engine.test.js` (+4) — waits-and-lands, super-fighter variant, no-carrier
-  still-lost, bought-but-not-placed lost.
-
-## v1.15.3 (2026-08-04) — Super Fighter upgrade + AI awareness
-Makes the fighter buff a proper **upgrade** (parity with the Super Bomber) and teaches the AI.
-- **Super Fighter** (`engine.js`): US fighters now carry a `u.super` flag. Set on spawn (so
-  starting + newly built US fighters are super immediately) **and** at the US turn start,
-  where the existing fleet is upgraded uniformly — every US bomber → super bomber (type swap)
-  and every US fighter → super fighter — so a pre-existing air arm all becomes super at once.
-- **Stats** (`combat.js`): `pip()` now keys off `u.super` (self-describing) instead of an
-  option lookup — a super fighter attacks *and* defends at 6.
-- **AI awareness** (`ai.js`): the battle estimator `punch()` counts a super fighter as 6/6,
-  so the AI values, attacks, and defends with buffed US fighters correctly.
-- **Board** (`board.js`): super fighters are grouped/labelled **"Super Fighter"** (same way
-  the Super Bomber surfaces its name; both share their base silhouette).
-- **Tests:** `tests/superbomber.test.js` (16) — +upgrade-at-turn, +super-on-spawn/never-allied.
-
-## v1.15.2 (2026-08-04) — USA Super Bomber mode buffs
-When the **USA Super Bomber** option is on, the whole US air arm is stronger:
-- **Super Bomber** (`engine.js`): **move 24** (reaches anywhere on the map), **cost 12**
-  with its carried infantry (man) included — same price as a plain bomber, so the
-  bomber→super-bomber upgrade is now free. Strike/immunity behavior unchanged.
-- **US fighters** (`combat.js`): attack **and** defense of **6** (a guaranteed d6 hit) via
-  a `pip()` override — only US fighters, only while the option is on. All other powers'
-  fighters, and US fighters with the option off, are unchanged (still 3/4).
-- **Tests:** `tests/superbomber.test.js` (14) — updated stats/upgrade assertions + two new
-  fighter cases (buffed hit on a 6 with the option on; ordinary miss with it off).
-
-## v1.10.1 (2026-08-03) — modal scroll fix + delete local games
-- **Modal scroll fix** (`style.css`): `.modal-body` now `flex:1 1 auto; min-height:0` so tall
-  modals (e.g. Admin) scroll instead of clipping — the Admin Super Bomber toggle was
-  unreachable on short screens.
-- **Delete local games**: in-game **⚙ Menu → 🗑 DELETE GAME** (non-online) and a home-screen
-  **🗑 DELETE SAVED GAME** button (shown when an autosave exists) clear the local save.
-  Online games unchanged (🌐 MY ONLINE GAMES → DELETE, or in-game CANCEL GAME for both).
-
-## v1.10.0 (2026-08-03) — USA Super Bomber (Admin experimental)
-Opt-in super unit, **off by default**, fully backward-compatible (all existing tests +
-smoke unchanged). Enable in **⚙ Admin → USA Super Bomber**, then tick the option at game
-setup (hotseat or online).
-- **Unit** (`engine.js`): `superbomber` — cost **15**, move **8**, atk 4 / def 1, air; carries
-  a man. Replaces the US bomber in the purchase list; existing US bombers upgrade for +3
-  (`upgradeBomber`). Option `superBomber` lives in `game.options` (serialized → syncs online).
-- **Combat** (`combat.js`): a `superStrike` step runs after AA (so AA/fighter-soak resolves
-  first). Each attacking super bomber rolls once — any die **≤4** annihilates every enemy unit
-  at the target **and** the industrial complex (land or sea); on land the carried man drops in
-  to **seize** the territory. A miss (>4) is clean — the bomber flies home. Undefended enemy
-  territory: `resolveUnopposed` drops the man to seize it. Super bombers never fire in normal
-  rounds and can still run strategic bombing.
-- **UI**: purchase panel swap + upgrade control; Admin toggle (`axis.admin.superBomber`);
-  new-game option row; names/glyph/icon (shares the bomber silhouette); SBR button accepts it.
-- **Tests:** `tests/superbomber.test.js` (10) — stats, upgrade, strike hit/miss, AA shoot-down,
-  fighter soak, sea, undefended seize. Browser-tested end-to-end (admin → setup → US purchase).
-
-## v1.9.7–1.9.8 (2026-08-02) — relay moved to a dedicated throwaway account (<your-relay-account>/<relay-repo>)
-
-## v1.9.7–1.9.8 (2026-08-02) — relay moved to a dedicated throwaway account
-- _(superseded in v1.15.x — `DEFAULT_REPO` is now empty; the relay repo is entered in Online Setup, not hardcoded.)_ Historically the relay repo lived on a dedicated throwaway account. The online-play relay now
-  lives on a separate, valueless GitHub account that owns *only* the games repo — so a
-  worst-case token leak (or a mis-scoped token) touches nothing of value on the main
-  `ConikerSystems` account. This is the zero-human-error guarantee from the analysis below.
-- `Online.defaultRepo` is now exported; the invite-link `&r=` check in `ui.js` compares
-  against it instead of a hardcoded string (so the relay owner only has to change in one
-  place).
-- **The host token must be created under the `<your-relay-account>` account**, scoped to
-  `<your-relay-account>/<relay-repo>`, Contents R/W only. Online play only — local hotseat / vs-AI
-  games never touch GitHub.
-
-### Online-play setup — recorded facts (for future sessions)
-- **Relay repo:** `<your-relay-account>/<relay-repo>` (private) on Joe's dedicated/throwaway GitHub
-  account — holds only `games/<id>.json`, nothing of value.
-- **Host token:** fine-grained PAT named **`axis_multiplayer`**, made under the
-  `<your-relay-account>` account, scoped to that one repo. Permissions: **Contents: Read and
-  write** + **Metadata: Read-only** (auto). Nothing else.
-- **Token expires: 2027-08-02.** ⏰ Before then, regenerate a new fine-grained token the
-  same way and re-paste it into the app's Online Setup, or online play stops (the app
-  will reject the expired token with a 401). Local games are unaffected.
-- The token value is **never** stored in this repo — it lives only in Joe's password
-  manager and in `localStorage` on the host device. Do not commit it anywhere.
-
-## v1.9.4–1.9.6 (2026-08-02) — near-real-time multiplayer + token lockdown
-
-**v1.9.4 — live spectating (Option A from MULTIPLAYER-EVAL).** Two-player "Play by
-GitHub" now feels near-live over the existing relay, no new infra:
-- `online.js`: `startSpectating`/`stopSpectating`/`isSpectating` — a continuous ~4s
-  poller that fires for **every** new file sha (advances the known sha internally),
-  alongside the unchanged turn-handoff `startPolling`.
-- `ui.js`: the active player publishes a snapshot at **each phase boundary**
-  (`pushSpectate`; `turnSeat` stays theirs), and the old "WAITING" screen became
-  "WATCHING" — it mirrors the opponent's in-progress board move-by-move and
-  auto-unlocks when the baton (`turnSeat`) flips. CAS on the file sha unchanged.
-
-**v1.9.5–1.9.6 — token can never expose the account.** The invite link a host texts
-carries their GitHub token, so the app now hard-locks what token it will store:
-- **Only fine-grained tokens** (`github_pat_…`) are accepted. Classic/OAuth tokens
-  (`ghp_…`, account-wide) are **rejected outright — no override** (`openOnlineSetup`).
-- **Server-confirmed** defense in depth: `Online.tokenScopes()` reads GitHub's
-  `X-OAuth-Scopes` header; if the token reports any account-wide (classic) scopes it's
-  refused and the bad token is cleared from storage.
-- Online Setup now shows the **full numbered token steps** in-app (repo-only, contents
-  R/W only, "do NOT choose All repositories").
-
-### How to make the host token (give this to anyone hosting)
-1. GitHub → avatar → **Settings → Developer settings → Personal access tokens →
-   Fine-grained tokens → Generate new token** (or tap "COPY GITHUB TOKEN-PAGE LINK" in
-   Online Setup).
-2. Name it (e.g. **axis-relay**), set an expiry.
-3. **Resource owner:** the **<your-relay-account>** account · **Repository access → Only select
-   repositories → `axis`** (never "All repositories"). Sign into GitHub as that
-   account (not ConikerSystems) when creating the token.
-4. **Permissions → Repository → Contents → Read and write.** Everything else "No access."
-5. Generate → copy (`github_pat_…`) → paste into Online Setup.
-
-### Security analysis — separate repo vs separate account (requested)
-- **The real lock is GitHub's server-side token scoping.** A fine-grained token limited
-  to `axis-multiplayer` + Contents-only literally cannot read/write any other repo, or touch
-  settings/billing/secrets/repo-deletion. GitHub enforces this — not our code.
-- **A separate *repo* (same account) adds NO security** when the token is fine-grained
-  and repo-scoped: such a token already can't see any other repo. It would only matter
-  against a broad token, which the app now refuses anyway.
-- **A separate *account* is the only thing that adds isolation.** A throwaway free GitHub
-  account (e.g. `coniker-games`) that owns *only* `axis-multiplayer` means even a worst-case
-  leak — or a mis-created "All repositories" token — touches a valueless account, never
-  the main one. Cost: manage one extra free account; point `DEFAULT_REPO` in `online.js`
-  at `<newaccount>/<relay-repo>`. **Recommended if you want a zero-human-error guarantee.**
-  ✅ **Done (v1.9.7–1.9.8)** — relay originally moved to a dedicated throwaway account.
-  🔁 **Updated (v1.15.6)** — `DEFAULT_REPO` is now **empty**: the relay repo is entered by the
-  host in Online Setup (stored in config, shared via the invite link), so **no specific account
-  is baked into the public source**. Whatever repo you use, the token must be fine-grained and
-  scoped to **only** that one repo (Contents read/write), so a leak can't touch anything else.
-  (Fine-grained PATs scope by the repo's internal ID, not its name, so renaming a repo doesn't
-  invalidate an existing token; a different repo/account or an expired token needs a new one.)
-
-## Older sessions (v1.1–v1.9.3)
+## Older sessions (v1.1–v1.15.6)
 Moved verbatim to [HANDOFF_ARCHIVE.md](HANDOFF_ARCHIVE.md). None hold open items.
 
 ## Where things stand
 A **complete, playable** digital edition of Axis & Allies 1942 Second Edition as an
 installable PWA. Engine, combat resolver, AI opponent, SVG board, and full UI are built
-and verified. **Current version: v1.16.3** (`static/js/version.js`; `sw.js` cache `axis-v61`),
+and verified. **Current version: v1.17.0** (`static/js/version.js`; `sw.js` cache `axis-v62`),
 live at https://conikersystems.github.io/axis/. As of v1.16.1 (2026-11-30): engine tests 74,
 AI-amphib 12, super-bomber 16, analyzer 12 and AI-vs-AI smoke games all green.
 Verified end-to-end in a browser: setup → purchase → drag-drop combat move → dice battle
@@ -338,8 +193,8 @@ board (with artillery support, casualties, capture) → noncombat with stranded-
 - Local preview: `python3 -m http.server 8642` in the repo root → open `localhost:8642`.
   (A `.claude/launch.json` "axis" config exists for the preview tool.)
 - Tests: `node tests/engine.test.js`, `node tests/superbomber.test.js`,
-  `node tests/ai-amphib.test.js`, `node tests/analyzer.test.js`, `node tests/smoke.test.js`.
-  Run all five before deploy
+  `node tests/ai-amphib.test.js`, `node tests/analyzer.test.js`, `node tests/ai-odds.test.js`,
+  `node tests/games.test.js`, `node tests/smoke.test.js`. Run all seven before deploy
   (`tests/online.test.js` is manual; it needs a network token). Node 26.8.2 is installed on
   the Mac (Homebrew, 2026-09-15): all offline suites pass there (72 / 16 / 12 / 11 / smoke OK),
   and `.claude/source.json` `"test"` runs them as the autosave gate.
@@ -349,10 +204,9 @@ board (with artillery support, casualties, capture) → noncombat with stranded-
   `node tools/convert-triplea.js <that repo>`.
 
 ## Next steps
-0. **Joe's live game (Allies vs his brother):** he is sending screenshots. Transcribe into
-   `games/<name>/position.json`, run `node tools/analyze.js`, report the math + odds +
-   recommended purchase / attacks / noncombat defense. Ask him to confirm anything a
-   screenshot can't show (bank IPCs, cargo aboard transports, whose turn and phase).
+0. **Joe's live games vs Robert:** load the `aa-turn` skill, run `node tools/game.js list`, ask which
+   game a screenshot is from if unsure, transcribe into `games/<id>/`, analyze, answer with counts and
+   odds. After each game (or a big lesson) add to `.claude/skills/aa-turn/LEARNINGS.md`.
 1. Next AI gap: strategic bombing raids (the AI never bombs).
 2. On iPad Safari: open the Pages URL → Share → Add to Home Screen. Use the in-app 🔄
    Update button after future deploys.
