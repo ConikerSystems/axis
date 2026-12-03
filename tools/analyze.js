@@ -21,6 +21,7 @@ const path = require("path");
 const { loadPosition, resolveSpace, resolvePower, resolveUnit, UNITS, POWERS, SIDES, Game, MAP } = require("./analyzer/position.js");
 const { simulate, simulateSBR, OOL_ATTACK } = require("./analyzer/sim.js");
 const { attackReach, toBattle } = require("./analyzer/reach.js");
+const Games = require("./game.js");
 
 const NAMES = { soviet: "Soviet Union", germany: "Germany", uk: "United Kingdom", japan: "Japan", us: "United States" };
 const pct = (x) => (100 * x).toFixed(1) + "%";
@@ -45,9 +46,10 @@ function countTypes(units) {
 const tuvOf = (units) => units.reduce((s, u) => s + (UNITS[u.type].facility ? 0 : UNITS[u.type].cost), 0);
 
 // ---------------------------------------------------------------- board summary
-function boardSummary(g, side) {
+function boardSummary(g, side, meta) {
   const L = [];
   L.push("## Board");
+  if (meta) L.push(`Game **${meta.id}** vs ${meta.opponent}: Joe plays the **${meta.joe.toUpperCase()}** (${meta.joe_powers.join(", ")}). Win rule: ${Games.WIN_RULES[meta.win] || meta.win}.`);
   L.push(`Round ${g.round} · ${NAMES[g.current]} to move (${g.phase}) · you are the **${side.toUpperCase()}**`);
   L.push("");
   L.push("| Power | Side | Bank | Income | Territories | Units | Unit value (IPC) | Capital |");
@@ -64,7 +66,15 @@ function boardSummary(g, side) {
   for (const s of ["axis", "allies"]) L.push(`| **${s.toUpperCase()}** | | ${tot[s].bank} | ${tot[s].inc} | | | ${tot[s].tuv} | |`);
   L.push("");
   const vcA = g.victoryCityCount("axis"), vcL = g.victoryCityCount("allies");
-  L.push(`Victory cities: Axis ${vcA} (wins at 9) · Allies ${vcL} (wins at 10) — checked at the end of each round (after the US turn).`);
+  const win = meta ? meta.win : "victory-cities";
+  if (win === "victory-cities") L.push(`Victory cities: Axis ${vcA} (wins at 9) · Allies ${vcL} (wins at 10) — checked at the end of each round (after the US turn).`);
+  else L.push(`Victory cities: Axis ${vcA} · Allies ${vcL} — NOT the win condition in this game (${win}); they count only for income and position.`);
+  if (win === "total-conquest") {
+    const land = Object.keys(g.owner).filter(id => g.owner[id] && !g.space(id).sea);
+    const held = (sd) => land.filter(id => SIDES[g.owner[id]] === sd).length;
+    const enemy = side === "axis" ? "allies" : "axis";
+    L.push(`Total conquest: Axis hold ${held("axis")} land territories, Allies ${held("allies")}. Joe's side still has to take all ${held(enemy)} held by the ${enemy.toUpperCase()}.`);
+  }
   L.push(`Economy: Axis earn ${tot.axis.inc}/round vs Allies ${tot.allies.inc}/round; unit value on the board Axis ${tot.axis.tuv} vs Allies ${tot.allies.tuv}.`);
   // factories, every power: where it can place, and the sea zones its ships can go in
   const seaOf = (id) => (g.space(id).conn || []).filter(c => g.space(c) && g.space(c).sea);
@@ -289,11 +299,19 @@ function main() {
   const a = args(process.argv.slice(2));
   if (!a._[0]) { console.error("usage: node tools/analyze.js <position.json> [--battle b.json] [--trials N] [--hold 0.8] [--json out.json]"); process.exit(2); }
   const spec = JSON.parse(fs.readFileSync(a._[0], "utf8"));
+  // The game folder's game.json says which side Joe plays in THIS game.
+  const meta = Games.gameFor(a._[0]);
+  const preWarn = [];
+  if (meta) {
+    if (!spec.side) spec.side = meta.joe;
+    else if (String(spec.side).toLowerCase() !== meta.joe) preWarn.push(`position says side "${spec.side}" but game.json says Joe plays ${meta.joe} — check which game this is`);
+  }
   const { game: g, side, warnings } = loadPosition(spec);
+  warnings.unshift(...preWarn);
   const out = [];
   out.push("# Axis & Allies 1942 (2nd Edition) — position analysis · STANDARD rules");
   if (warnings.length) out.push("**Check the transcription:**\n" + warnings.map(w => "- " + w).join("\n"));
-  out.push(boardSummary(g, side));
+  out.push(boardSummary(g, side, meta));
 
   if (a.battle) {
     const b = JSON.parse(fs.readFileSync(a.battle, "utf8"));

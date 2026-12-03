@@ -1,9 +1,20 @@
 ---
 name: aa-turn
-description: Live Axis & Allies 1942 2nd Edition game-time analysis from Joe's iPad screenshots (A&A 1942 Online vs his brother Robert; Joe plays all Allies). For every turn — his or the enemy's — give purchase, combat, casualty, noncombat and placement recommendations with the unit-by-unit count grid and the odds, under the standard rules. Use whenever Joe sends a game screenshot, says whose turn it is ("UK turn", "Japan's turn"), or asks what to buy, attack, take as a casualty, where to land or place, or whether a position will hold.
+description: Live Axis & Allies 1942 2nd Edition game-time analysis from Joe's iPad screenshots (A&A 1942 Online, usually vs his brother Robert). Joe may have several games going at once and picks Axis or Allies per game. For every turn — his or the enemy's — give purchase, combat, casualty, noncombat and placement recommendations with the unit-by-unit count grid and the odds, under the standard rules. Use whenever Joe sends a game screenshot, says whose turn it is ("UK turn", "Japan's turn"), or asks what to buy, attack, take as a casualty, where to land or place, or whether a position will hold.
 ---
 
 # Axis & Allies turn analysis (live game)
+
+**Which game, which side.** Joe can run several games at once, Axis in one and Allies in
+another. Run `node tools/game.js list` first. Each game folder (`games/<id>/`) has a `game.json`
+with Joe's side, his powers, the opponent and the win rule. If more than one game is active and
+the screenshot or message does not make it obvious (e.g. "Germany's turn" is Joe's move in an
+Axis game and Robert's in an Allies game), ask with a form which game it is. Start a new one with
+`node tools/game.js new <id> --side axis|allies --opponent Robert` (it writes a round-1 position
+from the standard setup). "Joe's turn" below means a power on his side in THAT game.
+
+**Read [LEARNINGS.md](LEARNINGS.md) first**: the routes that decided the first game, turn-order
+timing, how Robert plays Germany and Japan, how Joe plays, and the mistakes made so far.
 
 Joe is mid-game and moves when he's ready. **Speed first:** a recommendation within a few tool
 calls, then refine. He has already moved without waiting once when the analysis ran long.
@@ -12,33 +23,71 @@ calls, then refine. He has already moved without waiting once when the analysis 
 
 - **Standard 1942 2nd Edition rules only** (`RULES.md`, checked against Joe's rulebook). The
   analyzer forces every house rule off. Never apply Super Bomber/Fighter or closed straits.
-- **Never present a guess as a fact.** If a stack or count is hidden on the screenshot, say what
-  you assumed and ask. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
+- **Never present a guess as a fact.** If a stack or count is hidden or unclear on the screenshot,
+  ask Joe with an AskUserQuestion **form** (options he can tap), before building on it.
+- **Aircraft counts decide threats — confirm them.** On the iPad map, artillery and AA icons can
+  look like planes at a glance. The first US round-5 Moscow check counted 8 Japanese fighters in
+  range; Joe corrected it to 1 fighter + 1 bomber. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
+- **A carrier bought this turn can take fighters** (Joe, 2026-12-01): in noncombat, existing
+  fighters may land in a sea zone next to a factory where the new carrier will be placed, and a
+  newly bought fighter may be placed on a new or existing carrier there. Count those fighters in
+  the defense. Carrier capacity is 2.
+- **Ship cover decides Atlantic convoys.** Germany's fighters staged in France reach sz8, sz9 and
+  sz13 and can get home; Robert adds 1-2 fighters when he sees a target. Check the escort against
+  3-5 German fighters before sending transports, and don't buy transports the convoy can't protect.
+- **Joe's iPad board is the reference map.** Where it differs from the TripleA-derived map data,
+  fix `tools/convert-triplea.js` (`BOARD_FIXES_REMOVE`) and `static/js/map-data.js` together, and
+  add a test. Known: sea zone 5 does NOT touch Norway (only Finland, Karelia, Baltic States, plus
+  Germany, NW Europe, Sweden, sz6).
+- **Check every coast a sea zone touches before saying a transport can't load.** US round 8:
+  I said a transport in sz65 couldn't pick up the Western US infantry. It can: they walk to
+  Western Canada, which touches sz65, as does Alaska. Read `MAP_DATA.spaces[sz].conn` and don't
+  go from memory.
+- **Liberation returns land to its original owner.** Karelia, Archangel etc. taken back from
+  Germany by the UK go to Russia: Russia collects the IPC and gets the factory, not the UK.
+- **Fighter range counts every friendly landing spot, including small islands.** German fighters
+  reach sz3 by landing in Iceland (German-held). Check Iceland, Wake, Iwo Jima-type islands before
+  calling a sea zone safe for a lone transport.
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
-- Game data stays local in `games/vs-brother/` (gitignored). Never commit it.
+- Game data stays local in `games/<id>/` (gitignored). Never commit it.
 
 ## 1. Update the position (fast)
 
-Reuse the newest position file in `games/vs-brother/` (`ls -t games/vs-brother/r*.json | head`)
+Reuse the newest position file in the game's folder (`node tools/game.js show <id>` names it)
 and change **only what the screenshots show changed**: losses, moves, purchases placed, captures
 (`control` holds only territories whose owner differs from the printed start), banks, `toMove`,
-`phase`, `round`. Save as `r<round>-<power>[-note].json`. Format: header of
+`phase`, `round`. Save as `r<round>-<power>[-note].json` in that folder. `"side"` can be left out: the
+analyzer takes it from `game.json` (and warns if a file says otherwise). Format: header of
 `tools/analyzer/position.js`.
 
 Battle screens are exact: read each row (value 1 to 4, attacker left, defender right, `xN`
 counts, the fuel stack `1/4` / `2/4` on fighters) and use those numbers over the map.
 
+**Reading the board yourself — iPhone Mirroring** (tested 2026-12-02): Joe runs the game on his
+iPhone and mirrors it to the Mac (app `com.apple.ScreenContinuity`). `app_screenshot` +
+`app_zoom` read stacks clearly; `app_drag` pans the map (it has momentum: drag ~100-200 px);
+the ☰ menu (top right) opens War Diary / War Report. Needs: Mac unlocked, the Claude window NOT
+in full screen (a full-screen Space refuses every click and drag), and the iPhone locked
+("iPhone in Use" otherwise). Scrolling inside the War Report did not work. "Follow Player"
+snaps the camera to the moving power. **Never end a phase, buy, move or commit anything** —
+read only (Joe's rule). Joe's iPad screenshots are still sharper for small counts.
+
 ## 2. Run the numbers
 
 ```bash
-node tools/analyze.js games/vs-brother/<pos>.json                                  # whole board: threats + attacks
-node tools/analyze.js games/vs-brother/<pos>.json --battle games/vs-brother/b-<x>.json --trials 10000
+node tools/analyze.js games/<id>/<pos>.json                                  # whole board: threats + attacks
+node tools/analyze.js games/<id>/<pos>.json --battle games/<id>/b-<x>.json --trials 10000
 ```
 
 Battle file: `{"battles":[{"attacker":"uk","target":"sz5","from":{"sz8":{"cruiser":3},"united_kingdom":{"fighter":3}},"amphib":{"sz8":{"inf":3,"tank":2}},"bombard":{"sz8":{"cruiser":3}},"add_defenders":{"inf":2}}]}`.
 Put several options in one file and compare them in one run. For a mid-battle question (after
 round 1), write a small position with only the survivors and simulate the rest.
+
+**The counts and the odds are the answer** (Joe, 2026-12-02: "The counts and odds of each
+attack or prep for a next round defense is key"). Every attack Joe could make, and every stack
+he is setting up to survive the enemy's next round, gets the unit counts on both sides and the
+simulated odds. A recommendation without them is incomplete.
 
 **Every battle shown to Joe gets the grid** (the analyzer prints it):
 
@@ -64,6 +113,15 @@ called UNLIKELY was 75% and won.
    income ≥ 1, usable from next turn, places up to its IPC value). The analyzer lists the
    candidates. Say why one is or isn't worth it (e.g. UK in South Africa: 2 units a turn, far
    from the fight).
+   **Think at least two turns ahead** (Joe, 2026-12-02): for every option, work out the turn
+   its units can actually fight. New units are placed at end of turn in the factory zone, so
+   measure the distance from there (BFS on `map-data.js`). Then simulate that battle against
+   Robert's likely builds for every enemy turn before it: low, usual (what he bought last turn,
+   e.g. Japan +1 carrier +2 fighters) and all-in. Prefer units that keep options open.
+   Lessons from US round 8:
+   - A transport and 2 infantry left the Pacific short when Japan grew its navy.
+   - Subs placed in sz56 cannot hit sz60 next turn, because it is 3 moves away. Bombers from
+     Western US can, then land on Iwo Jima at exactly 6 moves.
 3. **Combat**, each attack with its grid and odds, plus the counterattack it invites.
 4. **Casualties.** Default order: cheapest attack value first (carrier 1, then destroyer 2,
    then cruiser/fighter 3, bomber 4), with these exceptions:
@@ -81,20 +139,53 @@ called UNLIKELY was 75% and won.
    Move transports under the fleet's cover when they can reach it.
 6. **Placement**: exactly where each purchased unit goes and why.
 
-## 4. Enemy's turn (Robert: Germany or Japan)
+## 4. Enemy's turn (the opponent's powers in that game)
 
 Joe sends the board before or during Robert's turn. Show what Robert can hit, with the grid and
-odds for each threat Joe cares about (capitals: Moscow, London, Washington, plus Honolulu, San
-Francisco, Paris), and his most likely purchase and attacks. Then say what Joe should prepare
+odds for each threat Joe cares about (Joe's capitals and factories first: as Allies Moscow,
+London, Washington, Honolulu, San Francisco; as Axis Berlin, Tokyo, Rome, plus forward factories),
+and his most likely purchase and attacks. Then say what Joe should prepare
 on his next power's turn. Order of play: Soviet Union → Germany → UK → Japan → US.
 
 ## 5. Strategy anchor
 
-Kill Germany first: Rome → Leningrad → Berlin, then one Pacific victory city. Hold Moscow,
-London, Honolulu, San Francisco and Paris. Victory is checked after the US turn: Axis need 9 of
-13 cities, Allies 10.
+**Win rule: total conquest** (Joe, 2026-12-02: "all territories have to be conquered, not just the
+winning capitals"). Each `game.json` records it (`"win": "total-conquest"`). The game does not end
+at 9 or 10 victory cities, and not when one capital falls: a power that loses its capital stops
+collecting income and cannot buy, but its units keep fighting until every territory is taken.
+So:
+- **Capitals are the economic kill**: taking one turns off that power's income for good unless
+  it is liberated. Still the top target.
+- **The game is long.** Trading units at a loss to grab a city early is worse than it looks;
+  income over many rounds wins. Never treat a victory-city count as a threat in itself.
+- **Every territory must fall in the end**, so leftover enemy islands, Africa and Siberia matter
+  late. Plan transports and forward factories for the mop-up, not only the main front.
+
+**When Joe plays the Allies**: kill Germany first (Berlin), hold Moscow as the fortress, squeeze
+Japan's income from the Pacific (island factories, cut the money islands), surround Germany
+through Karelia and Normandy rather than a long-shot Berlin attack. Every Allied turn checks
+Moscow's defense, counting what Russia can build, the Vologda fighters, and UK fighters on the
+sz5 carrier (3 moves to Moscow; London's are 5 and cannot).
+
+**When Joe plays the Axis**: the Axis start poorer (71 vs 97 IPC) but stronger on the board, so
+they must win income early before the US arrives.
+- **Germany**: knock out the UK's Atlantic fleet and fighters in round 1 if the odds are good,
+  build land units for the push on Moscow, and keep enough at home and in France against UK/US
+  landings. Hold Karelia and the Baltic coast; take Africa's income when it is cheap.
+- **Japan**: destroy the US and UK ships in reach in round 1 (Pearl Harbor sz53, sz35 / sz37 near
+  India), then take China, India and the money islands with transports. Build a factory on the
+  Asian coast (Manchuria, Kiangsu or French Indochina) so land units reach the front, and drive on
+  India and Moscow from the east.
+- **Together**: converge on Moscow (Germany from the west, Japan from India/Caucasus/Kazakh)
+  while the US is still building up. Moscow falling turns off Russia's income; then London.
+- **Defend the capitals**: watch the US+UK shuck into France/Germany and US pressure on Tokyo.
+  Every Axis turn checks Berlin's and Tokyo's defense against everything that can reach.
 
 ## 6. Keep it improving
 
 When Joe corrects a rule or a read, fix it here (and in the analyzer if it's a rule), then
 commit the skill and tool change. Game files stay local.
+
+After each game (or when Joe asks to "learn from it"), go back through his messages and
+screenshots and add to `LEARNINGS.md`: new routes and distances (checked in `map-data.js`),
+timing lessons, what Robert did and how it turned out, Joe's preferences, and any mistake made.

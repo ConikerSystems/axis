@@ -1,0 +1,119 @@
+# What the games vs Robert taught
+
+Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-11, Nov-Dec 2026.
+Game 2 (`robert-2-axis`): Joe = Axis, Robert = Allies, started 2026-12-02. Add its lessons here.
+
+Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
+and corrections showed: the board, the timing, how Robert plays, how Joe plays, and the mistakes
+made here so they are not made again. No game positions are stored here (those stay in
+`games/`, gitignored). Add to it after every game.
+
+## 1. The board: routes that decided the game
+
+All checked against `static/js/map-data.js` (BFS on `MAP_DATA.spaces[id].conn`) and Joe's iPad
+board. Check the file again before relying on one that is not listed.
+
+**UK to Russia (the shuttle).**
+- United Kingdom touches sz6, sz7, sz8 (and Eire). UK ships are placed only there, never sz9.
+- sz5 touches sz6, Baltic States, Finland, Germany, Karelia, NW Europe, Sweden. **Not Norway, not sz4.**
+- One-turn shuttle: transports in sz5 move to sz6, load in London, return to sz5, unload in
+  Karelia. 4 transports = 8 units a turn, so the UK buys up to 8 land units a turn and no more.
+- Units bought in London this turn land in Karelia next turn and fight the turn after that.
+- Karelia (2, factory) touches sz4, sz5, Archangel, Baltic States, Belorussia, Finland, West Russia.
+- Archangel touches sz4, Evenki, Karelia, Russia, Vologda, West Russia: a safe step toward
+  Moscow that Ukraine does not reach.
+- Distances: London → sz5 is 2; sz5 → Moscow 3; London → Moscow 5 (London's fighters cannot
+  reach Moscow in one move, the sz5 carrier's can).
+
+**Germany's reach.**
+- Germany → sz5 is 1, Karelia 2, West Russia and Archangel 3.
+- German fighters staged in France reach sz8, sz9, sz13 and get home. They reach sz3 by landing
+  in Iceland while Germany holds it.
+- A German tank reaches Archangel only by blitzing through an **empty** West Russia. One unit in
+  West Russia stops it (and that unit is usually lost).
+
+**Russia's back country.** Vologda (2), Novosibirsk (1), Evenki, Kazakh (2) are worth taking
+with single infantry or a tank when empty. Caucasus (4, factory) touches Russia and West Russia
+directly: whoever holds it threatens Moscow every turn.
+
+**The Pacific.**
+- Islands touch one sea zone each: Philippines sz48, Borneo sz47, East Indies sz37, New Guinea
+  sz49, Iwo Jima sz59. **An amphibious landing comes from that zone only** (Borneo is sz47, not sz48).
+- sz48 touches sz36, sz47, sz49, sz50, sz51, sz60, sz61 and Philippines. From sz48: sz61 (Kiangsu,
+  Kwangtung) is 1, sz35 (India) 2, sz37 2, sz62 (Manchuria) 2.
+- Japan touches sz60 and sz62. Japan → sz47 is 3; Iwo Jima → Japan 3; Philippines → Japan 3.
+- Western US bombers reach sz60 and land on Iwo Jima at exactly 6 moves.
+- sz65 touches Western Canada and Alaska: a transport there loads Western US infantry that walk
+  to Western Canada first.
+- India touches sz35, Burma and Persia; India → West Russia is 3.
+
+## 2. Timing: turn order decides who gets there first
+
+Order of play: **Soviet Union → Germany → UK → Japan → US.**
+- **Arrival vs the enemy's move.** A stack that has to be in Moscow before Germany's attack must
+  move the turn before Germany moves. The plan "keep them in Karelia and move next turn" arrived
+  one Germany turn too late; moving to Archangel at once was right.
+- **The UK moves before Japan.** A territory the UK liberates (India) builds and holds through
+  Japan's turn only if the UK places there first. The US moves last, so US gains face Russia's
+  and Germany's moves before they can be reinforced again.
+- **Liberated land goes back to its original owner.** Karelia, Archangel and the rest taken back
+  by the UK pay Russia. A captured factory can be used only by a power that held it at the start
+  of its turn.
+- **Count when a bought unit can fight**: placed at end of turn, moves next turn. Subs placed in
+  sz56 do not reach sz60 next turn (3 moves).
+- **Planes need a landing spot that was friendly at the start of the turn** (not one captured
+  this turn). Carriers hold 2.
+
+## 3. How Robert plays
+
+As Germany and Japan (game 1). How he plays the Allies is not known yet: watch game 2.
+
+Patterns seen over this game. Use them for "what will he do", but still show the low / usual /
+all-in cases.
+- **Japan drives on Moscow from the Caucasus.** He built a factory in Caucasus and attacked
+  Moscow from it twice, losing both times (round 10: lost 1 fighter, 2 inf, 2 art, 2 tanks).
+  Expect him to keep trying while Caucasus is Japanese.
+- **He combines Germany and Japan in one territory.** Germany's Ukraine army moved into Caucasus
+  to stand with Japan's. Count both powers' units in every Moscow threat.
+- **He throws fighters at fleets.** Germany sent its fighters at the UK fleet in sz5 and lost
+  them. Escort transports with carriers + fighters and he pays for it.
+- **He snipes lone transports.** Any transport without escort within German or Japanese fighter
+  or bomber range is a target. Check range including small islands.
+- **He grabs anything left empty** (French West Africa, small territories on Africa's coast).
+- **He stacks capitals when threatened.** Tokyo infantry went 6 → 7 → 9 once the US fleet sat
+  next to it; Berlin kept about 15 infantry all game. A capital attack that is "59% now" rarely
+  improves by waiting unless the attacker's build outgrows his.
+- **He keeps his own planes.** Joe's read (2026-12-02): Robert won't trade his fighters for a
+  minor territory like Archangel; he needs them defending at 4. Expect plane attacks only where
+  the prize is big or the losses small.
+
+## 4. How Joe plays (match the advice to it)
+
+- **Total conquest** (every territory, not just capitals), so he plays a long game. As Allies:
+  hold Moscow as a fortress, let Russia build, cut Japan's IPC
+  from the Pacific, surround Germany (Normandy and Karelia) instead of a long-shot Berlin attack.
+- **Forward factories.** Built US industrial complexes on the Philippines and Borneo to place
+  units near Japan. Check where those units can be next turn.
+- **Cheap grabs.** A tank or single infantry takes an empty territory for the IPC and comes back.
+  Look for these every Allied turn and list them.
+- **Blocker logic.** He thinks about which empty territory lets an enemy tank through, and
+  whether one unit there is worth losing.
+- **Protect transports.** He asks about destroyers and fighters to cover transports before
+  buying more bombers. Answer with the escort's odds against the planes in range.
+- **He wants the numbers.** Every battle: the unit grid, "Strength X vs Y", win %, expected
+  losses, and the counterattack. Read-aloud prose, short. Think two turns ahead.
+- **He corrects reads fast.** When his count differs from the screenshot read, his count wins.
+
+## 5. Mistakes made in this game (do not repeat)
+
+| Mistake | What to do instead |
+|---|---|
+| Read a Japanese sub in sz44 that was 1 infantry on the Solomons | Ask with a form when an icon is small or stacked |
+| Put Finland's tank in Karelia and Karelia's units in Finland | Repeat the per-territory read back to Joe before the plan |
+| Counted London as 6 inf + 1 art; it was 6 inf | Same: confirm counts that change the buy |
+| "Stay in Karelia, move next turn" arrived after Germany's attack | Check each move against the turn order (section 2) |
+| Amphib to Borneo from sz48 | The island's one sea zone only (section 1) |
+| Plan assumed the Japanese bomber could not reach sz49 | Find every enemy bomber and its range before calling a zone safe |
+| Proposed a 59% Tokyo attack that risked every US plane | A capital attack is worth it near 90%+, or when losing the planes still leaves the Pacific won |
+| Splitting a stack where air can hit both halves | One stack the air cannot crack beats two it can |
+| Counted 8 Japanese fighters near Moscow; it was 1 fighter + 1 bomber | Artillery and AA icons look like planes: confirm aircraft counts |

@@ -57,6 +57,20 @@ for (const m of xml.matchAll(/<connection t1="([^"]+)" t2="([^"]+)"\/>/g)) {
   a.connections.push(b.id); b.connections.push(a.id); nConn++;
 }
 
+// --- board fixes: where the TripleA port differs from the official A&A 1942 Online board ---
+// Joe's iPad game is the reference. Each entry is a connection the official board does NOT have.
+const BOARD_FIXES_REMOVE = [
+  ["5 Sea Zone", "Norway"], // Joe, 2026-12-01: "Z5 does not connect to Norway. It only connects to Finland, Karelia and Baltic States."
+];
+for (const [n1, n2] of BOARD_FIXES_REMOVE) {
+  const a = spaces[n1], b = spaces[n2];
+  if (!a || !b) { console.error("board fix names unknown space: " + n1 + " / " + n2); process.exit(1); }
+  if (!a.connections.includes(b.id)) { console.error("board fix: no connection to remove " + n1 + " / " + n2); process.exit(1); }
+  a.connections = a.connections.filter(id => id !== b.id);
+  b.connections = b.connections.filter(id => id !== a.id);
+  nConn--;
+}
+
 // --- owners ---
 for (const m of xml.matchAll(/<territoryOwner territory="([^"]+)" owner="([^"]+)"\/>/g)) {
   spaces[m[1]].owner = POWER[m[2]];
