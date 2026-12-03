@@ -1,7 +1,7 @@
 # What the games vs Robert taught
 
 Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-11, Nov-Dec 2026.
-Game 2 (`robert-2-axis`): Joe = Axis, Robert = Allies, started 2026-12-02. Add its lessons here.
+A game with Joe as Axis has not started yet; when one does, add its lessons here.
 
 Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
 and corrections showed: the board, the timing, how Robert plays, how Joe plays, and the mistakes
@@ -66,7 +66,7 @@ Order of play: **Soviet Union → Germany → UK → Japan → US.**
 
 ## 3. How Robert plays
 
-As Germany and Japan (game 1). How he plays the Allies is not known yet: watch game 2.
+As Germany and Japan (game 1). How he plays the Allies is not known yet.
 
 Patterns seen over this game. Use them for "what will he do", but still show the low / usual /
 all-in cases.
