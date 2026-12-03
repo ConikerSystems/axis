@@ -5,6 +5,9 @@ description: Live Axis & Allies 1942 2nd Edition game-time analysis from Joe's i
 
 # Axis & Allies turn analysis (live game)
 
+**Read [LEARNINGS.md](LEARNINGS.md) first**: the routes that decided the first game, turn-order
+timing, how Robert plays Germany and Japan, how Joe plays, and the mistakes made so far.
+
 Joe is mid-game and moves when he's ready. **Speed first:** a recommendation within a few tool
 calls, then refine. He has already moved without waiting once when the analysis ran long.
 
@@ -146,3 +149,7 @@ fighters are 5 and cannot).
 
 When Joe corrects a rule or a read, fix it here (and in the analyzer if it's a rule), then
 commit the skill and tool change. Game files stay local.
+
+After each game (or when Joe asks to "learn from it"), go back through his messages and
+screenshots and add to `LEARNINGS.md`: new routes and distances (checked in `map-data.js`),
+timing lessons, what Robert did and how it turned out, Joe's preferences, and any mistake made.
