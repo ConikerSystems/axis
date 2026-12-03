@@ -84,6 +84,11 @@ Battle file: `{"battles":[{"attacker":"uk","target":"sz5","from":{"sz8":{"cruise
 Put several options in one file and compare them in one run. For a mid-battle question (after
 round 1), write a small position with only the survivors and simulate the rest.
 
+**The counts and the odds are the answer** (Joe, 2026-12-02: "The counts and odds of each
+attack or prep for a next round defense is key"). Every attack Joe could make, and every stack
+he is setting up to survive the enemy's next round, gets the unit counts on both sides and the
+simulated odds. A recommendation without them is incomplete.
+
 **Every battle shown to Joe gets the grid** (the analyzer prints it):
 
 | Side | Unit | # | Value | # × value | Hits to kill |
