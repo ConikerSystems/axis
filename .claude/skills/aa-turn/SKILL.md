@@ -39,6 +39,10 @@ calls, then refine. He has already moved without waiting once when the analysis 
   fix `tools/convert-triplea.js` (`BOARD_FIXES_REMOVE`) and `static/js/map-data.js` together, and
   add a test. Known: sea zone 5 does NOT touch Norway (only Finland, Karelia, Baltic States, plus
   Germany, NW Europe, Sweden, sz6).
+- **Canals need both sides** (Joe, 2026-12-04; `RULES.md`, `engine.js _canalBlocked`): ships pass Suez
+  (sz17 <-> sz34) only if their side held **Egypt AND Trans-Jordan** at the start of the turn; Panama
+  (sz18 <-> sz19) needs Central America. One side taken closes it to the other side. Check this before
+  calling a fleet a Suez threat or planning a block.
 - **Check every coast a sea zone touches before saying a transport can't load.** US round 8:
   I said a transport in sz65 couldn't pick up the Western US infantry. It can: they walk to
   Western Canada, which touches sz65, as does Alaska. Read `MAP_DATA.spaces[sz].conn` and don't

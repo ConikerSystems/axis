@@ -59,6 +59,11 @@ directly: whoever holds it threatens Moscow every turn.
   to Western Canada first.
 - India touches sz35, Burma and Persia; India → West Russia is 3.
 
+**Suez (game 2, J1).** sz34 touches sz17 through the canal; a fleet passes only if its side held Egypt and
+Trans-Jordan at the start of its turn. Germany taking Egypt before the UK moves closes it, so a Japanese
+fleet parked in sz34 to "block Suez" was not needed. Around the Cape instead: sz33 > 28 > 27 > 24 > 23 > 13 > 8
+is 6 moves (3 turns) to the UK.
+
 ## 2. Timing: turn order decides who gets there first
 
 Order of play: **Soviet Union → Germany → UK → Japan → US.**
