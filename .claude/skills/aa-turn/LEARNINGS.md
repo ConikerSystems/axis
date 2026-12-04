@@ -152,3 +152,4 @@ all-in cases.
 | Carried two big Pacific fleets forward in the position file after they were gone | Rebuild every fleet from the newest screenshot; never copy sea zones forward unread |
 | Sent a tank on a grab the enemy would retake | Grab with infantry; check who can retake it and with what |
 | Let one UK transport land 2 tanks in France (game 2, G1) | A transport carries 1 tank/artillery + 1 infantry, or 2 infantry: count the best legal load |
+| Called Kazakh Japanese and planned an attack on it (game 1 UK R13); Joe: it is Russian | Check owner by the territory colour AND the last position; ask before planning an attack on a territory whose owner changed |
