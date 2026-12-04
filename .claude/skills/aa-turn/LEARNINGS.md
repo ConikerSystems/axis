@@ -54,6 +54,9 @@ directly: whoever holds it threatens Moscow every turn.
 - sz48 touches sz36, sz47, sz49, sz50, sz51, sz60, sz61 and Philippines. From sz48: sz61 (Kiangsu,
   Kwangtung) is 1, sz35 (India) 2, sz37 2, sz62 (Manchuria) 2.
 - Japan touches sz60 and sz62. Japan → sz47 is 3; Iwo Jima → Japan 3; Philippines → Japan 3.
+- sz50 touches sz44, sz48, sz49, sz51, sz52, Caroline Islands. **sz50 -> sz53 (Pearl) is 2** (via sz52 or sz44):
+  the sz50 carrier's fighter hits Pearl and flies back to the carrier in sz50 (Joe, game 2 J1). Japan's own
+  fighter is 4 from sz53 and can only land if a carrier moves into sz53. Wake is also 2 from sz53.
 - Western US bombers reach sz60 and land on Iwo Jima at exactly 6 moves.
 - sz65 touches Western Canada and Alaska: a transport there loads Western US infantry that walk
   to Western Canada first.
