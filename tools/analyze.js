@@ -4,6 +4,8 @@
    Usage:
      node tools/analyze.js <position.json>                    full report
      node tools/analyze.js <position.json> --battle <b.json>  odds for specific battles
+     node tools/analyze.js <end-of-turn.json> --exposed       EVERY stack of yours the enemy
+                                                              can hit before your next turn
      options: --trials N (default 10000 for --battle, 2000 for the board scan)
               --hold 0.8   target hold probability for "defense needed"
               --json out.json   also write the raw numbers
@@ -177,6 +179,28 @@ function threats(g, side, opts) {
   return results;
 }
 
+/* End-of-turn check (Joe, game 2 J1: two Japanese transports left alone in sz62 were sunk
+   by the US fighter from Szechwan, which landed in Soviet Buryatia; the plan had said
+   "nothing can reach sz62" from memory). Lists EVERY space of yours any enemy can hit before
+   your next turn, sea zones first, with no top-N cutoff and no risk weighting, so a cheap
+   stack can't drop off the list. Run it on the position as it will stand after noncombat
+   and placement. */
+function exposed(g, side, trials) {
+  const th = threats(g, side, { trials }).filter(t => t.lose >= 0.01);
+  th.sort((a, b) => (g.space(b.target).sea ? 1 : 0) - (g.space(a.target).sea ? 1 : 0) || b.lose - a.lose);
+  const L = ["## Exposed after this turn — every stack of yours an enemy can hit before your next turn",
+    "Max threat per enemy power, in order of play. Sea zones first. Show Joe every line, or move/guard the stack.", "",
+    "| Space | Your units | Enemy | Can attack with | You lose it |", "|---|---|---|---|--:|"];
+  if (!th.length) L.push("| — | nothing of yours can be attacked | | | |");
+  for (const t of th) {
+    const s = g.space(t.target);
+    const att = countTypes(t.desc.attackers.concat(...t.desc.amphib.map(x => x.cargo)));
+    const def = countTypes(g.unitsAt(t.target, u => SIDES[u.power] === side && !UNITS[u.type].facility && !(s.sea && UNITS[u.type].land))) || "nothing (empty)";
+    L.push(`| ${s.name} | ${def} | ${NAMES[t.enemy]} | ${att} | ${pct(t.lose)} |`);
+  }
+  return { lines: L.join("\n"), threats: th };
+}
+
 function defenseNeeded(g, t, side, holdTarget, trials) {
   const s = g.space(t.target);
   if (s.sea) return null;
@@ -320,6 +344,12 @@ function main() {
     return;
   }
 
+  if (a.exposed) {
+    out.push(exposed(g, side, Number(a.trials) || 1000).lines);
+    console.log(out.join("\n\n"));
+    return;
+  }
+
   const trials = Number(a.trials) || 2000;
   const holdTarget = Number(a.hold) || 0.8;
   const th = threats(g, side, { trials });
@@ -369,5 +399,5 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { threats, opportunities, explicitBattles, boardSummary };
+module.exports = { threats, exposed, opportunities, explicitBattles, boardSummary };
 void path;

@@ -103,5 +103,18 @@ t("opening position: Germany can reach Karelia, the Soviets can reach West Russi
   ok(!ber || !ber.direct.some(u => u.type === "infantry" || u.type === "tank"), "no Soviet land unit reaches Berlin in one move");
 });
 
+console.log("— end-of-turn exposure —");
+t("lone transports in sz62: the Szechwan US fighter reaches (lands in Soviet Buryatia) and --exposed lists it", () => {
+  const { exposed } = require("../tools/analyze.js");
+  const g = loadPosition({ side: "axis", toMove: "japan", units: {
+    sz62: { japan: { transport: 2 } }, szechwan: { us: { fighter: 1 } }, buryatia: { soviet: { inf: 1 } } } }).game;
+  const e = attackReach(g, "us").get("sz62");
+  ok(e && e.direct.some(u => u.type === "fighter" && u.space === "szechwan"), "US fighter reaches sz62");
+  const x = exposed(g, "axis", 200);
+  const row = x.threats.find(r => r.target === "sz62" && r.enemy === "us");
+  ok(row && row.lose > 0.99, "sz62 listed, transports lost");
+  ok(/Sea Zone 62 \| 2 transport \| United States/.test(x.lines), "table row shown");
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -166,5 +166,6 @@ all-in cases.
 | Carried two big Pacific fleets forward in the position file after they were gone | Rebuild every fleet from the newest screenshot; never copy sea zones forward unread |
 | Sent a tank on a grab the enemy would retake | Grab with infantry; check who can retake it and with what |
 | Let one UK transport land 2 tanks in France (game 2, G1) | A transport carries 1 tank/artillery + 1 infantry, or 2 infantry: count the best legal load |
+| Said "nothing can reach sz62"; the US fighter in Szechwan sank Japan's 2 lone transports there (game 2, J1 → US1). It went Szechwan → sz62 in 3 and landed in Soviet Buryatia. 14 IPC lost, including the transport bought that turn | Run `analyze.js <end-of-turn>.json --exposed` before every noncombat plan and show every line. The China fighter and the UK India fighters reach the whole Asian coast, and allied land (Soviet, UK) is a landing spot for each other's planes |
 | Placed the UK Africa fleet in sz34; Joe: sz33 (game 2, J1) | Find the printed zone numbers on both sides of a fleet and the boundary lines between them; ask with a form when a fleet sits near a border |
 | Called Kazakh Japanese and planned an attack on it (game 1 UK R13); Joe: it is Russian | Check owner by the territory colour AND the last position; ask before planning an attack on a territory whose owner changed |

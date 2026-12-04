@@ -49,6 +49,18 @@ calls, then refine. He has already moved without waiting once when the analysis 
   go from memory.
 - **Liberation returns land to its original owner.** Karelia, Archangel etc. taken back from
   Germany by the UK go to Russia: Russia collects the IPC and gets the factory, not the UK.
+- **Never say "nothing can reach X" from memory. Run `--exposed` on the end-of-turn board.**
+  Game 2, J1: I said nothing could reach sz62, and Japan's 2 transports there, left alone,
+  were sunk by the **US fighter in Szechwan** (Szechwan → sz62 is 3 moves; it lands in
+  **Soviet Buryatia**, an allied landing spot). Before ANY noncombat or placement
+  recommendation, write the board as it will stand after Joe's moves and placement
+  (`r<round>-<power>-end.json`) and run
+  `node tools/analyze.js games/<id>/<file> --exposed`. It lists every stack of Joe's that any
+  enemy can hit before his next turn, sea zones first, with no cutoff. Every line goes to Joe:
+  move it, guard it, or say plainly that it is a risk he is taking. Lone transports, carriers
+  with fighters, and stacks next to China, India and Soviet land come first. Allied planes
+  land on ANY ally's territory (US fighters on Soviet or UK land), so their range is wider
+  than the owner's own land suggests.
 - **Fighter range counts every friendly landing spot, including small islands.** German fighters
   reach sz3 by landing in Iceland (German-held). Check Iceland, Wake, Iwo Jima-type islands before
   calling a sea zone safe for a lone transport.
@@ -137,7 +149,8 @@ called UNLIKELY was 75% and won.
      sink them);
    - a cruiser that fought a sea battle cannot also bombard, and ships that fought cannot move
      in noncombat.
-5. **Noncombat and landing.** Every plane needs a legal landing (no territory captured this
+5. **Noncombat and landing.** First run `--exposed` on the end-of-turn board (rule in 0),
+   and show its table. Every plane needs a legal landing (no territory captured this
    turn; carriers hold 2). Then the **defensive grid for each exposed stack** against everything
    that can reach it before Joe's next turn, with "add N infantry to hold".
    Move transports under the fleet's cover when they can reach it.
