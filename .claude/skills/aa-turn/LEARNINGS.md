@@ -133,6 +133,12 @@ all-in cases.
   and what the enemy can do in between (turn order).
 - **He likes submarines.** When subs are the wrong tool (no enemy surface fleet, transports to
   protect), say why and offer destroyers at the same cost.
+- **The app's Defense Profile sets his defending casualties in advance** (Settings > Defense Profile, land and
+  sea tabs, one profile per side unless he makes another). Recommended and simulated 2026-12-04 (game 2):
+  land AA first with "destroy 2nd last" OFF (+5 points held in a close battle; AA is fodder after its one shot),
+  bomber before tank (+2; bomber first +2 more but loses a bomber in every battle); sea sub first with
+  "submerge with fleet" OFF (the sub is the cheapest hit-taker), destroyer kept when enemy subs are present,
+  carrier before fighters (24.9% vs 21.7% held), battleship free hit first. Bombers never defend at sea.
 - **He corrects reads fast.** When his count differs from the screenshot read, his count wins.
 
 ## 5. Mistakes made in this game (do not repeat)
