@@ -151,3 +151,4 @@ all-in cases.
 | Missed the UK's 4 inf + 1 art in Archangel and planned without them | Read every territory touching the capital and list them back before the plan |
 | Carried two big Pacific fleets forward in the position file after they were gone | Rebuild every fleet from the newest screenshot; never copy sea zones forward unread |
 | Sent a tank on a grab the enemy would retake | Grab with infantry; check who can retake it and with what |
+| Let one UK transport land 2 tanks in France (game 2, G1) | A transport carries 1 tank/artillery + 1 infantry, or 2 infantry: count the best legal load |
