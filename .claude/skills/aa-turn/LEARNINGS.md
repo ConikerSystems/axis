@@ -88,6 +88,15 @@ Order of play: **Soviet Union → Germany → UK → Japan → US.**
   sz56 do not reach sz60 next turn (3 moves).
 - **Planes need a landing spot that was friendly at the start of the turn** (not one captured
   this turn). Carriers hold 2.
+- **Japan opens Suez for Germany.** Germany needs Egypt and Trans-Jordan both held at the start
+  of its turn. If Japan takes Egypt, only the US and the Soviets move before Germany, and the UK,
+  which moves after Germany, is the only one with land units near. So the canal is open next turn.
+  Fighters that wipe out a stack do not capture it, so a Soviet air strike on Trans-Jordan does
+  not close it. Game 2 J3: Egypt (1 UK inf) by the sz35 transport's artillery + the East Indies
+  bomber, 95%. The bomber can land only in Trans-Jordan, where Soviet fighters can catch it.
+- **A German Mediterranean fleet does not last.** Game 2 R3: the US Atlantic fleet alone hit the
+  German sz17 fleet 33%, and 99% after one more turn of US building. Send it through Suez to join
+  Japan (Joe: "Germany can focus on land and air").
 
 ## 3. How Robert plays
 
