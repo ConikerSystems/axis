@@ -32,6 +32,12 @@ calls, then refine. He has already moved without waiting once when the analysis 
   fighters may land in a sea zone next to a factory where the new carrier will be placed, and a
   newly bought fighter may be placed on a new or existing carrier there. Count those fighters in
   the defense. Carrier capacity is 2.
+- **One warship blocks a sea lane** (Joe, 2026-12-05): an enemy surface warship (a single destroyer is enough) in a sea
+  zone stops a fleet and its transports there, so they cannot pass through that turn. A blocker in sz14 keeps a US fleet in
+  sz13 from reaching sz15 (Italy, Southern Europe). It usually dies, so count it as a cost. Submarines do not block.
+- **Don't send the whole stack into a square the enemy will retake** (Germany R3, Caucasus): attackers cannot move
+  afterwards. Win it with infantry, artillery and planes (the planes fly home), and keep the tanks back. All-in Caucasus
+  lost 46 IPC to the Soviet counterattack against 13 IPC for infantry only, at the same 100% to take it.
 - **Ship cover decides Atlantic convoys.** Germany's fighters staged in France reach sz8, sz9 and
   sz13 and can get home; Robert adds 1-2 fighters when he sees a target. Check the escort against
   3-5 German fighters before sending transports, and don't buy transports the convoy can't protect.
