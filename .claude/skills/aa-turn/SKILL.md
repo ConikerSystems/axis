@@ -38,6 +38,7 @@ calls, then refine. He has already moved without waiting once when the analysis 
 - **Don't send the whole stack into a square the enemy will retake** (Germany R3, Caucasus): attackers cannot move
   afterwards. Win it with infantry, artillery and planes (the planes fly home), and keep the tanks back. All-in Caucasus
   lost 46 IPC to the Soviet counterattack against 13 IPC for infantry only, at the same 100% to take it.
+- **Enemy transports are always loadable**: never ask if they carry units. Count 1 inf + 1 other unit per transport from any coast it can reach (Joe, G6 2026-12-06).
 - **Ship cover decides Atlantic convoys.** Germany's fighters staged in France reach sz8, sz9 and
   sz13 and can get home; Robert adds 1-2 fighters when he sees a target. Check the escort against
   3-5 German fighters before sending transports, and don't buy transports the convoy can't protect.

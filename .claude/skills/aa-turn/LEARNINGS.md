@@ -180,3 +180,8 @@ all-in cases.
 | Called Kazakh Japanese and planned an attack on it (game 1 UK R13); Joe: it is Russian | Check owner by the territory colour AND the last position; ask before planning an attack on a territory whose owner changed |
 | Landed the Philippines bomber in Manchuria after Buryatia; Joe landed it in Japan (Phil > sz48 > sz60 > sz63 > Buryatia = 4, then sz62 > Japan = 2, exactly 6) | BFS every friendly landing spot within the plane's remaining moves and pick the safest one, not just the nearest |
 | Placed a transport in sz35 that was in sz36 (it loads straight from Burma there) | Read which side of the zone line a transport sits on; ask with a form when it is next to a coast |
+
+## robert-axis-2 G6 (2026-12-06)
+- **Never ask whether an enemy transport is loaded** (Joe: "You should know that rule"). It can load any land unit on an adjacent coast during its move. Count the worst case: each transport = 1 inf + 1 other unit from the territories it can reach. UK 4 tp in sz8 + the UK stack = 8 units into France, NW Europe, Germany or Karelia (sz8 -> sz6 -> sz5).
+- **Allied powers never attack together.** German ships cannot bombard and German planes cannot join a Japanese attack on India; the German fleet only helps Japan by sharing a sea zone on defense or as bait. Check that before routing it through Suez "to help Japan".
+- A big stack next to Moscow (West Russia) is a gift when the Soviets have 6+ fighters: Soviet R7 killed it 100% at 20 vs 55 IPC. Pressure Moscow only when the stack can survive the counter.
