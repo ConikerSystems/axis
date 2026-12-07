@@ -185,3 +185,11 @@ all-in cases.
 - **Never ask whether an enemy transport is loaded** (Joe: "You should know that rule"). It can load any land unit on an adjacent coast during its move. Count the worst case: each transport = 1 inf + 1 other unit from the territories it can reach. UK 4 tp in sz8 + the UK stack = 8 units into France, NW Europe, Germany or Karelia (sz8 -> sz6 -> sz5).
 - **Allied powers never attack together.** German ships cannot bombard and German planes cannot join a Japanese attack on India; the German fleet only helps Japan by sharing a sea zone on defense or as bait. Check that before routing it through Suez "to help Japan".
 - A big stack next to Moscow (West Russia) is a gift when the Soviets have 6+ fighters: Soviet R7 killed it 100% at 20 vs 55 IPC. Pressure Moscow only when the stack can survive the counter.
+
+## robert-axis-2, round 7 (2026-12-06)
+- **Threatening a capital pulls distant fighters home.** Fighters that attack a square must land within their remaining move, so Soviet India fighters that counter West Russia land in Russia/Caucasus, not India. Use a Moscow threat to strip India before Japan attacks it.
+- **Fighters never sit alone.** 6 fighters alone in Ukraine: Soviets took it 84% (1 inf + 8 ftrs); with 4 tanks added 1.6%.
+- **Clear the flank stack before advancing.** Leaving 15 Allied units in Finland meant any Karelia advance lost Karelia 100%.
+- **Allies attack separately:** a UK landing that bleeds Berlin is followed by a US one against the leftovers — sim them in sequence, not combined (combined 15.7% vs sequential 0% at Berlin 13i 1a 7t).
+- **Carriers as fodder:** in a carrier-vs-carrier strike, bring every carrier and lose fighters before carriers so survivors keep a deck (sz57 strike: 84.7% win, survivors sunk 23.6% vs 41.9%).
+- Read checks: Finland's hidden US artillery (2) under overlapping icons changed odds 99%→93%; zoom on stacked icons before trusting a count.
