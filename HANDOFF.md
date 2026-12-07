@@ -1,6 +1,20 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-03 (v1.17.0 — live-game coaching: aa-turn skill, two games vs Robert, one as each side)_
+_Updated: 2026-12-07 (v1.17.0 — live-game coaching; game `robert-axis-2` at round 10)_
+
+## 2026-12-07 — `robert-axis-2` (Joe = Axis), round 10
+- **Resume from `games/robert-axis-2/NEXT.md`** (local, gitignored). Its last sections hold the
+  G10 final orders (done), the combined Germany+Japan plan and the J10 choice still open.
+- **Plan:** Germany takes Caucasus in G11 from Ukraine (22 tanks, 9 inf, 2 art, up to 6
+  fighters, 100%). Japan takes Persia in J10, buys 3 fighters at India, and lands 6 fighters and
+  the bomber in Caucasus in J11. We then hold it against the Soviet R12 counter 91%.
+  The alternative is Manchuria in J10: we win it and the fleet survives the US counter 66.6%
+  with a 4-destroyer buy, but India falls. Japan can't do both.
+- **Next:** Joe sends the board after UK R10, then a full J10 re-evaluation.
+- Since 2026-12-03 the aa-turn skill and its LEARNINGS.md gained 12 commits: canals, sea
+  lanes, landing spots, transports, and that allies never attack together.
+- Sim notes: power ids are `soviet` and `us`. `attackerSurvivors[].units` is a string such as
+  "24 tank, 7 infantry", and its probability field is `pct`.
 
 ## 2026-12-03 — live games vs Robert: aa-turn skill, two games, one per side
 Since 2026-11-30 the work has been coaching Joe through real A&A 1942 Online games against his
