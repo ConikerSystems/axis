@@ -193,3 +193,5 @@ all-in cases.
 - **Allies attack separately:** a UK landing that bleeds Berlin is followed by a US one against the leftovers — sim them in sequence, not combined (combined 15.7% vs sequential 0% at Berlin 13i 1a 7t).
 - **Carriers as fodder:** in a carrier-vs-carrier strike, bring every carrier and lose fighters before carriers so survivors keep a deck (sz57 strike: 84.7% win, survivors sunk 23.6% vs 41.9%).
 - Read checks: Finland's hidden US artillery (2) under overlapping icons changed odds 99%→93%; zoom on stacked icons before trusting a count.
+
+- **Check the return trip before calling a stack exposed to planes** (robert-axis-2 G12): Moscow's fighters reach Poland in 3, but the nearest Soviet landing (West Russia) is 2 more, so they cannot attack Poland at all. Count out + back to a friendly territory held at the start of the turn.
