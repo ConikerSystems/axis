@@ -26,6 +26,14 @@ t("board matches the official 1942 Online map: sea zone 65 touches Western Canad
   }
 });
 
+t("board matches the official 1942 Online map: sea zone 35 does not touch sea zone 37", () => {
+  // Joe's iPad game, 2026-12-07. The TripleA port had this connection; tools/convert-triplea.js removes it.
+  ok(!MAP.spaces.sz35.conn.includes("sz37"), "sz35 lists sz37");
+  ok(!MAP.spaces.sz37.conn.includes("sz35"), "sz37 lists sz35");
+  for (const id of ["sz31", "sz34", "sz36", "india"]) ok(MAP.spaces.sz35.conn.includes(id), "sz35 should touch " + id);
+  for (const id of ["sz31", "sz36", "east_indies"]) ok(MAP.spaces.sz37.conn.includes(id), "sz37 should touch " + id);
+});
+
 t("board matches the official 1942 Online map: sea zone 5 does not touch Norway", () => {
   // Joe's iPad game, 2026-12-01. The TripleA port had this connection; tools/convert-triplea.js removes it.
   ok(!MAP.spaces.sz5.conn.includes("norway"), "sz5 lists norway");

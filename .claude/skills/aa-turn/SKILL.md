@@ -46,6 +46,8 @@ calls, then refine. He has already moved without waiting once when the analysis 
   fix `tools/convert-triplea.js` (`BOARD_FIXES_REMOVE`) and `static/js/map-data.js` together, and
   add a test. Known: sea zone 5 does NOT touch Norway (only Finland, Karelia, Baltic States, plus
   Germany, NW Europe, Sweden, sz6).
+  Sea zone 35 does NOT touch sea zone 37 (Joe, 2026-12-07): sz37 → sz34 is 3 moves (via 36-35 or 31-32).
+  When a route decides a move, ask Joe to confirm the sea-zone borders it uses before giving odds.
 - **Canals need both sides** (Joe, 2026-12-04; `RULES.md`, `engine.js _canalBlocked`): ships pass Suez
   (sz17 <-> sz34) only if their side held **Egypt AND Trans-Jordan** at the start of the turn; Panama
   (sz18 <-> sz19) needs Central America. One side taken closes it to the other side. Check this before
