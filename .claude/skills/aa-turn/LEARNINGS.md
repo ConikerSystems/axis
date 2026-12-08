@@ -180,6 +180,7 @@ all-in cases.
 | Called Kazakh Japanese and planned an attack on it (game 1 UK R13); Joe: it is Russian | Check owner by the territory colour AND the last position; ask before planning an attack on a territory whose owner changed |
 | Landed the Philippines bomber in Manchuria after Buryatia; Joe landed it in Japan (Phil > sz48 > sz60 > sz63 > Buryatia = 4, then sz62 > Japan = 2, exactly 6) | BFS every friendly landing spot within the plane's remaining moves and pick the safest one, not just the nearest |
 | Placed a transport in sz35 that was in sz36 (it loads straight from Burma there) | Read which side of the zone line a transport sits on; ask with a form when it is next to a coast |
+| Said Manchuria's 3 US bombers could strafe 2 Japanese fighters on Okinawa and "fly home" (game 2, J14). Okinawa is 4 out and has no Allied land within 2, so they cannot land: Okinawa is as safe as the Caroline Islands | A strike needs out + back within range (bomber 6, fighter 4) to a real landing spot. BFS the landing spots within the moves LEFT after the target; outbound distance alone is not a threat. Small islands with no Allied land within 2 are safe bases from Manchuria |
 
 ## robert-axis-2 G6 (2026-12-06)
 - **Never ask whether an enemy transport is loaded** (Joe: "You should know that rule"). It can load any land unit on an adjacent coast during its move. Count the worst case: each transport = 1 inf + 1 other unit from the territories it can reach. UK 4 tp in sz8 + the UK stack = 8 units into France, NW Europe, Germany or Karelia (sz8 -> sz6 -> sz5).

@@ -74,6 +74,9 @@ calls, then refine. He has already moved without waiting once when the analysis 
 - **Fighter range counts every friendly landing spot, including small islands.** German fighters
   reach sz3 by landing in Iceland (German-held). Check Iceland, Wake, Iwo Jima-type islands before
   calling a sea zone safe for a lone transport.
+- **A plane is a threat only if it can attack AND land.** Count out + back (bomber 6, fighter 4)
+  to a friendly landing spot within the moves left after the target. Okinawa is 4 from Manchuria
+  with no Allied land within 2, so Manchuria's bombers cannot strafe it and survive (Joe, J14).
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
 - Game data stays local in `games/<id>/` (gitignored). Never commit it.
