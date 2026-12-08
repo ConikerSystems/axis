@@ -215,3 +215,9 @@ all-in cases.
   inf) take them with the returning Caucasus fighters, and Caucasus stays at 82-87%. Before
   spending a fortress unit on a grab, list every friendly stack next to the target. Joe sets the
   hold floors himself (here Caucasus 80%, Berlin 90%) and wants IPC lost on both sides per attack.
+- **East Indies feeds the mainland by one-hop shuttle** (robert-axis-2 J14): the East Indies factory
+  places only into sz37, but sz37 is 1 move from sz35 (India) and sz36 (Burma / French Indo-China),
+  so a transport there lands 2 EI units on the mainland the turn after they are built. A transport
+  based in sz36 can do sz36→sz37 (load)→sz36 (unload) every turn. The transport ends the turn where
+  it unloaded, so it needs escort there: sz36 is 3 from Manchuria bombers and 2 from sz62. Joe wants
+  this kept as long-term support for India and Burma; the India factory (3/turn) is the first feed.
