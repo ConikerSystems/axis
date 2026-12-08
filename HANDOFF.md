@@ -1,6 +1,23 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-07 (v1.17.0 — live-game coaching; game `robert-axis-2` at round 10)_
+_Updated: 2026-12-08 (v1.17.0 — live-game coaching; game `robert-axis-2` at round 15)_
+
+## 2026-12-08 — `robert-axis-2` (Joe = Axis), round 15
+- **Resume from `games/robert-axis-2/NEXT.md`** (local, gitignored): sections J14, G15, G15 FINAL,
+  G15 RESULT and the UK R15 threats are the newest.
+- **Where it stands (UK R15 purchase):** Germany took Baltic States (12 inf, 1 art, 8 tanks there);
+  the Poland and West Russia grabs failed. Berlin 12 inf, 1 art, 4 fighters, AA (holds UK R15 94.4%).
+  France 12 inf is bait (holds 3.3%; the UK pays ~27 IPC to take it). Caucasus 24 tanks, 19 inf,
+  2 art, 4 German + 5 Japanese fighters. Japan holds Eastern Australia (tank + transport in sz45),
+  Caroline has 1 inf + 2 fighters; the US retook Yunnan.
+- **Next:** Joe sends the board after the UK's R15 moves. Then Japan J15 (Borneo with the East Indies
+  art, India's 3 inf vs Persia, Caroline fighters hunt the US transport, Africa via sz34) and
+  Germany G16 (retake France with Berlin + Baltic tanks, Poland and NWE grabs, Caucasus buys 4 inf,
+  its fighters stay home). Joe's style: protect the tanks, 75-80% is enough for France.
+- **New tool:** `tools/forecast.js` + `tests/forecast.test.js` look 3-4 rounds ahead from a game's
+  `forecast.json`; the `aa-forecast` agent runs it once a round after the War Report.
+- **Skill rule added:** a plane threatens only if it can attack AND land (out + back within range).
+- Sim notes: Kazakh's id is `kazakh_s_s_r`; an amphib zone must border the target (France: sz8/sz14).
 
 ## 2026-12-07 — `robert-axis-2` (Joe = Axis), round 10
 - **Resume from `games/robert-axis-2/NEXT.md`** (local, gitignored). Its last sections hold the
