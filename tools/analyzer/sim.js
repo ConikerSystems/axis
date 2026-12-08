@@ -152,6 +152,7 @@ function simulate(game, desc, opts = {}) {
   const defStart = tpl.units.filter(u => u.power !== tpl.attacker && !UNITS[u.type].facility);
   const attTUV0 = tuv(attStart.filter(u => !UNITS[u.type].bombard || u.space === tpl.target));
   const defTUV0 = tuv(defStart);
+  const defFodder0 = tuv(defStart.filter(u => u.type === "infantry" || u.type === "aaa"));
   let attWin = 0, captured = 0, defHold = 0, mutual = 0, rounds = 0;
   let attLossSum = 0, defLossSum = 0, swingSum = 0, swingSq = 0;
   const survivorDist = new Map(), defSurvivorDist = new Map();
@@ -183,7 +184,7 @@ function simulate(game, desc, opts = {}) {
     attackerWins: attWin / n, attackerWinsCI: ci95(attWin / n, n),
     captured: captured / n, capturedCI: ci95(captured / n, n),
     defenderHolds: defHold / n, mutualDestruction: mutual / n,
-    attackerTUV: attTUV0, defenderTUV: defTUV0,
+    attackerTUV: attTUV0, defenderTUV: defTUV0, defenderFodderTUV: defFodder0,
     expAttackerLoss: attLossSum / n, expDefenderLoss: defLossSum / n,
     // the defender's bad case: what it loses in the worst 1 battle in 4 (75th percentile)
     defLossBad: defLosses.sort((a, b) => a - b)[Math.min(n - 1, Math.floor(n * 0.75))] || 0,
@@ -202,14 +203,20 @@ function defenseVerdict(r) {
   const hold = r.sea ? 1 - r.attackerWins - r.mutualDestruction : 1 - r.captured;
   const tuv = r.defenderTUV || 1;
   const share = r.expDefenderLoss / tuv, bad = (r.defLossBad || 0) / tuv;
+  // the cheap screen (infantry, AA) is there to die; losing past it costs tanks and planes
+  const fodder = r.defenderFodderTUV || 0;
+  const pastScreen = (r.defLossBad || 0) > fodder && !r.sea;
+  const badTrade = share >= 0.4 && r.expDefenderLoss >= r.expAttackerLoss;
   let verdict;
   if (hold < 0.5) verdict = "LOST";
   else if (hold < 0.8) verdict = "AT RISK";
-  else if (share >= 0.4 || bad >= 0.5) verdict = "COSTLY HOLD";
+  else if (pastScreen || badTrade || (r.sea && bad >= 0.5)) verdict = "COSTLY HOLD";
   else if (r.expDefenderLoss > r.expAttackerLoss) verdict = "HOLD, losing more IPC than they do";
   else verdict = "SAFE";
+  const why = verdict !== "COSTLY HOLD" ? "" : pastScreen ? ` (1 time in 4 the losses go past the ${fodder} IPC of infantry into tanks/planes)`
+    : badTrade ? " (we lose as much as they do)" : " (half the fleet gone 1 time in 4)";
   return { hold, verdict, lossShare: share, badShare: bad,
-    text: `${verdict}: WE HOLD ${(100 * hold).toFixed(1)}% · we lose ${r.expDefenderLoss.toFixed(0)} of ${r.defenderTUV} IPC (${(100 * share).toFixed(0)}%), 1 time in 4 ${Math.round(r.defLossBad || 0)}+ · they lose ${r.expAttackerLoss.toFixed(0)} of ${r.attackerTUV}` };
+    text: `${verdict}: WE HOLD ${(100 * hold).toFixed(1)}% · we lose ${r.expDefenderLoss.toFixed(0)} of ${r.defenderTUV} IPC (${(100 * share).toFixed(0)}%), 1 time in 4 ${Math.round(r.defLossBad || 0)}+ · they lose ${r.expAttackerLoss.toFixed(0)} of ${r.attackerTUV}${why}` };
 }
 
 function describe(units) {
