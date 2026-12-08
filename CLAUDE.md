@@ -21,9 +21,9 @@ read **[HANDOFF.md](HANDOFF.md)** first for current state and next steps.
   SVG map; `static/js/ui.js` orchestrates screens/phases/drag-drop.
 - Tests: `node tests/engine.test.js` (rules unit tests), `node tests/superbomber.test.js`,
   `node tests/ai-amphib.test.js` (AI seaborne invasions), `node tests/analyzer.test.js`
-  (position analyzer odds), `node tests/forecast.test.js` (3-4 round look-ahead), `node tests/ai-odds.test.js` (the computer opponent's battle odds
+  (position analyzer odds), `node tests/forecast.test.js` (3-4 round look-ahead), `node tests/battle.test.js` (battle cards: attack + counter, IPC both sides), `node tests/ai-odds.test.js` (the computer opponent's battle odds
   vs the real rules), `node tests/games.test.js` (several live games, Joe's side per game) and
-  `node tests/smoke.test.js` (full AI-vs-AI games). Run all eight before any deploy. Live-game turn analysis: the `aa-turn` skill (`.claude/skills/`). (`tests/online.test.js` is manual —
+  `node tests/smoke.test.js` (full AI-vs-AI games). Run all nine before any deploy. Live-game turn analysis: the `aa-turn` skill (`.claude/skills/`). (`tests/online.test.js` is manual —
   it needs a network token.)
 
 ## Source of truth: GitHub — one rule for every program

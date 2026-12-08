@@ -7,8 +7,8 @@
    appear under several targets.
 
    Amphibious reach (approximation, stated in every report): troops already aboard a
-   transport, plus troops in a territory bordering the transport's current zone that it
-   could load before sailing. Two per transport (one any land unit + one infantry), no
+   transport, plus troops on a coast of any zone it can sail to, load at, and still reach the
+   landing zone from within its 2 moves (sz5 -> sz6 to load London -> back to sz5). Two per transport (one any land unit + one infantry), no
    more than the transport fleet can carry. */
 "use strict";
 const { UNITS } = require("./position.js");
@@ -25,7 +25,7 @@ function withTurn(g, power, fn) {
 }
 
 /** Map targetId -> { direct:[units], amphib:[{zone, cargo:[units]}], bombard:[units] } */
-function attackReach(g, power) {
+function attackReach(g, power, opts = {}) {
   return withTurn(g, power, () => {
     const out = new Map();
     const get = (t) => { if (!out.has(t)) out.set(t, { direct: [], amphib: [], bombard: [] }); return out.get(t); };
@@ -57,24 +57,43 @@ function attackReach(g, power) {
       // ---- amphibious ----
       const transports = mine.filter(u => UNITS[u.type].transport);
       const claimed = new Set();
+      // threat on ONE space: units that can walk in don't take a transport seat
+      if (opts.focus && out.has(opts.focus)) for (const u of out.get(opts.focus).direct) claimed.add(u.id);
       for (const t of transports) {
         const z0 = t.space;
+        const moves = UNITS.transport.move;
+        // zones the transport can sail through this turn (not hostile), with their distance
+        const open = new Set([z0]);
+        for (const [sid, info] of g.reachable(t, "combatMove")) if (!info.hostile) open.add(sid);
+        const distFrom = (a) => { const d = new Map([[a, 0]]), q = [a];
+          while (q.length) { const x = q.shift(); for (const y of g.space(x).conn) if (open.has(y) && !d.has(y)) { d.set(y, d.get(x) + 1); q.push(y); } }
+          return d; };
+        const d0 = distFrom(z0);
         const cargo = g.units.filter(c => !c.dead && c.onTransport === t.id);
+        let loadZone = z0;
         if (cargo.length < 2) {
-          // could load before sailing: land units bordering the transport's zone
-          const nearby = mine.filter(c => UNITS[c.type].land && c.type !== "aaa" && !c.onTransport && !claimed.has(c.id) &&
-            !g.space(c.space).sea && g.space(c.space).conn.includes(z0));
-          nearby.sort((a, b) => UNITS[b.type].attack - UNITS[a.type].attack);
-          for (const c of nearby) {
-            if (cargo.length >= 2) break;
-            const nonInf = cargo.filter(x => x.type !== "infantry").length + (c.type !== "infantry" ? 1 : 0);
-            if (nonInf > 1) continue;
-            cargo.push(c); claimed.add(c.id);
+          // it can sail to a coast, load, and sail on: the UK shuttle sz5 -> sz6 (load London)
+          // -> sz5 (Joe, game 2 UK R15: 4 transports did exactly this into the Baltic States)
+          let best = null;
+          for (const [z, d] of d0) {
+            const pool = mine.filter(c => UNITS[c.type].land && c.type !== "aaa" && !c.onTransport && !claimed.has(c.id) &&
+              !g.space(c.space).sea && g.space(c.space).conn.includes(z));
+            pool.sort((a, b) => UNITS[b.type].attack - UNITS[a.type].attack);
+            const take = cargo.slice();
+            for (const c of pool) {
+              if (take.length >= 2) break;
+              const nonInf = take.filter(x => x.type !== "infantry").length + (c.type !== "infantry" ? 1 : 0);
+              if (nonInf > 1) continue;
+              take.push(c);
+            }
+            const score = take.reduce((s2, c) => s2 + UNITS[c.type].attack, 0) * 10 - d;
+            if (!best || score > best.score) best = { z, d, take, score };
           }
+          if (best) { loadZone = best.z; for (const c of best.take) if (!cargo.includes(c)) { cargo.push(c); claimed.add(c.id); } }
         }
         if (!cargo.length) continue;
-        const zones = [z0];
-        for (const [sid, info] of g.reachable(t, "combatMove")) if (!info.hostile) zones.push(sid);
+        const left = moves - (d0.get(loadZone) || 0);
+        const zones = [...distFrom(loadZone)].filter(([, d]) => d <= left).map(([z]) => z);
         const coastsSeen = new Set();
         for (const z of zones) for (const nb of g.space(z).conn) {
           const s = g.space(nb);

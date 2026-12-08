@@ -154,6 +154,20 @@ banks and any stack that changed, then hand the search to the `aa-forecast` suba
 alternative buys and moves for Joe's side and reports the plan that keeps the most floors).
 Put its result into the turn answer: which front the money goes to, and what it costs later.
 
+## 2b. Battle cards — the format for every combat option (Joe, 2026-12-08)
+
+`node tools/battle.js games/<id>/<pos>.json cards.json` gives one row per option: **WIN %, IPC
+lost us / them (bad case 1 in 4), counter HOLD %, counter IPC us / them (bad case), other stacks
+(e.g. the transport left in sz46) HOLD %, and NET IPC with the 10%-90% spread.** The counter is
+the max of every enemy power moving before our next turn, from the board (transports that sail,
+load at another coast and sail on are counted: the UK shuttle sz5 -> sz6 -> sz5). The position
+file must be the CURRENT board: update it from the screenshots first, every turn.
+
+Answer Joe with **2-3 options as that table**, then one line each on what we keep and what
+counters. **No narration of how pieces move between zones**: Joe knows the board; give the
+numbers. Joe's words: "I need a simple set of metrics: probability of winning with IPC losses on
+both parties, and then probability of holding with IPC losses."
+
 ## 3. Answer in this order (Joe's turn)
 
 1. **The move, one line**, with the odds.

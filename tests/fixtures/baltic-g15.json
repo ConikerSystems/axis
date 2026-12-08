@@ -1,0 +1,14 @@
+{ "side":"axis","toMove":"germany","round":15,"phase":"combatMove",
+  "control":{"poland":"uk","baltic_states":"uk","ukraine_s_s_r":"uk","finland":"uk","northwestern_europe":"uk"},
+  "units":{
+   "germany":{"germany":{"inf":25,"art":1,"tank":5,"fighter":4,"aa":1}},
+   "france":{"germany":{"inf":14,"tank":3}},
+   "baltic_states":{"uk":{"inf":8,"art":6,"tank":3}},
+   "united_kingdom":{"uk":{"inf":6,"tank":2,"art":1,"bomber":1}},
+   "karelia_s_s_r":{"uk":{"tank":2}},
+   "ukraine_s_s_r":{"uk":{"tank":1}},
+   "poland":{"uk":{"inf":1}},
+   "northwestern_europe":{"uk":{"inf":1}},
+   "finland":{"uk":{"fighter":4}},
+   "sz5":{"uk":{"transport":4,"carrier":2,"cruiser":1,"destroyer":1},"us":{"fighter":2}}
+  }}
