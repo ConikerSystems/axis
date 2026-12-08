@@ -195,3 +195,16 @@ all-in cases.
 - Read checks: Finland's hidden US artillery (2) under overlapping icons changed odds 99%→93%; zoom on stacked icons before trusting a count.
 
 - **Check the return trip before calling a stack exposed to planes** (robert-axis-2 G12): Moscow's fighters reach Poland in 3, but the nearest Soviet landing (West Russia) is 2 more, so they cannot attack Poland at all. Count out + back to a friendly territory held at the start of the turn.
+
+## robert-axis-2, rounds 12-13 (2026-12-07)
+- **Map: sz35 touches sz37** (sz37 → sz34 is 2 moves). A form answer earlier led me to remove that border, which was wrong. Before changing the map, ask Joe for the route in moves ("37 → 34 in how many, through which zone?"), not a yes/no about one border.
+- **No suicide planes.** A fighter may only attack if it has a landing spot within its remaining move. You can't count on your own losses freeing carrier space. A newly bought carrier is placed in the factory's sea zone (India → sz35), not where the battle is. Ways to add planes to a strike: carriers that move into the battle zone (2 each), plus a friendly territory in reach (the sz34 fighters hit sz37 and land in India: 2 + 2). Tokyo → sz37 is exactly 4 moves, so the Tokyo fighters need those carriers to survive: take carrier hits late, or count the stranded ones.
+- **The 10 US subs decide a strike on the US fleet.** sz37 strike, fleet + 6 F: 100% without the subs, 11% with them; with 11 F: 77%.
+- **Bombers move the map.** The Anhwei bombers reached Egypt (land in Libya) and zone 34/35 (land in Sudan). Find every enemy bomber and its landing spot before sizing a landing or a fleet stand. They ended in Western Canada, out of range.
+- **Defending an island you can't hold just feeds the enemy.** East Indies with 4 inf vs 2 inf + 2 BB + 5 carrier F: 0%.
+- **Joe's Axis style (round 13):**
+  - Buy only infantry at forward factories (Caucasus); fighters go to Berlin.
+  - Grab empty or 1-unit territories with 1 cheap unit + returning fighters, for IPC.
+  - Pull France's infantry home to defend at 2. Let the Allies take France with a small force and retake it next turn: trade cheap units, win the IPC count.
+- **Side attacks that kill units next to your stack are nearly free.** Taking West Russia and Ukraine (1 Soviet inf each) with 1 inf + 2 returning F cost Caucasus only ~2 points (84→82%), because those 2 Soviet infantry would have joined the R14 attack. Kazakh's US inf wouldn't have, and taking it cost 7 points.
+- **Check the counter on the captured square, not just the capture.** Baltic taken with 8 tanks held 0% vs the UK counter (Karelia walk-in + 8 by sea + 5 F): it would lose 51 IPC of tanks. Use infantry for squares you'll lose.
