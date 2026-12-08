@@ -21,7 +21,7 @@
 const fs = require("fs");
 const path = require("path");
 const { loadPosition, resolveSpace, resolvePower, resolveUnit, UNITS, POWERS, SIDES, Game, MAP } = require("./analyzer/position.js");
-const { simulate, simulateSBR, OOL_ATTACK } = require("./analyzer/sim.js");
+const { simulate, simulateSBR, OOL_ATTACK, defenseVerdict } = require("./analyzer/sim.js");
 const { attackReach, toBattle } = require("./analyzer/reach.js");
 const Games = require("./game.js");
 
@@ -190,15 +190,31 @@ function exposed(g, side, trials) {
   th.sort((a, b) => (g.space(b.target).sea ? 1 : 0) - (g.space(a.target).sea ? 1 : 0) || b.lose - a.lose);
   const L = ["## Exposed after this turn — every stack of yours an enemy can hit before your next turn",
     "Max threat per enemy power, in order of play. Sea zones first. Show Joe every line, or move/guard the stack.", "",
-    "| Space | Your units | Enemy | Can attack with | You lose it |", "|---|---|---|---|--:|"];
-  if (!th.length) L.push("| — | nothing of yours can be attacked | | | |");
+    "| Space | Your units | Enemy | Can attack with | You lose it | IPC lost you / them (1 in 4) | Verdict |", "|---|---|---|---|--:|--:|---|"];
+  if (!th.length) L.push("| — | nothing of yours can be attacked | | | | | |");
   for (const t of th) {
     const s = g.space(t.target);
     const att = countTypes(t.desc.attackers.concat(...t.desc.amphib.map(x => x.cargo)));
     const def = countTypes(g.unitsAt(t.target, u => SIDES[u.power] === side && !UNITS[u.type].facility && !(s.sea && UNITS[u.type].land))) || "nothing (empty)";
-    L.push(`| ${s.name} | ${def} | ${NAMES[t.enemy]} | ${att} | ${pct(t.lose)} |`);
+    const v = defenseVerdict(t.r);
+    L.push(`| ${s.name} | ${def} | ${NAMES[t.enemy]} | ${att} | ${pct(t.lose)} | ${f1(t.r.expDefenderLoss)} / ${f1(t.r.expAttackerLoss)} (${Math.round(t.r.defLossBad || 0)}) | ${v.verdict} |`);
   }
   return { lines: L.join("\n"), threats: th };
+}
+
+/* Stress test: the hand count of an enemy stack has been short before (Baltic, UK R15: 3
+   infantry, 1 artillery and 1 fighter more than counted). Re-run with a quarter more of each
+   attacking land and air type so a near-miss shows before it happens. */
+function stress(g, t, trials) {
+  const all = t.desc.attackers.concat(...t.desc.amphib.map(x => x.cargo));
+  const by = {};
+  for (const u of all) if (!UNITS[u.type].sea) (by[u.type] = by[u.type] || []).push(u);
+  const extra = [];
+  for (const [type, us] of Object.entries(by)) for (let k = 0; k < Math.ceil(us.length / 4); k++) extra.push({ type, power: us[0].power, space: us[0].space });
+  if (!extra.length) return null;
+  const desc = Object.assign({}, t.desc, { attackers: t.desc.attackers.concat(extra.map(u => Object.assign({}, u))) });
+  const r = simulate(g, desc, { trials: Math.min(trials, 1500), seed: 777 });
+  return { r, extra: countTypes(extra) };
 }
 
 function defenseNeeded(g, t, side, holdTarget, trials) {
@@ -365,6 +381,10 @@ function main() {
     L.push(battleLines(g, t.r, `${NAMES[t.enemy]} → ${s.name}${tags ? " (" + tags + ")" : ""}: ${pct(t.lose)} you lose it`));
     L.push(`  - Can attack with: ${att}${t.desc.amphib.length ? " (incl. by sea from " + t.desc.amphib.map(x => x.zone).join(", ") + ")" : ""}${t.desc.bombard.length ? "; bombardment " + countTypes(t.desc.bombard) : ""}`);
     L.push(`  - You defend with: ${def || "nothing"}`);
+    L.push(`  - **${defenseVerdict(t.r).text}**`);
+    L.push(`  - What you most likely keep: ${t.r.defenderSurvivors.slice(0, 3).map(x => `${x.units} (${pct(x.pct)})`).join(" · ")}`);
+    const more = stress(g, t, trials);
+    if (more) L.push(`  - If they bring a quarter more than counted (${more.extra}): ${defenseVerdict(more.r).text}`);
     const need = defenseNeeded(g, t, side, holdTarget, Math.min(trials, 1500));
     if (need && need.add) L.push(`  - To hold ${pct(holdTarget)}: add **${need.add} infantry** (${need.ipc || "?"} IPC) or the equivalent defense${need.hold ? ` → ${pct(need.hold)} hold` : ""}. Infantry is the cheapest defense: 2 defense for 3 IPC.`);
     L.push("");

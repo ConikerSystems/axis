@@ -155,6 +155,7 @@ function simulate(game, desc, opts = {}) {
   let attWin = 0, captured = 0, defHold = 0, mutual = 0, rounds = 0;
   let attLossSum = 0, defLossSum = 0, swingSum = 0, swingSq = 0;
   const survivorDist = new Map(), defSurvivorDist = new Map();
+  const defLosses = [];
   for (let i = 0; i < trials; i++) {
     const g = trialGame(game, tpl, seed0 + i * 7919);
     const b = runOne(g, tpl, opts);
@@ -162,7 +163,7 @@ function simulate(game, desc, opts = {}) {
     const attAlive = b.att.filter(u => !u.dead);
     const defAlive = b.def.filter(u => !u.dead);
     const aLoss = tuv(b.att.filter(u => u.dead)), dLoss = tuv(b.def.filter(u => u.dead));
-    attLossSum += aLoss; defLossSum += dLoss;
+    attLossSum += aLoss; defLossSum += dLoss; defLosses.push(dLoss);
     const swing = dLoss - aLoss; swingSum += swing; swingSq += swing * swing;
     rounds += b.round;
     if (!defAlive.length && attAlive.length) attWin++;
@@ -184,11 +185,31 @@ function simulate(game, desc, opts = {}) {
     defenderHolds: defHold / n, mutualDestruction: mutual / n,
     attackerTUV: attTUV0, defenderTUV: defTUV0,
     expAttackerLoss: attLossSum / n, expDefenderLoss: defLossSum / n,
+    // the defender's bad case: what it loses in the worst 1 battle in 4 (75th percentile)
+    defLossBad: defLosses.sort((a, b) => a - b)[Math.min(n - 1, Math.floor(n * 0.75))] || 0,
     expSwing: meanSwing, swingSD: Math.sqrt(Math.max(0, swingSq / n - meanSwing * meanSwing)),
     avgRounds: rounds / n,
     attackerSurvivors: top(survivorDist), defenderSurvivors: top(defSurvivorDist),
     math: battleMath(tpl),
   };
+}
+
+/* The defender's verdict. Holding is not enough: on 2026-12-08 (game 2, UK R15) the Baltic
+   States read "WE HOLD 92.8%" and held, but Germany lost 12 infantry, 6 tanks and 1 artillery
+   (76 of 88 IPC). The expected loss (44 of 88, half the stack) was in the output and buried
+   under the hold %. Every defensive line now leads with what the stack keeps. */
+function defenseVerdict(r) {
+  const hold = r.sea ? 1 - r.attackerWins - r.mutualDestruction : 1 - r.captured;
+  const tuv = r.defenderTUV || 1;
+  const share = r.expDefenderLoss / tuv, bad = (r.defLossBad || 0) / tuv;
+  let verdict;
+  if (hold < 0.5) verdict = "LOST";
+  else if (hold < 0.8) verdict = "AT RISK";
+  else if (share >= 0.4 || bad >= 0.5) verdict = "COSTLY HOLD";
+  else if (r.expDefenderLoss > r.expAttackerLoss) verdict = "HOLD, losing more IPC than they do";
+  else verdict = "SAFE";
+  return { hold, verdict, lossShare: share, badShare: bad,
+    text: `${verdict}: WE HOLD ${(100 * hold).toFixed(1)}% · we lose ${r.expDefenderLoss.toFixed(0)} of ${r.defenderTUV} IPC (${(100 * share).toFixed(0)}%), 1 time in 4 ${Math.round(r.defLossBad || 0)}+ · they lose ${r.expAttackerLoss.toFixed(0)} of ${r.attackerTUV}` };
 }
 
 function describe(units) {
@@ -269,4 +290,4 @@ function simulateSBR(game, target, bombers, opts = {}) {
     expDamage: dmgSum / trials, expBombersLost: lostSum / trials, expIPCLost: (lostSum / trials) * 12 };
 }
 
-module.exports = { simulate, simulateSBR, battleMath, OOL_ATTACK, OOL_DEFEND, tuv, describe };
+module.exports = { simulate, simulateSBR, battleMath, OOL_ATTACK, OOL_DEFEND, tuv, describe, defenseVerdict };

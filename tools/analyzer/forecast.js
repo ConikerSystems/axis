@@ -128,14 +128,14 @@ function fight(game, target, defStack, attStacks, trials, seed) {
     if (last && powersOf(last)[0] === ps[0]) addUnits(last, ps[0], s.units[ps[0]]);
     else atts.push(clone(s));
   }
-  if (!atts.length) return { hold: 1, defLoss: 0, attLoss: 0 };
+  const defTuv = Object.values(defStack.units).reduce((s, c) => s + tuvOf(c), 0);
+  if (!atts.length) return { hold: 1, defLoss: 0, attLoss: 0, defTuv };
   if (atts.length === 1) {
     const r = simulate(game, { target, attackers: unitsOf(atts[0]), defenders: unitsOf(defStack) }, base);
-    return { hold: 1 - r.attackerWins, defLoss: r.expDefenderLoss, attLoss: r.expAttackerLoss };
+    return { hold: 1 - r.attackerWins, defLoss: r.expDefenderLoss, attLoss: r.expAttackerLoss, defTuv };
   }
   // Several powers one after another: carry the survivors of each battle into the next.
   let holds = 0, defLoss = 0, attLoss = 0;
-  const defTuv = Object.values(defStack.units).reduce((s, c) => s + tuvOf(c), 0);
   for (let i = 0; i < trials; i++) {
     let cur = clone(defStack); let fell = false;
     for (let k = 0; k < atts.length; k++) {
@@ -148,7 +148,7 @@ function fight(game, target, defStack, attStacks, trials, seed) {
     defLoss += defTuv - left;
     if (!fell) holds++;
   }
-  return { hold: holds / trials, defLoss: defLoss / trials, attLoss: attLoss / trials };
+  return { hold: holds / trials, defLoss: defLoss / trials, attLoss: attLoss / trials, defTuv };
 }
 
 /* Run the scenario for one enemy-spending case. Returns the timeline. */
@@ -249,7 +249,7 @@ function forecast(sc, opts = {}) {
       const s = tSteps(m)[k];
       const space = s.def.space;
       const res = fight(game, space, s.def, s.att, trials, seed + k);
-      row.by[m] = { hold: res.hold, defLoss: res.defLoss, attLoss: res.attLoss, defenders: fmt(s.def), attackers: mergedText(s.att.map(carried)) };
+      row.by[m] = { hold: res.hold, defLoss: res.defLoss, attLoss: res.attLoss, defTuv: res.defTuv, defenders: fmt(s.def), attackers: mergedText(s.att.map(carried)) };
     }
     threatRows.push(row);
   });
@@ -276,13 +276,15 @@ function report(sc, out) {
   for (const t of out.threatRows) (byName[t.name] = byName[t.name] || []).push(t);
   for (const [name, rows] of Object.entries(byName)) {
     lines.push(`### ${name}${rows[0].floor ? ` (floor ${P(rows[0].floor)})` : ""}`);
-    lines.push("| Round | low | usual | max | IPC lost Axis / enemy (usual) | |");
+    lines.push("| Round | low | usual | max | IPC lost Axis of stack / enemy (usual) | |");
     lines.push("|--:|--:|--:|--:|--:|---|");
     for (const t of rows) {
       const u = t.by.usual || Object.values(t.by)[0];
       const worst = Math.min(...Object.values(t.by).map(b => b.hold));
-      const flag = t.floor && worst < t.floor ? "⚠️ below floor" : "";
-      lines.push(`| ${t.round} | ${t.by.low ? P(t.by.low.hold) : "-"} | ${P(u.hold)} | ${t.by.max ? P(t.by.max.hold) : "-"} | ${u.defLoss.toFixed(0)} / ${u.attLoss.toFixed(0)} | ${flag} |`);
+      // a hold that costs half the stack is not a hold (Baltic, UK R15: held, lost 76 of 88 IPC)
+      const costly = Object.values(t.by).some(b => b.defTuv && b.defLoss / b.defTuv >= 0.4);
+      const flag = [t.floor && worst < t.floor ? "⚠️ below floor" : "", costly ? "⚠️ COSTLY: loses 40%+ of the stack" : ""].filter(Boolean).join(" · ");
+      lines.push(`| ${t.round} | ${t.by.low ? P(t.by.low.hold) : "-"} | ${P(u.hold)} | ${t.by.max ? P(t.by.max.hold) : "-"} | ${u.defLoss.toFixed(0)} of ${u.defTuv != null ? u.defTuv : "?"} / ${u.attLoss.toFixed(0)} | ${flag} |`);
     }
     const last = rows[rows.length - 1].by.usual || Object.values(rows[rows.length - 1].by)[0];
     lines.push(`Round ${rows[rows.length - 1].round} (usual): **${last.defenders}** vs **${last.attackers}**`);

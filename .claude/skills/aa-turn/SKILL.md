@@ -193,6 +193,18 @@ Put its result into the turn answer: which front the money goes to, and what it 
 
 ## 4. Enemy's turn (the opponent's powers in that game)
 
+**A hold is not enough** (Joe, game 2, UK R15: "your analysis of holding did not include IPC
+losses"). Baltic read "WE HOLD 92.8%", held, and Germany lost 12 infantry, 6 tanks and 1
+artillery (76 of 88 IPC). Every defensive line gives, with `defenseVerdict(r)` from `sim.js`:
+the verdict (SAFE / COSTLY HOLD / AT RISK / LOST), WE HOLD %, **IPC we lose of the stack's
+total and the 1-in-4 bad case**, IPC they lose, and what we most likely keep (tanks!). A hold
+losing 40%+ of the stack on average, or half in the bad case, is **COSTLY HOLD**: say so and
+offer how to thin or reinforce it. Then the **stress line**: the same attack with a quarter more
+of each enemy land and air type (`analyze.js` prints it). The Baltic count was 3 infantry,
+1 artillery and 1 fighter short; the real attack was a 35% hold losing 78 IPC.
+**Count the attackers from the board, not from memory**: list every enemy stack within reach
+(each territory and transport), have Joe confirm the counts on a form, then simulate.
+
 Joe sends the board before or during Robert's turn. Show what Robert can hit, with the grid and
 odds for each threat Joe cares about (Joe's capitals and factories first: as Allies Moscow,
 London, Washington, Honolulu, San Francisco; as Axis Berlin, Tokyo, Rome, plus forward factories),

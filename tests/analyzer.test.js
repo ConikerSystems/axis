@@ -116,5 +116,26 @@ t("lone transports in sz62: the Szechwan US fighter reaches (lands in Soviet Bur
   ok(/Sea Zone 62 \| 2 transport \| United States/.test(x.lines), "table row shown");
 });
 
+console.log("— a hold is not enough —");
+t("Baltic, UK R15 (game 2): 93% hold but half the stack gone reads COSTLY HOLD, and a quarter more attackers shows it falling", () => {
+  const { defenseVerdict } = require("../tools/analyzer/sim.js");
+  const g = loadPosition({ side: "axis", toMove: "uk", units: {
+    baltic_states: { germany: { inf: 12, art: 1, tank: 8 } },
+    karelia_s_s_r: { uk: { inf: 2, tank: 2, fighter: 4, bomber: 1 } },
+    sz5: { uk: { cruiser: 1 } } }, control: { karelia_s_s_r: "uk" } }).game;
+  const att = g.units.filter(u => u.space === "karelia_s_s_r");
+  const L = (n, type) => Array.from({ length: n }, () => ({ type, power: "uk" }));
+  const amphib = [{ zone: "sz5", cargo: L(5, "infantry").concat(L(1, "artillery"), L(2, "tank")) }];
+  const ool = ["aaa", "infantry", "artillery", "bomber", "tank", "fighter"];
+  const r = simulate(g, { target: "baltic_states", attackers: att, amphib }, { trials: 3000, seed: 3, oolDefend: ool });
+  const v = defenseVerdict(r);
+  ok(v.hold > 0.88, "holds ~93%: " + v.hold);
+  ok(v.verdict === "COSTLY HOLD", "verdict " + v.verdict + " (lose " + r.expDefenderLoss.toFixed(0) + " of " + r.defenderTUV + ")");
+  ok(r.defLossBad > r.expDefenderLoss, "bad case above the average");
+  // what really attacked: 3 infantry, 1 artillery, 1 fighter more
+  const real = simulate(g, { target: "baltic_states", attackers: att.concat(L(3, "infantry"), L(1, "artillery"), L(1, "fighter")), amphib }, { trials: 3000, seed: 3, oolDefend: ool });
+  ok(defenseVerdict(real).hold < 0.5 && real.expDefenderLoss > 0.8 * real.defenderTUV, "real attack: lose it or lose 80%+ (" + real.expDefenderLoss.toFixed(0) + ")");
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
