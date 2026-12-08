@@ -115,21 +115,24 @@ function card(g, o, trials) {
   const defNow = g.unitsAt(target, u => !g.isFriendly(power, u.power) && !UNITS[u.type].facility && !(sea && UNITS[u.type].land));
 
   const winThreats = maxThreats(g, target, sea ? null : power, power);
-  const after = Object.entries(o.after || {}).map(([z, l]) => {
-    const sid = resolveSpace(z), us = mk(power, l);
-    // put the stack on the board while the enemy's reach is worked out (a sea zone is a
-    // target only when our ships are in it), then take it off again
-    const temp = us.map(u => ({ id: g.nextUnitId++, type: u.type, power, space: sid, moved: 0, hits: 0, cargo: [] }));
-    g.units.push(...temp);
-    // the attack's outcome decides who owns the target, which decides where enemy planes can land
-    const saved = g.owner[target];
-    if (!sea) g.owner[target] = power; const tsWin = maxThreats(g, sid, null, power); g.owner[target] = saved;
-    const tsLose = maxThreats(g, sid, null, power);
-    g.units = g.units.filter(u => !temp.includes(u));
-    return { sid, us, tsWin, tsLose };
-  });
+  // other stacks, as they will stand at the end of our turn: all on the board at once (our
+  // Burma stack blocks the road to India), and the attack's outcome decides who owns the target
+  // and whether its defenders are still alive (a captured territory is no enemy landing spot)
+  const after = Object.entries(o.after || {}).map(([z, l]) => ({ sid: resolveSpace(z), us: mk(power, l) }));
+  const temp = after.flatMap(a => a.us.map(u => ({ id: g.nextUnitId++, type: u.type, power, space: a.sid, moved: 0, hits: 0, cargo: [] })));
+  g.units.push(...temp);
+  try {
+    const savedOwner = g.owner[target];
+    const killed = defNow.slice();
+    if (!sea) g.owner[target] = power;
+    for (const u of killed) u.dead = true;
+    for (const a of after) a.tsWin = maxThreats(g, a.sid, null, power);
+    for (const u of killed) u.dead = false;
+    g.owner[target] = savedOwner;
+    for (const a of after) a.tsLose = maxThreats(g, a.sid, null, power);
+  } finally { g.units = g.units.filter(u => !temp.includes(u)); }
 
-  const N = trials, net = [], att = { win: 0, us: 0, them: 0, usL: [] };
+  const N = trials, net = [], net0 = [], att = { win: 0, us: 0, them: 0, usL: [] };
   const ctr = { n: 0, held: 0, us: 0, them: 0, usL: [] };
   const aft = after.map(() => ({ held: 0, us: 0, them: 0 }));
   const keepDist = new Map();
@@ -138,6 +141,7 @@ function card(g, o, trials) {
     const r = simulate(g, desc, { trials: 1, seed, oolDefend: sea ? undefined : LAND_OOL });
     const won = sea ? r.attackerWins >= 1 : r.captured >= 1;
     let us = r.expAttackerLoss, them = r.expDefenderLoss, terr = 0;
+    net0.push(them - us + (won ? ipc : 0));
     att.us += us; att.them += them; att.usL.push(us);
     const surv = r.attackerSurvivors[0] ? r.attackerSurvivors[0].units : "nothing";
     if (won) {
@@ -162,16 +166,16 @@ function card(g, o, trials) {
     attack: { win: att.win / N, us: att.us / N, them: att.them / N, usBad: pctl(att.usL, 0.75), forces: `${text(desc.attackers.concat(...desc.amphib.map(a => a.cargo)))}${desc.bombard.length ? " + bombard " + text(desc.bombard) : ""} vs ${text(defNow)}`, keep },
     counter: ctr.n ? { hold: ctr.held / ctr.n, us: ctr.us / ctr.n, them: ctr.them / ctr.n, usBad: pctl(ctr.usL, 0.75), by: threatText(winThreats), stay: text(stay) } : null,
     after: after.map((a, k) => ({ zone: a.sid, us: text(a.us), hold: aft[k].held / N, lossUs: aft[k].us / N, lossThem: aft[k].them / N, byWin: threatText(a.tsWin), byLose: threatText(a.tsLose) })),
-    net: { avg, p10: pctl(net, 0.1), p90: pctl(net, 0.9) },
+    net: { avg, p10: pctl(net, 0.1), p90: pctl(net, 0.9), noCounter: net0.reduce((x, y) => x + y, 0) / N },
   };
 }
 
 function report(cards) {
-  const L = ["| Option | WIN | IPC lost us / them (bad 1 in 4) | Counter: HOLD | IPC lost us / them (bad 1 in 4) | Other stacks HOLD | NET IPC (10%–90%) |", "|---|--:|---|--:|---|---|---|"];
+  const L = ["| Option | WIN | IPC lost us / them (bad 1 in 4) | Counter: HOLD | IPC lost us / them (bad 1 in 4) | Other stacks HOLD | NET IPC (10%–90%) | NET if no counter |", "|---|--:|---|--:|---|---|---|--:|"];
   for (const c of cards) {
     const a = c.attack, k = c.counter;
     const oth = c.after.map(x => `${x.zone} ${P(x.hold)}`).join(", ") || "—";
-    L.push(`| ${c.name} | ${P(a.win)} | ${R(a.us)} / ${R(a.them)} (${R(a.usBad)}) | ${k ? P(k.hold) : "—"} | ${k ? R(k.us) + " / " + R(k.them) + " (" + R(k.usBad) + ")" : "—"} | ${oth} | **${a.win || c.after.length ? (c.net.avg >= 0 ? "+" : "") + R(c.net.avg) : "—"}** (${R(c.net.p10)} to ${R(c.net.p90)}) |`);
+    L.push(`| ${c.name} | ${P(a.win)} | ${R(a.us)} / ${R(a.them)} (${R(a.usBad)}) | ${k ? P(k.hold) : "—"} | ${k ? R(k.us) + " / " + R(k.them) + " (" + R(k.usBad) + ")" : "—"} | ${oth} | **${a.win || c.after.length ? (c.net.avg >= 0 ? "+" : "") + R(c.net.avg) : "—"}** (${R(c.net.p10)} to ${R(c.net.p90)}) | ${c.net.noCounter >= 0 ? "+" : ""}${R(c.net.noCounter)} |`);
   }
   L.push("");
   for (const c of cards) {
@@ -179,7 +183,7 @@ function report(cards) {
       (c.counter ? ` Counter (max): ${c.counter.by}${c.counter.stay !== "nothing" ? `; we move in ${c.counter.stay}` : ""}.` : "") +
       c.after.map(x => ` ${x.zone} (${x.us}) faces ${x.byWin === x.byLose ? x.byWin : `if we win: ${x.byWin}; if we lose: ${x.byLose}`}: lose ${R(x.lossUs)} / they ${R(x.lossThem)}.`).join(""));
   }
-  L.push("", "NET = their IPC lost − ours over the attack, the counter and the other stacks, + the territory's IPC if still ours at our next collection. Counter = everything each enemy power could send, in turn order.");
+  L.push("", "NET = their IPC lost − ours over the attack, the counter and the other stacks, + the territory's IPC if still ours at our next collection (assumes every max counter is made, even a losing one). NET if no counter = the attack alone + the territory. Counter = everything each enemy power could send, in turn order.");
   return L.join("\n");
 }
 
