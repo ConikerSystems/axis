@@ -26,10 +26,11 @@ t("board matches the official 1942 Online map: sea zone 65 touches Western Canad
   }
 });
 
-t("board matches the official 1942 Online map: sea zone 35 does not touch sea zone 37", () => {
-  // Joe's iPad game, 2026-12-07. The TripleA port had this connection; tools/convert-triplea.js removes it.
-  ok(!MAP.spaces.sz35.conn.includes("sz37"), "sz35 lists sz37");
-  ok(!MAP.spaces.sz37.conn.includes("sz35"), "sz37 lists sz35");
+t("board matches the official 1942 Online map: sea zone 35 touches sea zone 37 (37 -> 34 is 2 moves)", () => {
+  // Joe's iPad game, 2026-12-07: "Z37 is 2 moves to z34" via 35. An earlier fix removed this border by mistake.
+  ok(MAP.spaces.sz35.conn.includes("sz37"), "sz35 should touch sz37");
+  ok(MAP.spaces.sz37.conn.includes("sz35"), "sz37 should touch sz35");
+  ok(!MAP.spaces.sz36.conn.includes("sz34"), "sz36 must not touch sz34");
   for (const id of ["sz31", "sz34", "sz36", "india"]) ok(MAP.spaces.sz35.conn.includes(id), "sz35 should touch " + id);
   for (const id of ["sz31", "sz36", "east_indies"]) ok(MAP.spaces.sz37.conn.includes(id), "sz37 should touch " + id);
 });

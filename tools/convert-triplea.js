@@ -61,7 +61,6 @@ for (const m of xml.matchAll(/<connection t1="([^"]+)" t2="([^"]+)"\/>/g)) {
 // Joe's iPad game is the reference. Each entry is a connection the official board does NOT have.
 const BOARD_FIXES_REMOVE = [
   ["5 Sea Zone", "Norway"], // Joe, 2026-12-01: "Z5 does not connect to Norway. It only connects to Finland, Karelia and Baltic States."
-  ["35 Sea Zone", "37 Sea Zone"], // Joe, 2026-12-07 (robert-axis-2 J12): on the iPad board sz35 does not touch sz37.
 ];
 for (const [n1, n2] of BOARD_FIXES_REMOVE) {
   const a = spaces[n1], b = spaces[n2];
