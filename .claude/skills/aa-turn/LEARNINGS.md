@@ -208,3 +208,10 @@ all-in cases.
   - Pull France's infantry home to defend at 2. Let the Allies take France with a small force and retake it next turn: trade cheap units, win the IPC count.
 - **Side attacks that kill units next to your stack are nearly free.** Taking West Russia and Ukraine (1 Soviet inf each) with 1 inf + 2 returning F cost Caucasus only ~2 points (84→82%), because those 2 Soviet infantry would have joined the R14 attack. Kazakh's US inf wouldn't have, and taking it cost 7 points.
 - **Check the counter on the captured square, not just the capture.** Baltic taken with 8 tanks held 0% vs the UK counter (Karelia walk-in + 8 by sea + 5 F): it would lose 51 IPC of tanks. Use infantry for squares you'll lose.
+
+- **Grab with the neighbours, not the fortress** (robert-axis-2 G13): the plan drained Caucasus
+  infantry for three 1-unit grabs and Caucasus fell to 75%. Poland touches Ukraine and
+  Trans-Jordan touches Persia, so Poland's infantry and a Trans-Jordan tank (or one fewer Caucasus
+  inf) take them with the returning Caucasus fighters, and Caucasus stays at 82-87%. Before
+  spending a fortress unit on a grab, list every friendly stack next to the target. Joe sets the
+  hold floors himself (here Caucasus 80%, Berlin 90%) and wants IPC lost on both sides per attack.
