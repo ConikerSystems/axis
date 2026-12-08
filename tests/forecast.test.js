@@ -72,5 +72,15 @@ t("several powers fight in order, survivors carried over", () => {
   const alone = forecast(Object.assign(base(), { rounds: 1 }), { trials: 800, modes: ["usual"] }).threatRows[0].by.usual;
   ok(r.hold < alone.hold, `US first weakens Caucasus: ${r.hold} < ${alone.hold}`);
 });
+t("entries without a share draw from one pot: no IPC counted twice", () => {
+  const sc = base(); sc.rounds = 1;
+  sc.bank.germany = 20; sc.income.germany = 0;
+  sc.stacks.berlin = { space: "germany", units: { germany: {} } };
+  sc.buys.germany = [{ to: "cauc", cap: 2, mix: { infantry: 1 } }, { to: "berlin", cap: 1, mix: { tank: 1 } }];
+  const g = project(sc, "usual").filter(s => s.bought && s.power === "germany")[0];
+  eq(g.bought.map(b => b.spent), [6, 6], "2 inf + 1 tank");
+  const g2 = project(Object.assign(sc, { rounds: 2 }), "usual").filter(s => s.bought && s.power === "germany")[1];
+  eq(g2.bought.map(b => b.spent), [6, 0], "round 2: 8 banked buys 2 inf, nothing left for a tank");
+});
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

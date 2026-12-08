@@ -181,12 +181,17 @@ function project(sc, mode) {
       if (set > 0 && !shares.some(x => x == null)) shares = shares.map(x => x / set);
     }
     const scale = enemy && mode === "low" ? 0.5 : 1;
-    let left = money, assigned = 0; const bought = [];
+    // Entries with a share get that slice; entries without one share, in order, what the
+    // shares leave. Unspent money from either stays banked; for an enemy, money no entry is
+    // allowed to take was spent on other fronts.
+    const pool = Math.floor(money * scale);
+    const sliced = shares.reduce((a, x) => a + (x != null ? Math.floor(pool * x) : 0), 0);
+    let rest = plan.some((b, k) => shares[k] == null) ? Math.max(0, pool - sliced) : 0;
+    let kept = 0; const bought = [];
     plan.forEach((b, k) => {
-      const want = shares[k] != null ? Math.floor(money * scale * shares[k]) : Math.floor(left - money * (1 - scale));
-      const budget = Math.max(0, Math.min(left, want));
+      const budget = shares[k] != null ? Math.floor(pool * shares[k]) : rest;
       const { units, spent } = buyMix(budget, b.mix || { infantry: 1 }, b.cap);
-      left -= spent; assigned += budget;
+      if (shares[k] != null) kept += budget - spent; else rest -= spent;
       if (!stacks[b.to]) throw new Error(`buy for ${power} goes to unknown stack "${b.to}"`);
       if (b.delay) {                        // placed at a factory, walks/ships to "to" later
         if (b.place_at) addUnits(stacks[b.place_at], power, units);
@@ -194,8 +199,8 @@ function project(sc, mode) {
       } else addUnits(stacks[b.to], power, units);
       bought.push({ to: b.to, units, spent });
     });
-    // money not given to any entry was spent on other fronts; rounding left-overs stay banked
-    const kept = Math.max(0, assigned - (money - left));
+    kept += rest;
+    if (!enemy) kept += money - pool;      // Joe's side never spends "elsewhere"
     // 3. arrivals, planned moves and captures, then collect income
     for (const a of pending) if (a.round === r && a.power === power && !a.done) {
       if (a.from) takeUnits(stacks[a.from], power, a.units);
