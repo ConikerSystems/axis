@@ -129,6 +129,28 @@ If the iPad's own label ("UNLIKELY", "LIKELY") disagrees with the simulation, sa
 and trust the simulation once the unit counts match the battle screen. The sz5 attack the iPad
 called UNLIKELY was 75% and won.
 
+## 2b. Look 3-4 rounds ahead (once a round)
+
+Joe (2026-12-08): *"run these simulations at least 3 turns ahead, maybe 4, estimating what each
+would buy based off their national production ... put ourselves in maximum flexibility and
+protection at the areas like Berlin and Caucasus."* Each game keeps `games/<id>/forecast.json`:
+stacks, incomes and banks (from the War Report), each power's buy profile, Joe's planned moves
+and captures, and the threats with Joe's floors. Format: header of `tools/analyzer/forecast.js`.
+
+```bash
+node tools/forecast.js games/<id>/forecast.json --trials 1500
+```
+
+It prints the income for every power after every turn and, for each key position, WE HOLD
+under low / usual / max enemy buys, flagging anything under its floor. Stacks only grow (a fight
+that happens isn't subtracted), so each row reads "if this were the first battle"; `carry` caps a
+sea landing at what its transports hold.
+
+**Once a round** (when Joe sends the War Report, which he will do every round): update incomes,
+banks and any stack that changed, then hand the search to the `aa-forecast` subagent (it tries
+alternative buys and moves for Joe's side and reports the plan that keeps the most floors).
+Put its result into the turn answer: which front the money goes to, and what it costs later.
+
 ## 3. Answer in this order (Joe's turn)
 
 1. **The move, one line**, with the odds.

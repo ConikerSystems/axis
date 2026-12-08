@@ -82,3 +82,12 @@ troops still have to load. `add_defenders` tests a hypothetical reinforcement or
   appear under several targets.
 - Amphibious reach counts troops already aboard, plus troops bordering the transport's current
   zone. It does not count troops picked up from a coast further along the transport's path.
+
+## Forecast: 3-4 rounds ahead (`tools/forecast.js`)
+
+`node tools/forecast.js games/<id>/forecast.json` projects every power's income and buys
+round by round and re-runs the hold odds of the key positions (Berlin, Caucasus, France, a
+fleet...) each time the enemy that can reach them moves, under low / usual / max enemy
+spending. Scenario format and assumptions: header of `tools/analyzer/forecast.js`. The
+`aa-forecast` subagent (`.claude/agents/`) uses it to compare plans for Joe's side.
+Tests: `node tests/forecast.test.js`.

@@ -1,3 +1,3 @@
 {
-  "test": "/opt/homebrew/bin/node tests/engine.test.js && /opt/homebrew/bin/node tests/superbomber.test.js && /opt/homebrew/bin/node tests/ai-amphib.test.js && /opt/homebrew/bin/node tests/analyzer.test.js && /opt/homebrew/bin/node tests/games.test.js && /opt/homebrew/bin/node tests/ai-odds.test.js && /opt/homebrew/bin/node tests/smoke.test.js && /opt/homebrew/bin/node tests/icloud-conflicts.test.mjs"
+  "test": "/opt/homebrew/bin/node tests/engine.test.js && /opt/homebrew/bin/node tests/superbomber.test.js && /opt/homebrew/bin/node tests/ai-amphib.test.js && /opt/homebrew/bin/node tests/analyzer.test.js && /opt/homebrew/bin/node tests/forecast.test.js && /opt/homebrew/bin/node tests/games.test.js && /opt/homebrew/bin/node tests/ai-odds.test.js && /opt/homebrew/bin/node tests/smoke.test.js && /opt/homebrew/bin/node tests/icloud-conflicts.test.mjs"
 }
