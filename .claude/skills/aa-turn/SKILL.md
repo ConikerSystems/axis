@@ -25,6 +25,11 @@ calls, then refine. He has already moved without waiting once when the analysis 
   analyzer forces every house rule off. Never apply Super Bomber/Fighter or closed straits.
 - **Never present a guess as a fact.** If a stack or count is hidden or unclear on the screenshot,
   ask Joe with an AskUserQuestion **form** (options he can tap), before building on it.
+- **Colors on Joe's board (iPad, A&A 1942 Online):** territory and unit colors are the owner.
+  UK tan/khaki, US olive green, Soviet red/maroon, Germany dark grey units on blue-grey land,
+  Japan orange. A green unit on tan land = a US unit in a UK territory (Persia, game 2 J15: UK
+  land, 1 US artillery). Read the icon's shape for the type and say the color-owner pair; don't
+  take a type from conversation over the icon ("that infantry" was an artillery).
 - **Aircraft counts decide threats — confirm them.** On the iPad map, artillery and AA icons can
   look like planes at a glance. The first US round-5 Moscow check counted 8 Japanese fighters in
   range; Joe corrected it to 1 fighter + 1 bomber. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
