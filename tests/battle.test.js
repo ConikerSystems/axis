@@ -46,5 +46,16 @@ t("an 'after' stack sees the landing spot the attack removes", () => {
   ok(/nothing can reach/.test(a.byWin), "with W Australia ours, nothing reaches sz46: " + a.byWin);
   ok(/bomber/.test(a.byLose), "if the attack fails, the bombers land in W Australia: " + a.byLose);
 });
+t("carrier fighters strike where the carrier can move to receive them (sz59 -> sz47, carrier to sz48)", () => {
+  const { attackReach } = require("../tools/analyzer/reach.js");
+  const g = loadPosition({ side: "axis", toMove: "japan", units: {
+    sz47: { japan: { battleship: 2, transport: 1 } }, sz59: { us: { carrier: 1, fighter: 2 } } } }).game;
+  const e = attackReach(g, "us", { focus: "sz47" }).get("sz47");
+  ok(e && e.direct.filter(u => u.type === "fighter").length === 2, "2 carrier fighters reach sz47");
+  const far = loadPosition({ side: "axis", toMove: "japan", units: {
+    sz37: { japan: { battleship: 1 } }, sz59: { us: { carrier: 1, fighter: 2 } } } }).game;
+  const e2 = attackReach(far, "us", { focus: "sz37" }).get("sz37");
+  ok(!e2 || !e2.direct.some(u => u.type === "fighter"), "sz37 is out of their reach");
+});
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -33,6 +33,29 @@ function attackReach(g, power, opts = {}) {
     const saveMoved = new Map(mine.map(u => [u.id, u.moved]));
     for (const u of mine) u.moved = 0;
     try {
+      // Carriers that can still move: a fighter may land on one where it will END the turn, not
+      // only where it starts (Joe, game 2 J15: the US carrier in sz59 moves to sz48 and its 2
+      // fighters strike sz47). Zones each carrier can reach this turn (≤ 2, not hostile).
+      const carrierZones = [];
+      for (const c of mine.filter(x => UNITS[x.type].carrier || x.type === "carrier")) {
+        carrierZones.push(c.space);
+        for (const [sid, info] of g.reachable(c, "combatMove")) if (!info.hostile) carrierZones.push(sid);
+      }
+      const carrierSeats = 2 * mine.filter(x => x.type === "carrier").length;
+      const airDist = (from) => { const d = new Map([[from, 0]]), q = [from];
+        while (q.length) { const x = q.shift(); for (const y of g.space(x).conn) { if (d.has(y) || g.space(y).impassable) continue; d.set(y, d.get(x) + 1); q.push(y); } }
+        return d; };
+      const viaCarrier = new Map();
+      const landsOnCarrier = (u, target, info) => {
+        if (u.type !== "fighter" || !carrierZones.length || info.cost == null) return false;
+        const left = UNITS[u.type].move - info.cost;
+        if (left < 1) return false;
+        if (!viaCarrier.has(target)) viaCarrier.set(target, airDist(target));
+        const d = viaCarrier.get(target);
+        return carrierZones.some(z => d.has(z) && d.get(z) <= left);
+      };
+      const seatsUsed = new Map();
+      const takeSeat = (target) => { const n = seatsUsed.get(target) || 0; if (n >= carrierSeats) return false; seatsUsed.set(target, n + 1); return true; };
       for (const u of mine) {
         if (u.onTransport || u.type === "aaa" || UNITS[u.type].transport) continue;
         const r = g.reachable(u, "combatMove");
@@ -44,12 +67,12 @@ function attackReach(g, power, opts = {}) {
           if (s.sea) {
             if (UNITS[u.type].land) continue;
             if (!enemyHere) continue;
-            if (UNITS[u.type].air && info.endOk === false) continue;
+            if (UNITS[u.type].air && info.endOk === false && !(landsOnCarrier(u, sid, info) && takeSeat(sid))) continue;
             get(sid).direct.push(u);
           } else {
             if (!UNITS[u.type].land && !UNITS[u.type].air) continue;
             if (!g.isHostileSpace(power, sid) && !enemyHere) continue;
-            if (info.endOk === false) continue;
+            if (info.endOk === false && !(UNITS[u.type].air && landsOnCarrier(u, sid, info) && takeSeat(sid))) continue;
             get(sid).direct.push(u);
           }
         }
