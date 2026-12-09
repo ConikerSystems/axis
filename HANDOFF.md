@@ -1,23 +1,27 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-08 (v1.17.0 — live-game coaching; game `robert-axis-2` at round 15)_
+_Updated: 2026-12-08 (v1.17.0 — live-game coaching; game `robert-axis-2` at round 15, Japan noncombat; battle cards)_
 
-## 2026-12-08 — `robert-axis-2` (Joe = Axis), round 15
-- **Resume from `games/robert-axis-2/NEXT.md`** (local, gitignored): sections J14, G15, G15 FINAL,
-  G15 RESULT and the UK R15 threats are the newest.
-- **Where it stands (UK R15 purchase):** Germany took Baltic States (12 inf, 1 art, 8 tanks there);
-  the Poland and West Russia grabs failed. Berlin 12 inf, 1 art, 4 fighters, AA (holds UK R15 94.4%).
-  France 12 inf is bait (holds 3.3%; the UK pays ~27 IPC to take it). Caucasus 24 tanks, 19 inf,
-  2 art, 4 German + 5 Japanese fighters. Japan holds Eastern Australia (tank + transport in sz45),
-  Caroline has 1 inf + 2 fighters; the US retook Yunnan.
-- **Next:** Joe sends the board after the UK's R15 moves. Then Japan J15 (Borneo with the East Indies
-  art, India's 3 inf vs Persia, Caroline fighters hunt the US transport, Africa via sz34) and
-  Germany G16 (retake France with Berlin + Baltic tanks, Poland and NWE grabs, Caucasus buys 4 inf,
-  its fighters stay home). Joe's style: protect the tanks, 75-80% is enough for France.
-- **New tool:** `tools/forecast.js` + `tests/forecast.test.js` look 3-4 rounds ahead from a game's
-  `forecast.json`; the `aa-forecast` agent runs it once a round after the War Report.
-- **Skill rule added:** a plane threatens only if it can attack AND land (out + back within range).
-- Sim notes: Kazakh's id is `kazakh_s_s_r`; an amphib zone must border the target (France: sz8/sz14).
+## 2026-12-08 — `robert-axis-2` (Joe = Axis), round 15, Japan noncombat
+- **Resume from `games/robert-axis-2/NEXT.md`**, last section ("J15 noncombat — START HERE").
+  Current board: `games/robert-axis-2/r15-japan.json`.
+- **New tools this session** (after the Baltic loss in UK R15, Germany lost 76 of 88 IPC on a
+  "92.8% hold"):
+  - `tools/battle.js` — battle cards: WIN %, IPC lost us / them (1-in-4 bad case), the max counter
+    of every enemy power on what stays (HOLD %, IPC), other exposed stacks, NET IPC with 10-90%
+    spread. Hold-only cards (no target). `tests/battle.test.js` (5).
+  - `sim.js` `defenseVerdict()` (SAFE / COSTLY HOLD / AT RISK / LOST), `defLossBad`; analyze.js
+    prints verdict, survivors and a "quarter more attackers" stress line.
+  - `reach.js`: transports load at a second coast mid-move (UK sz5 -> sz6 -> sz5); walk-in
+    units don't take transport seats; fighters land on a carrier that moves this turn.
+- **Skill rules added**: battle-card format (2-3 options as a table, no move narration), board
+  colors by owner (UK tan, US green, Soviet red, Germany grey on blue-grey land, Japan orange),
+  read the icon not the conversation.
+- **Architecture talk pending** (Joe, later): one live board per game + history, War Report
+  unit-total check, render the read on the app's map for a picture check, one command per turn.
+  No SQLite needed now.
+- Open: Caucasus holds only 27.7% if the US softens it and the Soviets follow (72.5% vs Soviets
+  alone). Germany G16 next.
 
 ## 2026-12-07 — `robert-axis-2` (Joe = Axis), round 10
 - **Resume from `games/robert-axis-2/NEXT.md`** (local, gitignored). Its last sections hold the
