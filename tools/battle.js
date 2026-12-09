@@ -95,7 +95,27 @@ function chain(g, space, def, threats, seed) {
   return { held: true, ourLoss, theirLoss, left: cur };
 }
 
+/* No attack, only stacks to hold ("target" left out): each "after" stack vs the max threat. */
+function holdCard(g, o, trials) {
+  const power = resolvePower(o.attacker || g.current);
+  const after = Object.entries(o.after || {}).map(([z, l]) => ({ sid: resolveSpace(z), us: mk(power, l) }));
+  const temp = after.flatMap(a => a.us.map(u => ({ id: g.nextUnitId++, type: u.type, power, space: a.sid, moved: 0, hits: 0, cargo: [] })));
+  g.units.push(...temp);
+  try { for (const a of after) a.ts = maxThreats(g, a.sid, null, power); } finally { g.units = g.units.filter(u => !temp.includes(u)); }
+  const net = [], aft = after.map(() => ({ held: 0, us: 0, them: 0 }));
+  for (let i = 0; i < trials; i++) {
+    let us = 0, them = 0;
+    after.forEach((a, k) => { const c = chain(g, a.sid, a.us, a.ts, 1000 + i * 7919 + k); aft[k].us += c.ourLoss; aft[k].them += c.theirLoss; if (c.held) aft[k].held++; us += c.ourLoss; them += c.theirLoss; });
+    net.push(them - us);
+  }
+  const avg = net.reduce((x, y) => x + y, 0) / trials;
+  return { name: o.name || "hold", target: null, ipc: 0, attack: null, counter: null,
+    after: after.map((a, k) => ({ zone: a.sid, us: text(a.us), hold: aft[k].held / trials, lossUs: aft[k].us / trials, lossThem: aft[k].them / trials, byWin: threatText(a.ts), byLose: threatText(a.ts) })),
+    net: { avg, p10: pctl(net, 0.1), p90: pctl(net, 0.9), noCounter: 0 } };
+}
+
 function card(g, o, trials) {
+  if (!o.target) return holdCard(g, o, trials);
   const power = resolvePower(o.attacker || g.current);
   const target = resolveSpace(o.target);
   const sea = g.space(target).sea;
@@ -175,10 +195,12 @@ function report(cards) {
   for (const c of cards) {
     const a = c.attack, k = c.counter;
     const oth = c.after.map(x => `${x.zone} ${P(x.hold)}`).join(", ") || "—";
+    if (!a) { L.push(`| ${c.name} | no attack | — | — | — | ${oth} | **${c.net.avg >= 0 ? "+" : ""}${R(c.net.avg)}** (${R(c.net.p10)} to ${R(c.net.p90)}) | 0 |`); continue; }
     L.push(`| ${c.name} | ${P(a.win)} | ${R(a.us)} / ${R(a.them)} (${R(a.usBad)}) | ${k ? P(k.hold) : "—"} | ${k ? R(k.us) + " / " + R(k.them) + " (" + R(k.usBad) + ")" : "—"} | ${oth} | **${a.win || c.after.length ? (c.net.avg >= 0 ? "+" : "") + R(c.net.avg) : "—"}** (${R(c.net.p10)} to ${R(c.net.p90)}) | ${c.net.noCounter >= 0 ? "+" : ""}${R(c.net.noCounter)} |`);
   }
   L.push("");
   for (const c of cards) {
+    if (!c.attack) { L.push(`- **${c.name}**:` + c.after.map(x => ` ${x.zone} (${x.us}) faces ${x.byWin}: lose ${R(x.lossUs)} / they ${R(x.lossThem)}.`).join("")); continue; }
     L.push(`- **${c.name}**: ${c.attack.forces}. Keep: ${c.attack.keep || "—"}.` +
       (c.counter ? ` Counter (max): ${c.counter.by}${c.counter.stay !== "nothing" ? `; we move in ${c.counter.stay}` : ""}.` : "") +
       c.after.map(x => ` ${x.zone} (${x.us}) faces ${x.byWin === x.byLose ? x.byWin : `if we win: ${x.byWin}; if we lose: ${x.byLose}`}: lose ${R(x.lossUs)} / they ${R(x.lossThem)}.`).join(""));
