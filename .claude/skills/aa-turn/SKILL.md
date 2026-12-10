@@ -30,6 +30,15 @@ calls, then refine. He has already moved without waiting once when the analysis 
   Japan orange. A green unit on tan land = a US unit in a UK territory (Persia, game 2 J15: UK
   land, 1 US artillery). Read the icon's shape for the type and say the color-owner pair; don't
   take a type from conversation over the icon ("that infantry" was an artillery).
+- **Counting pieces (Joe, game 2 R18: "commit to memory ... to improve piece counting").** Zoom every crowded stack
+  first: screenshots are 2732x2048 shown at 2000x1500 (x1.366); crop with `ffmpeg -vf crop=w:h:x:y`. Then:
+  - **Plane type from the silhouette**: fighter = short (US twin-boom "H"); bomber = long straight wings on a long
+    fuselage (B-17). Misread at R18: UK 2 bombers in Moscow, US 2 bombers in Manchuria, both called fighters.
+  - **No Korea**: the peninsula is Manchuria. **Edge icons** can belong to the neighbour (Kazakh inf at its north
+    edge; Karelia's 5 UK inf drawn far north): ask.
+  - **One sea zone can be drawn spread out** (sz36 fleet on both sides of Malaya, the carrier's fighters as a
+    separate plane icon). Ship letters: B BB, A carrier, C cruiser, D DD, S sub, T transport.
+  - Artillery = horizontal barrel on wheels; AA = barrel angled up. Factory damage shows only on the purchase panel.
 - **Aircraft counts decide threats — confirm them.** On the iPad map, artillery and AA icons can
   look like planes at a glance. The first US round-5 Moscow check counted 8 Japanese fighters in
   range; Joe corrected it to 1 fighter + 1 bomber. (Lesson: "Germany holds Gibraltar" was a guess, and it was Iceland.)
