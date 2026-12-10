@@ -82,6 +82,7 @@ calls, then refine. He has already moved without waiting once when the analysis 
 - **A plane is a threat only if it can attack AND land.** Count out + back (bomber 6, fighter 4)
   to a friendly landing spot within the moves left after the target. Okinawa is 4 from Manchuria
   with no Allied land within 2, so Manchuria's bombers cannot strafe it and survive (Joe, J14).
+- **Carrier landings are per carrier, 2 seats each** (Joe, game 2 J17): a fighter that attacks a sea zone and cannot reach land may land only on a carrier that can END the turn within its remaining range, 2 per carrier. Hitting sz36, only the sz62 carrier qualifies, so 2 Manchuria fighters (not 5). Taking FIC and Malaya removes the land spots and cuts the US strike from 10 fighters to 4. `reach.js` counts this per carrier since 2026-12-10.
 - **Fighters on a carrier count in that sea zone.** The first UK-turn plan said "85%" because the
   4 German fighters on the sz5 carriers were missed; the real figure without planes was 0.3%.
 - Game data stays local in `games/<id>/` (gitignored). Never commit it.

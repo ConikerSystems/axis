@@ -116,6 +116,23 @@ t("lone transports in sz62: the Szechwan US fighter reaches (lands in Soviet Bur
   ok(/Sea Zone 62 \| 2 transport \| United States/.test(x.lines), "table row shown");
 });
 
+t("carrier seats are per carrier (game 2, J17): only the sz62 carrier reaches sz36, so 2 Manchuria fighters, not 5", () => {
+  const g = loadPosition({ side: "axis", toMove: "japan",
+    control: { burma: "japan", french_indo_china_thailand: "japan", malaya: "japan", manchuria: "us", kiangsu: "us" },
+    units: {
+      sz36: { japan: { destroyer: 1 } },
+      sz62: { us: { carrier: 1, fighter: 2, battleship: 1 } },
+      sz57: { us: { carrier: 1, fighter: 2 } },
+      manchuria: { us: { fighter: 5, bomber: 2 } },
+      french_indo_china_thailand: { japan: { inf: 1 } }, malaya: { japan: { inf: 1 } } } }).game;
+  const e = attackReach(g, "us").get("sz36");
+  const n = (sp, t) => e.direct.filter(u => u.space === sp && u.type === t).length;
+  ok(n("manchuria", "fighter") === 2, "Manchuria fighters: " + n("manchuria", "fighter"));
+  ok(n("sz62", "fighter") === 2, "carrier's own fighters land on land");
+  ok(n("manchuria", "bomber") === 2, "bombers fly home");
+  ok(n("sz57", "fighter") === 0, "sz57 too far");
+});
+
 console.log("— a hold is not enough —");
 t("Baltic, UK R15 (game 2): 93% hold but half the stack gone reads COSTLY HOLD, and a quarter more attackers shows it falling", () => {
   const { defenseVerdict } = require("../tools/analyzer/sim.js");
