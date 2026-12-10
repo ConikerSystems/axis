@@ -1,6 +1,29 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-08 (v1.17.0 — live-game coaching; game `robert-axis-2` at round 15, Japan noncombat; battle cards)_
+_Updated: 2026-12-10 (game `robert-axis-2` at round 18, Germany purchase; carrier-seat fix)_
+
+## 2026-12-10 — `robert-axis-2` (Joe = Axis), rounds 17-18
+
+**Where it stands:** round 18, Germany's purchase. Board confirmed by Joe on forms and saved as
+`games/robert-axis-2/r18-g.json` (local, gitignored); running notes in that folder's `NEXT.md`.
+No G18 moves planned yet — Joe asked for a combined Axis assessment first.
+
+**Done this session**
+- `tools/analyzer/reach.js`: fighters with no land in range land only on a carrier that can END the
+  turn within their remaining range, 2 seats per carrier (was one pool across every carrier: 5
+  Manchuria fighters "landed" after an sz36 strike, really 2). Test in `tests/analyzer.test.js`.
+- aa-turn skill: carrier-seat rule; piece-counting rules (plane silhouettes, no Korea, edge icons,
+  split fleets, crop with ffmpeg at x1.366). Memory: `aa-icon-reading`.
+- J17 played: fleet to sz36, took Yunnan/FIC/Malaya; US did not attack, massed in sz62 instead.
+
+**Open / next (R18)**
+- Threats: Tokyo falls 67% to the US unless reinforced (+5 inf +7 Burma F -> 0%); sz36 fleet 100%
+  lost to the sz62 armada (2BB 4CV 8F); Persia 100% lost to the Soviet stack in Caucasus
+  (35i 13a 8t 9F); Moscow holds only US 2F + UK 2B but Kazakh's Soviet inf blocks the G18 blitz.
+- Berlin long-term: the Soviet stack reaches Berlin ~R20-21 (earlier run: falls 97% vs the whole army).
+- Need from Joe: G18 War Report (banks), decide Germany buy (repair 6 + inf) and the combined plan.
+
+**Run/test:** the nine suites in CLAUDE.md, all green at 1686a0e.
 
 ## 2026-12-08 — `robert-axis-2` (Joe = Axis), round 15, Japan noncombat
 - **Resume from `games/robert-axis-2/NEXT.md`**, last section ("J15 noncombat — START HERE").
