@@ -222,6 +222,11 @@ both parties, and then probability of holding with IPC losses."
 
 ## 4. Enemy's turn (the opponent's powers in that game)
 
+**Robert first: read [ROBERT.md](ROBERT.md).** He plays the best defensive answer and attacks only
+when it is lopsided and cheap for him. Every enemy turn gets three scenarios (defensive buy, cheap
+grabs, all-in) and each threat says what it costs HIM, so Joe sees which attacks Robert will
+really make. Add a row to its prediction log each round.
+
 **A hold is not enough** (Joe, game 2, UK R15: "your analysis of holding did not include IPC
 losses"). Baltic read "WE HOLD 92.8%", held, and Germany lost 12 infantry, 6 tanks and 1
 artillery (76 of 88 IPC). Every defensive line gives, with `defenseVerdict(r)` from `sim.js`:

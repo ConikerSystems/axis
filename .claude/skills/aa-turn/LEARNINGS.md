@@ -127,7 +127,8 @@ all-in cases.
   R12 while the army sat in Caucasus. List every empty enemy territory each Allied turn.
 - **He shares territories between his powers.** Japanese infantry and artillery sat in
   German-owned West Russia; Japan's lone tank took Egypt.
-- **As the Allies:** not known yet (game 2 is the first). Record his openings here.
+- **As the Allies:** see [ROBERT.md](ROBERT.md) — the full profile from game 2 (defensive
+  turtle, cheap grabs, skips expensive attacks) and how to forecast and beat him.
 
 ## 4. How Joe plays (match the advice to it)
 
