@@ -225,3 +225,7 @@ all-in cases.
   based in sz36 can do sz36→sz37 (load)→sz36 (unload) every turn. The transport ends the turn where
   it unloaded, so it needs escort there: sz36 is 3 from Manchuria bombers and 2 from sz62. Joe wants
   this kept as long-term support for India and Burma; the India factory (3/turn) is the first feed.
+
+- **A fleet can be gutted at "0% lost"** (game 2, J19): 10 US carrier fighters hit sz35 from sz62 (3 moves) and landed on
+  carriers moved to sz36. With no destroyer they cannot hit the subs, so the zone read 0% lost and `--exposed` dropped the
+  line, while we would have lost 91 IPC to 55. `--exposed` now also lists any stack losing 10+ IPC.

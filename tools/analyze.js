@@ -186,7 +186,9 @@ function threats(g, side, opts) {
    stack can't drop off the list. Run it on the position as it will stand after noncombat
    and placement. */
 function exposed(g, side, trials) {
-  const th = threats(g, side, { trials }).filter(t => t.lose >= 0.01);
+  // A stack can be gutted without being "lost": planes with no destroyer can't hit subs, so a
+  // fleet read 0% lost while losing 91 of its 117 IPC (game 2, J19, sz35). Keep those lines too.
+  const th = threats(g, side, { trials }).filter(t => t.lose >= 0.01 || (t.r.expDefenderLoss || 0) >= 10);
   th.sort((a, b) => (g.space(b.target).sea ? 1 : 0) - (g.space(a.target).sea ? 1 : 0) || b.lose - a.lose);
   const L = ["## Exposed after this turn — every stack of yours an enemy can hit before your next turn",
     "Max threat per enemy power, in order of play. Sea zones first. Show Joe every line, or move/guard the stack.", "",
