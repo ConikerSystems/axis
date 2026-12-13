@@ -104,3 +104,4 @@ costs him N IPC vs our M, so he probably skips it."**
 | UK R15 | Baltic counter, our count 7i 1a 4t 4F 1B | 10i 2a 4t 5F 1B | count generously |
 | US R12 | — | all-in sz37 | overreach next to an IPC prize |
 | US R17 | strike on sz36 fleet 91-99% | bought 3 carriers, 4th moved in: defensive deck | defence first |
+| UK R20 | skips attacks that cost him more IPC (Poland 4%, 51 / 128) | hit Poland anyway: 9i 1a 4t 5F 2B into 20i 4a 7t, lost 99 for our 45, retreated 3F | he DOES make losing attacks next to Berlin; plan for the attack, not the skip |
