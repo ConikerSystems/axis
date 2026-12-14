@@ -1,6 +1,20 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-10 (game `robert-axis-2` at round 18, Germany purchase; carrier-seat fix)_
+_Updated: 2026-12-14 (game `robert-axis-2`: Berlin fell R24; postmortem and war-check tools)_
+
+## 2026-12-14 — `robert-axis-2`: Berlin fell (Soviet R24), full postmortem
+
+**Where it stands:** the Soviets took Berlin. Japan is still on the board; `game.json` is still `active` until
+Joe says the game is over. No board saved after Japan 23 (`r23-j-end.json`).
+
+**Done**
+- Postmortem in `aa-turn/LEARNINGS.md` (last section); Robert's profile corrected (he stops turtling once his
+  units are about 1.5x ours).
+- New tools: `tools/siege.js` (capitals, all enemies in a row, two turns out), `tools/trend.js` (units, income, trade ratio),
+  `tools/ledger.js` (predictions vs results). `analyze.js --exposed` prints the in-a-row number too. Tests: `tests/siege.test.js`.
+- aa-turn skill section 1b: the war check, every turn, first lines of the answer.
+
+**Next:** Joe decides whether to play Japan on. Next game: start with section 1b from round 1.
 
 ## 2026-12-10 — `robert-axis-2` (Joe = Axis), rounds 17-18
 

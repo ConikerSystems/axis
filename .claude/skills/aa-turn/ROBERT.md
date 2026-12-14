@@ -21,6 +21,12 @@ skipped). We **under-predicted once**: the UK R15 Baltic counter, larger than we
   it every time.**
 - Count his attackers generously: when he does attack, he brings more than our hand count.
 
+**Correction from the end of game 2 (R20-24): he skips only while he is building.** Once his units were
+about 1.4-1.5 times ours (R19 1119 vs 801, R20 1241 vs 824) he went on the attack, at a loss when needed (Poland, UK R20:
+lost 99 to kill 45), and the Soviets took Berlin on R24. So: our units ahead or level → expect the turtle.
+His units 1.4x ours or more → plan for the all-in row (UK → US → Soviets) on the capital every turn.
+Check the ratio with `tools/trend.js`.
+
 ## 2. What he does, by power (game 2, Allies)
 
 **Soviet Union** (income ~22-24)
@@ -35,7 +41,7 @@ skipped). We **under-predicted once**: the UK R15 Baltic counter, larger than we
 
 **UK** (income ~34, saves a bank: 42 at G16)
 - London → sz5 shuttle, 4 transports, ~8 land units a turn: Finland → Karelia → Baltic → Poland.
-- Never attacked Berlin; France only by walk-in. Attacks a German stack only when it can bring an
+- (Through R18) never attacked Berlin; France only by walk-in. Attacks a German stack only when it can bring an
   overwhelming counter (R15 Baltic: 10i 2a 4t 5F 1B, cost him ~82 IPC to take 76 of ours).
 - India: +3 infantry every turn while he held it; fighters early.
 - Late game: bombers (1 at R16, 2 more by R17) — strategic bombing and fleet strikes.
@@ -105,3 +111,4 @@ costs him N IPC vs our M, so he probably skips it."**
 | US R12 | — | all-in sz37 | overreach next to an IPC prize |
 | US R17 | strike on sz36 fleet 91-99% | bought 3 carriers, 4th moved in: defensive deck | defence first |
 | UK R20 | skips attacks that cost him more IPC (Poland 4%, 51 / 128) | hit Poland anyway: 9i 1a 4t 5F 2B into 20i 4a 7t, lost 99 for our 45, retreated 3F | he DOES make losing attacks next to Berlin; plan for the attack, not the skip |
+| Soviet R24 | Berlin: safe vs each power alone, 25-29% vs UK then Soviets, 5% vs all three | took Berlin | the in-a-row number is the real one; the turtle ends when he is far enough ahead |

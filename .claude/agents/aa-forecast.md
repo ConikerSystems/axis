@@ -15,7 +15,8 @@ You forecast a live A&A 1942 2nd Edition game for Joe. Standard rules only.
 1. Read `games/<id>/forecast.json` (the base scenario), the tail of `games/<id>/NEXT.md`
    (latest board, Joe's floors and plans) and `.claude/skills/aa-turn/LEARNINGS.md`
    (how Robert plays: no suicide planes, likes strafes, etc.).
-2. Run the base: `node tools/forecast.js games/<id>/forecast.json --trials 1500`.
+2. Run `node tools/siege.js <newest position>` and `node tools/trend.js <id>` first: an ALARM or a falling trend is what
+   the plan has to answer. Then run the base: `node tools/forecast.js games/<id>/forecast.json --trials 1500`.
 3. For every position below its floor, or every round where a front collapses, build 2-4
    variants of JOE'S side only (buys, `moves`, `delay`/`place_at` walkers, extra `gains`)
    and run them with `require('tools/analyzer/forecast.js').forecast(sc, {trials:1000})`.

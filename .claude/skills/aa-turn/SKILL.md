@@ -117,6 +117,31 @@ in full screen (a full-screen Space refuses every click and drag), and the iPhon
 snaps the camera to the moving power. **Never end a phase, buy, move or commit anything** —
 read only (Joe's rule). Joe's iPad screenshots are still sharper for small counts.
 
+## 1b. The war check — before any move (game 2 was lost for want of it)
+
+Run these on the CURRENT board, every turn, and put the result in the first lines of the answer:
+
+```bash
+node tools/trend.js <id> --from <round-5>          # are we winning the WAR: units, income, trade ratio
+node tools/siege.js games/<id>/<pos>.json          # Berlin / Tokyo (or the Allied capitals), this enemy turn and the next
+node tools/ledger.js <id> score                    # how good our odds and our reads of Robert have been
+```
+
+1. **Enemies attack one after another. Quote the in-a-row number, never the single-power one.**
+   "UK alone 100%, Soviets alone 100%" was Berlin on G23, and it fell. `--exposed` and
+   `siege.js` both print the row. A capital's floor (80%) applies to that number.
+2. **ALARM** goes on line one, with the plan for it. **WATCH** means nothing leaves that space this turn.
+   These are worst cases (every enemy all-in on one space): say so, but don't soften the plan.
+3. **The trade ratio we need is their income / our income.** If they earn 3 to our 1, a 33 / 81
+   battle is only break-even for the war. Say which attacks beat the ratio. If the trend shows us falling behind, the
+   answer must name the income swing (territory, a factory, a convoy), not just safe holds.
+4. **A stack worth 80+ IPC that has neither fought nor been attacked for 2 rounds is a problem.** Name
+   its job for the next two turns or move it. 24 tanks sat in Caucasus for six rounds.
+5. **Log every prediction** with `ledger.js add` when you give it and `ledger.js result` when the next
+   screenshot shows the outcome: battles, and Robert's moves ("UK hits Poland 30%").
+6. Put the War Report's production in the position file as `"income": {"germany": 19, ...}`.
+   Save one start-of-round board per round (`r<round>-germany.json` or `r<round>-g.json`), or the trend has holes.
+
 ## 2. Run the numbers
 
 ```bash
@@ -169,7 +194,7 @@ banks and any stack that changed, then hand the search to the `aa-forecast` suba
 alternative buys and moves for Joe's side and reports the plan that keeps the most floors).
 Put its result into the turn answer: which front the money goes to, and what it costs later.
 
-## 2b. Battle cards — the format for every combat option (Joe, 2026-12-08)
+## 2c. Battle cards — the format for every combat option (Joe, 2026-12-08)
 
 `node tools/battle.js games/<id>/<pos>.json cards.json` gives one row per option: **WIN %, IPC
 lost us / them (bad case 1 in 4), counter HOLD %, counter IPC us / them (bad case), other stacks

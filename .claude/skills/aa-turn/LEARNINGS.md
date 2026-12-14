@@ -1,7 +1,7 @@
 # What the games vs Robert taught
 
 Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-13 so far, Nov-Dec 2026.
-Game 2 (`robert-axis`): Joe = Axis, Robert = Allies, started 2026-12-03. Add its lessons here,
+Game 2 (`robert-axis-2`): Joe = Axis, Robert = Allies, started 2026-12-03; Berlin fell R24 (2026-12-14). Add its lessons here,
 and say which game each lesson came from.
 
 Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
@@ -229,3 +229,39 @@ all-in cases.
 - **A fleet can be gutted at "0% lost"** (game 2, J19): 10 US carrier fighters hit sz35 from sz62 (3 moves) and landed on
   carriers moved to sz36. With no destroyer they cannot hit the subs, so the zone read 0% lost and `--exposed` dropped the
   line, while we would have lost 91 IPC to 55. `--exposed` now also lists any stack losing 10+ IPC.
+
+## Game 2 postmortem: how the Axis lost Berlin (rounds 1-24, written 2026-12-14)
+
+**We won most battles and lost the war on income.** Unit value, ours vs theirs: R4 even (605 / 593),
+R16 678 / 733, R20 824 / 1241, R23 613 / 1141. The Allies out-earned us all game (about 110 to 58 at
+R16, 132 to 36 at R23).
+
+1. **The income gap was never closed.** R1-R8 was the only window, with units level. From then on each
+   round of "stay safe" made them relatively stronger. Joe said it at G16: *"He will keep stacking and win
+   economically over time"*, and *"holding and fortifying is not working"*. He was right and the advice kept fortifying.
+2. **The Caucasus fortress.** 24 tanks and ~19 infantry (200+ IPC) stood R12-R17, were never attacked, and
+   left on G18 without a fight. Soviet units went from ~130 to ~390 IPC around them.
+3. **Then the army was scattered** (Persia, India, Egypt, Sudan, Yunnan), 2-4 moves from Berlin, while
+   London, Poland and Ukraine filled up next to it.
+4. **R20-R23 trades were "good" and still lost.** They lost about 1.3 IPC per 1 of ours. With their income we
+   needed 2.2 (R20) rising to 3.8 (R23). France on G22 (32 / 66) also cost Berlin 3 fighters and
+   about 20 points of hold.
+5. **The warning came too late.** Berlin's worst case went 95% (G22) → 73-75% (after France) → 5% (G23).
+   Only next-door units were counted. Looking two enemy turns out, the new `siege.js` gives ALARM for Berlin
+   on R16, R19, R20, R22 and R23, with Berlin 12-30 infantry short on top of a full buy.
+
+**How good were the odds?** 15 battles scored: 13 went the way we said. At 95-100% we were right 9 of 11; the two misses
+were both on G15 (Poland 98.9%, West Russia 97.3%) and the notes don't say whether the dice or the count
+was at fault. Our own attack odds were usable. What was wrong:
+- **enemy attacks**: undercounted (Baltic R15: 45 IPC predicted, 76 lost) and shown one power at a time;
+- **Robert's intentions**: "he skips" held through R18 and failed from R20;
+- **board reads**: hidden units under icons, planes missed, lone transports (sz62), the sz35-sz37 border.
+
+**Next game as the Axis**
+- Set income targets by round and check them: Axis 80+ by R4, level with the Allies by R6. If we're behind at
+  R6, take the gamble then, while units are still level. Don't wait until R16.
+- Tanks go where they fight within two turns. No stack waits as a fortress outside the two capitals.
+- Berlin keeps enough for the in-a-row attack two turns out, before any outside adventure.
+- Kill the UK shuttle (sz5 transports) early: it fed Karelia, Poland and finally France.
+- These targets are a judgment from one lost game, not a simulated result. Re-test them after the next one.
+

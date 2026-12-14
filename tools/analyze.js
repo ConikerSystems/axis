@@ -23,6 +23,7 @@ const path = require("path");
 const { loadPosition, resolveSpace, resolvePower, resolveUnit, UNITS, POWERS, SIDES, Game, MAP } = require("./analyzer/position.js");
 const { simulate, simulateSBR, OOL_ATTACK, defenseVerdict } = require("./analyzer/sim.js");
 const { attackReach, toBattle } = require("./analyzer/reach.js");
+const { chain, siege, report: siegeReport } = require("./analyzer/siege.js");
 const Games = require("./game.js");
 
 const NAMES = { soviet: "Soviet Union", germany: "Germany", uk: "United Kingdom", japan: "Japan", us: "United States" };
@@ -188,7 +189,8 @@ function threats(g, side, opts) {
 function exposed(g, side, trials) {
   // A stack can be gutted without being "lost": planes with no destroyer can't hit subs, so a
   // fleet read 0% lost while losing 91 of its 117 IPC (game 2, J19, sz35). Keep those lines too.
-  const th = threats(g, side, { trials }).filter(t => t.lose >= 0.01 || (t.r.expDefenderLoss || 0) >= 10);
+  const everything = threats(g, side, { trials });
+  const th = everything.filter(t => t.lose >= 0.01 || (t.r.expDefenderLoss || 0) >= 10);
   th.sort((a, b) => (g.space(b.target).sea ? 1 : 0) - (g.space(a.target).sea ? 1 : 0) || b.lose - a.lose);
   const L = ["## Exposed after this turn — every stack of yours an enemy can hit before your next turn",
     "Max threat per enemy power, in order of play. Sea zones first. Show Joe every line, or move/guard the stack.", "",
@@ -201,7 +203,31 @@ function exposed(g, side, trials) {
     const v = defenseVerdict(t.r);
     L.push(`| ${s.name} | ${def} | ${NAMES[t.enemy]} | ${att} | ${pct(t.lose)} | ${f1(t.r.expDefenderLoss)} / ${f1(t.r.expAttackerLoss)} (${Math.round(t.r.defLossBad || 0)}) | ${v.verdict} |`);
   }
-  return { lines: L.join("\n"), threats: th };
+  const multi = inARow(g, side, everything, trials);
+  if (multi.length) {
+    L.push("", "### The same stacks hit by every enemy in turn order, one after another",
+      "Two attacks that each fail can still take the stack together (Berlin, game 2: UK alone 100%, Soviets alone 100%, both 25%). Quote THIS number, not the single-power one.", "",
+      "| Space | Order | WE HOLD | IPC lost you / them (1 in 4) |", "|---|---|--:|--:|");
+    for (const m of multi) L.push(`| ${g.space(m.target).name} | ${m.order.map(p => NAMES[p]).join(" → ")} | **${pct(m.r.hold)}** | ${f1(m.r.us)} / ${f1(m.r.them)} (${m.r.bad}) |`);
+  }
+  return { lines: L.join("\n"), threats: th, inARow: multi };
+}
+
+/* Every stack worth 10+ IPC that two or more enemy powers can reach before your next turn.
+   Each power brings its own maximum: an upper bound, the same units may be wanted elsewhere. */
+function inARow(g, side, th, trials) {
+  const by = new Map();
+  for (const t of th) { if (!by.has(t.target)) by.set(t.target, []); by.get(t.target).push(t); }
+  const order = enemyOrder(g, side), out = [];
+  for (const [target, ts] of by) {
+    const sea = !!g.space(target).sea;
+    const def = g.unitsAt(target, u => SIDES[u.power] === side && !UNITS[u.type].facility && !(sea && UNITS[u.type].land));
+    if (ts.length < 2 || tuvOf(def) < 10) continue;
+    ts.sort((a, b) => order.indexOf(a.enemy) - order.indexOf(b.enemy));
+    const waves = ts.map(t => ({ power: t.enemy, desc: t.desc, land: t.desc.attackers.some(u => UNITS[u.type].land) || t.desc.amphib.length > 0 }));
+    out.push({ target, order: ts.map(t => t.enemy), r: chain(g, target, def, waves, Math.min(trials, 400), 60 + out.length) });
+  }
+  return out.sort((a, b) => a.r.hold - b.r.hold);
 }
 
 /* Stress test: the hand count of an enemy stack has been short before (Baltic, UK R15: 3
@@ -336,6 +362,12 @@ function explicitBattles(g, spec, trials) {
   return L.join("\n");
 }
 
+/* Every report ends with the capitals two enemy turns out, so the warning can't be skipped. */
+function capitalWatch(g, side) {
+  const caps = POWERS.filter(p => SIDES[p] === side && g.capitalHeld(p)).map(p => g.capitalOf(p));
+  return "## Capital watch — this enemy turn and the next\n" + caps.map(c => siegeReport(g, siege(g, side, c, { windows: 2, trials: 200 }))).join("\n\n");
+}
+
 // ---------------------------------------------------------------- main
 function main() {
   const a = args(process.argv.slice(2));
@@ -364,6 +396,7 @@ function main() {
 
   if (a.exposed) {
     out.push(exposed(g, side, Number(a.trials) || 1000).lines);
+    out.push(capitalWatch(g, side));
     console.log(out.join("\n\n"));
     return;
   }
@@ -393,6 +426,8 @@ function main() {
   }
   out.push(L.join("\n"));
 
+  out.push(capitalWatch(g, side));
+
   const opps = opportunities(g, side, { trials });
   if (opps) {
     const O = [`## Your attacks this turn (${NAMES[g.current]})`, "Max force first, then the cheapest force that still wins ≥90%, then the counterattack risk if you take it.", ""];
@@ -421,5 +456,5 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { threats, exposed, opportunities, explicitBattles, boardSummary };
+module.exports = { threats, exposed, inARow, capitalWatch, opportunities, explicitBattles, boardSummary };
 void path;

@@ -91,3 +91,21 @@ fleet...) each time the enemy that can reach them moves, under low / usual / max
 spending. Scenario format and assumptions: header of `tools/analyzer/forecast.js`. The
 `aa-forecast` subagent (`.claude/agents/`) uses it to compare plans for Joe's side.
 Tests: `node tests/forecast.test.js`.
+
+## The war check: `siege.js`, `trend.js`, `ledger.js`
+
+Built after game 2, where every single-power threat on Berlin read "100% hold" until it fell.
+
+- `node tools/siege.js <pos.json> [--at berlin,tokyo] [--windows 2] [--floor 0.8] [--add N]`: capital watch.
+  Every enemy power attacks in turn order with survivors carried over, before our next turn (exact reach) and the
+  turn after (estimate: units within two moves, sea lift, purchases). `--add N` tests N more infantry.
+  **ALARM** = below the floor next turn, or more than 10 infantry short two turns out. **WATCH** = a smaller hole.
+  It's the worst case: it assumes everyone goes for that one space, and it ignores blockers from the second turn on.
+- `analyze.js --exposed` now adds the same in-a-row line for every stack two or more enemies reach, plus the capital watch.
+- `node tools/trend.js <game> [--from N]`: unit value, income, implied losses and the trade ratio needed to
+  break even, from the saved start-of-round boards. An optional `"income"` object in a position file overrides
+  the income worked out from territories.
+- `node tools/ledger.js <game> add|result|score`: what we predicted, what happened, how good the odds were.
+  Stored in `games/<game>/ledger.json` (local).
+
+Tests: `node tests/siege.test.js`.
