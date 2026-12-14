@@ -75,6 +75,15 @@ t("a small hole is WATCH, a hole bigger than a factory turn is ALARM", () => {
   ok(level(r(2, 0.1, 14), 0.8) === "ALARM" && level(r(2, 0, null), 0.8) === "ALARM" && level(r(1, 0.7, 2), 0.8) === "ALARM", "big or now");
 });
 
+t("Joe as the Allies: Moscow faces Germany then Japan; Berlin's attackers are not counted as enemies", () => {
+  const g = loadPosition({ side: "allies", toMove: "germany", phase: "purchase", control: { west_russia: "germany", kazakh_s_s_r: "japan" }, units: {
+    russia: { soviet: { inf: 14 } }, west_russia: { germany: { inf: 8, art: 3, tank: 3 } }, kazakh_s_s_r: { japan: { inf: 7, art: 2, tank: 3 } },
+    united_kingdom: { uk: { inf: 5 } }, eastern_united_states: { us: { inf: 5 } } } }).game;
+  const r = siege(g, "allies", "russia", { trials: 300, windows: 1 }).rows[0];
+  ok(r.order.join() === "germany,japan", r.order.join());
+  ok(r.all.hold < Math.min(...r.waves.map(w => w.hold)), "in a row is worse than either alone");
+});
+
 console.log("— war trend —");
 t("implied losses, trade ratio and the ratio needed to break even", () => {
   const R = (round, ax, al) => ({ round, v: { axis: ax, allies: al }, inc: { axis: 40, allies: 120 } });

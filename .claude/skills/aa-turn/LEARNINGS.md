@@ -257,7 +257,10 @@ was at fault. Our own attack odds were usable. What was wrong:
 - **Robert's intentions**: "he skips" held through R18 and failed from R20;
 - **board reads**: hidden units under icons, planes missed, lone transports (sz62), the sz35-sz37 border.
 
-**Next game as the Axis**
+**Next game: Joe may play either side** (2026-12-14). Ask which, start it with `tools/game.js new <id> --side ...`,
+and use the matching list.
+
+**As the Axis**
 - Set income targets by round and check them: Axis 80+ by R4, level with the Allies by R6. If we're behind at
   R6, take the gamble then, while units are still level. Don't wait until R16.
 - Tanks go where they fight within two turns. No stack waits as a fortress outside the two capitals.
@@ -265,3 +268,14 @@ was at fault. Our own attack odds were usable. What was wrong:
 - Kill the UK shuttle (sz5 transports) early: it fed Karelia, Poland and finally France.
 - These targets are a judgment from one lost game, not a simulated result. Re-test them after the next one.
 
+**As the Allies** (what beat us, so do it to him)
+- Time is on our side. The Allies out-earned the Axis every round of game 2, so early on don't take an even trade that
+  risks a capital or the Moscow stack. Stay level on units through R6 and the income does the rest.
+- Keep one Soviet stack together. Robert's was never attacked at Moscow, grew from ~130 to ~390 IPC, then took Berlin.
+- Run the UK shuttle (sz5 / sz6, 4 transports, 8 land units a turn) without a break: Karelia, Baltic, Poland, then Berlin.
+- Mass a US carrier deck near Japan. It froze our fleet and Tokyo's fighters without fighting.
+- Once our units are about 1.4 times his, stop waiting: hit the capital in turn order, UK first, US planes, Soviets last.
+  The first attack can lose, if the last one takes it. Check it with `chain()` in `tools/analyzer/siege.js`.
+- `siege.js` and `trend.js` work for both sides: as the Allies they watch Moscow, London and Washington. Order there
+  matters too: Germany and then Japan can hit Moscow before the Soviets move again.
+- Robert as the Axis is aggressive (game 1: LEARNINGS section 3, ROBERT.md section 3). Don't expect the turtle from game 2.
