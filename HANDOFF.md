@@ -1,6 +1,6 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-14 (game `robert-axis-2`: Berlin fell R24; postmortem and war-check tools)_
+_Updated: 2026-12-16: all three games are finished, none live; next game may be either side. (Last game `robert-axis-2`: Berlin fell R24; postmortem and war-check tools)_
 
 ## 2026-12-14 — `robert-axis-2`: Berlin fell (Soviet R24), full postmortem
 
@@ -93,8 +93,8 @@ brother Robert, plus the app changes that grew out of it (merged from `ai-odds-f
 
 | Game | Joe | Where it stands |
 |---|---|---|
-| `vs-brother` | Allies | Soviet R13 being played. Newest position `r13-soviet.json`. Plan given: West Russia (4 inf, 1 art, 2 F, 98.7%) and Kazakh (2 Moscow inf + Sinkiang inf, 89%), tank stays home, buy 5 inf. US R12 grabbed SE Asia and the East Indies with the whole fleet massed in sz36. |
-| `robert-axis` | Axis | Started 2026-12-03; Robert's Soviet R1 already played. Only `r1-soviet.json` (standard opening) so far. |
+| `vs-brother` | Allies | **Finished (Joe, 2026-12-16).** Was: Soviet R13 being played. Newest position `r13-soviet.json`. Plan given: West Russia (4 inf, 1 art, 2 F, 98.7%) and Kazakh (2 Moscow inf + Sinkiang inf, 89%), tank stays home, buy 5 inf. US R12 grabbed SE Asia and the East Indies with the whole fleet massed in sz36. |
+| `robert-axis` | Axis | **Finished (Joe, 2026-12-16).** Started 2026-12-03; Robert's Soviet R1 already played. Only `r1-soviet.json` (standard opening) so far. |
 
 **Never act in the game** — advice only, never end a phase (Joe's rule).
 **One session per game:** keep each game's screenshots in its own session, and confirm which

@@ -1,6 +1,6 @@
 # What the games vs Robert taught
 
-Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, rounds 1-13 so far, Nov-Dec 2026.
+Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, last saved board round 20, finished by 2026-12-16.
 Game 2 (`robert-axis-2`): Joe = Axis, Robert = Allies, started 2026-12-03; Berlin fell R24 (2026-12-14). Add its lessons here,
 and say which game each lesson came from.
 
