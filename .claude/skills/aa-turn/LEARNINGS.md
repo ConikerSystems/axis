@@ -1,7 +1,7 @@
 # What the games vs Robert taught
 
-Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, last saved board round 20, finished by 2026-12-16.
-Game 2 (`robert-axis-2`): Joe = Axis, Robert = Allies, started 2026-12-03; Berlin fell R24 (2026-12-14). Add its lessons here,
+Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, last saved board round 20, finished: **Joe won as the Allies**.
+Game 2 (`robert-axis-2`): Joe = Axis, Robert = Allies, started 2026-12-03; Berlin fell R24 (2026-12-14): **Robert won as the Allies**. So the Allies have won both games. Add its lessons here,
 and say which game each lesson came from.
 
 Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
@@ -279,3 +279,36 @@ and use the matching list.
 - `siege.js` and `trend.js` work for both sides: as the Allies they watch Moscow, London and Washington. Order there
   matters too: Germany and then Japan can hit Moscow before the Soviets move again.
 - Robert as the Axis is aggressive (game 1: LEARNINGS section 3, ROBERT.md section 3). Don't expect the turtle from game 2.
+
+## Joe's strategy for either side (2026-12-17, for review and consideration)
+
+Use this as the starting plan for the next game and test it as we go. Joe's points first, then the review.
+
+**Allies (Joe):** last long, win the IPC game, and increase national production.
+
+**Axis (Joe):**
+- Secure strength early, before the US is mobilized.
+- Most likely way: Germany and Japan both press on Caucasus. Joe prefers that **Japan takes Caucasus**, likely after
+  India, with German help, so Germany can focus on the US front.
+- Japan has to deal with the US Pacific fleet. With a US fleet there, a complex in East Indies may not be optimal, but
+  then Japan has to transport men from Japan.
+
+**Review (map and cost facts; the judgments are marked):**
+- The Allies plan matches both results: in game 2 the Allies out-earned us every round recorded, 101 to 67 at R1 and 133 to 35 at R23.
+- India → Caucasus is 2 spaces through Persia: infantry 2 turns, a tank 1 turn if Persia is ours or empty.
+  Persia is therefore part of the plan, not a side trip.
+- **India's date decides it.** In game 2 the India attack was still being planned for J8-J9; infantry then reaches
+  Caucasus about J11, long after the US is in. Judgment: aim for India by about J4-J5 and Caucasus by J6-J7. Not simulated.
+- Japan → Burma (sz60 → sz48 → sz36) is 2 sea moves, so one turn there and one back. East Indies → sz36 or sz35 is 1.
+- To land 4 units a turn: from Japan, 4 transports = 28 IPC. From East Indies, factory 15 + 2 transports 14 = 29 IPC. **Same cost.**
+  Transports can be moved or withdrawn; the factory cannot and can be captured. Both need sz36 covered. So with a US
+  fleet in reach, Joe's doubt holds: transports from Japan are the better default (judgment). East Indies wins only
+  while the US fleet is far away, because its units arrive sooner and it needs fewer ships to guard.
+- After India falls, its own factory adds 3 units a turn with no ships at all. That is the main feed for Caucasus.
+- German help: Germany can take or thin Caucasus just before Japan moves (order: Soviet, Germany, UK, Japan). The UK
+  moves in between, so check its counter. Germany must not hold it alone waiting for Japan.
+- Risk: Japanese fighters were wanted in India, Manchuria and the fleet at once in game 2. Decide each round which one gets them.
+- Caucasus is a step, not a place to sit. In game 2 200+ IPC stood there R12-R17 and did nothing. Go on to Moscow or leave.
+
+**Check at the start of each Axis round:** India date on track? Persia open? US fleet distance to sz36 and sz60?
+Income against the targets above (80+ by R4, level by R6)?

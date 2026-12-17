@@ -304,6 +304,9 @@ they must win income early before the US arrives.
   while the US is still building up. Moscow falling turns off Russia's income; then London.
 - **Defend the capitals**: watch the US+UK shuck into France/Germany and US pressure on Tokyo.
   Every Axis turn checks Berlin's and Tokyo's defense against everything that can reach.
+- **Joe's preferred plan** (2026-12-17, under review): Japan takes India, then Caucasus through Persia with German help,
+  early; Germany faces the US front. Supply choice (East Indies factory or transports from Japan) depends on the US
+  Pacific fleet. As the Allies: last long and win on production. Details and review: end of `LEARNINGS.md`.
 
 ## 6. Keep it improving
 
