@@ -363,10 +363,45 @@ does not hit the US fleet on its way. Order: Japan sets its garrison, then the U
 
 At game 2's real pace (2 land units by US4, 4 by US5) 6 and 11 infantry are enough.
 - **Never empty Tokyo.** Shipping its 4 starting infantry to Burma on J2 and buying 6 leaves 54% against a US2 landing.
-  Load the J2 transports from Kiangsu instead (sz60 > sz61, load, > sz36; Manchuria's 3 inf walk to Kiangsu on J1).
+  Load the J2 transports from Kwangtung (1 inf 1 art, via sz61) and the Philippines (1 inf 1 art, via sz48), both on the
+  way to sz36. (Not Manchuria/Kiangsu infantry: Joe needs those against the Soviets, see the next section.)
   Keep the 4 and buy 6: 10 inf hold 99%.
 - **Count US transports in sz56 and in sz57/58/59/64 every US turn.** Two units each, landing 2 turns after purchase.
   3+ bought: 8 infantry a turn in Tokyo (24 IPC) from J3. 0-1 bought: the money goes to India and Caucasus.
 - Against the max US, Japan cannot pay for both Tokyo (24 a turn) and tanks for Caucasus (18 a turn). Then hold Tokyo,
   bring fighters home, and let Germany use the empty Atlantic.
+
+### Pearl Harbor on J1, and the Soviet threat to Manchuria (2026-12-17)
+
+Scripts: `games/opening-pearl*.js` (local), standard setup, 4,000+ battles a line.
+
+**Pearl (sz53: carrier, fighter, sub, destroyer).** Only these reach it: sz50 cruiser, carrier and fighter; Tokyo's fighter and
+bomber (bomber lands on Wake; Tokyo's fighter needs the carrier alive). BBs and the sz37 group are 3-4 moves away.
+
+| Attack | Win | IPC lost, us / them |
+|---|--:|--:|
+| Cruiser, carrier, 2 fighters, bomber | 67% | 31 / 35 |
+| Cruiser, 2 fighters, bomber (carrier follows after) | 36% | 27 / 32 |
+| Cruiser, 1 fighter, bomber (carrier stays in sz50) | 19% | 28 / 26 |
+
+- After a win the US (battleship, destroyer, 2 fighters, bomber) sinks what stays in sz53 about every time: 22-27 IPC for ~6.
+  Whole exchange: we lose about 50-55, they lose about 40.
+- It takes 2 fighters and the bomber away from India. With Manchuria's fighter also staying home, India has 3 fighters:
+  J2 falls 90% -> 52%, J3 falls 97% -> 80%. It saves Tokyo only 3-4 infantry per round.
+- **Verdict: skip Pearl if the plan is India.** The sz35 UK fleet (battleship, carrier, 3 fighters) is the J1 sea fight:
+  99%, 14 / 36.
+
+**Manchuria (Joe: up to 7 Soviet infantry above it, wants at least 3 men and a fighter).** By the map file 5 can be in
+Buryatia after Soviet R1 (2 there, 2 Soviet Far East, 1 Yakut) and attack R2; the 2 from Evenki arrive R2 and attack R3.
+Hold %:
+
+| Garrison | 5 inf | 5 inf + 1 fighter | 7 inf | 7 inf + 1 fighter |
+|---|--:|--:|--:|--:|
+| 3 inf + fighter | 84% | 40% | 46% | 11% |
+| 4 inf + fighter | 96% | 69% | 74% | 30% |
+| **5 inf + fighter** | 99% | 88% | 90% | 54% |
+
+- **J1: walk 2 Kiangsu infantry into Manchuria = 5 inf + fighter.** (Kiangsu's other 2 go to Burma by the sz61 transport; Kiangsu is
+  then empty and the US can walk in from Anhwei.) If a Soviet fighter is staged in reach, add more.
+- India without Manchuria's fighter (4 fighters, bomber): J2 90%, J3 97% (with the Kwangtung and Philippines units).
 
