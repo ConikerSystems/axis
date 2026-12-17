@@ -346,3 +346,27 @@ for 1 infantry; no UK ship blocks sz36; Robert's garrison does not react unless 
 - Japan cannot hold Caucasus alone. **J5 with about 8 German infantry is the window**; a round later is worse.
 - Planes are essential (without them J5 + 8 Germans is 60%), and they cannot land in land captured that turn. So Germany
   takes Caucasus first and holds through the UK, and Japan reinforces it in noncombat.
+
+### US threat to Tokyo during that opening (2026-12-17)
+
+Script: `games/opening-tokyo.js`, `opening-tokyo2.js` (local). Nothing can land on US1. US units bought on one turn at Western US
+(sz56) land on Tokyo two turns later (sz56 to sz60 is 3 moves). "Max" = all 42 US IPC a turn into transports and land units,
+existing ships, carrier planes from sz53 and Szechwan's fighter; assumes Japan left the Pearl Harbor fleet alone on J1 and
+does not hit the US fleet on its way. Order: Japan sets its garrison, then the US lands.
+
+| US lands | US force (max) | Infantry + AA for 90% | With 4 fighters home |
+|---|---|--:|--:|
+| US2 | 2 land, 3 fighters, bomber, battleship | 9 | 2 |
+| US3 | 8 land, 4 fighters, bomber, 2 ships | 18 | 11 |
+| US4 | 14 land, same air and ships | 25 | 18 |
+| US5 | 18 land, 5 fighters, 2 bombers, 2 ships | 32 | 25 |
+
+At game 2's real pace (2 land units by US4, 4 by US5) 6 and 11 infantry are enough.
+- **Never empty Tokyo.** Shipping its 4 starting infantry to Burma on J2 and buying 6 leaves 54% against a US2 landing.
+  Load the J2 transports from Kiangsu instead (sz60 > sz61, load, > sz36; Manchuria's 3 inf walk to Kiangsu on J1).
+  Keep the 4 and buy 6: 10 inf hold 99%.
+- **Count US transports in sz56 and in sz57/58/59/64 every US turn.** Two units each, landing 2 turns after purchase.
+  3+ bought: 8 infantry a turn in Tokyo (24 IPC) from J3. 0-1 bought: the money goes to India and Caucasus.
+- Against the max US, Japan cannot pay for both Tokyo (24 a turn) and tanks for Caucasus (18 a turn). Then hold Tokyo,
+  bring fighters home, and let Germany use the empty Atlantic.
+

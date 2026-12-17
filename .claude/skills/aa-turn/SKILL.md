@@ -306,7 +306,8 @@ they must win income early before the US arrives.
   Every Axis turn checks Berlin's and Tokyo's defense against everything that can reach.
 - **Joe's preferred plan** (2026-12-17, under review): Japan takes India, then Caucasus through Persia with German help,
   early; Germany faces the US front. Simulated: India at J2-J3 (East Indies factory on J1), Caucasus J5 with ~8 German
-  infantry already there; transports from Japan instead once a US fleet can shut sz36/sz37. As the Allies: last long and win on production. Details and review: end of `LEARNINGS.md`.
+  infantry already there; transports from Japan instead once a US fleet can shut sz36/sz37. Tokyo keeps its 4 infantry and has 10 by the end of J2; count
+  US transports every US turn (table at the end of `LEARNINGS.md`). As the Allies: last long and win on production. Details and review: end of `LEARNINGS.md`.
 
 ## 6. Keep it improving
 
