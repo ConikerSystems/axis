@@ -298,12 +298,11 @@ Use this as the starting plan for the next game and test it as we go. Joe's poin
 - India → Caucasus is 2 spaces through Persia: infantry 2 turns, a tank 1 turn if Persia is ours or empty.
   Persia is therefore part of the plan, not a side trip.
 - **India's date decides it.** In game 2 the India attack was still being planned for J8-J9; infantry then reaches
-  Caucasus about J11, long after the US is in. Judgment: aim for India by about J4-J5 and Caucasus by J6-J7. Not simulated.
+  Caucasus about J11, long after the US is in. Simulated below: India J2-J3, Caucasus about J5.
 - Japan → Burma (sz60 → sz48 → sz36) is 2 sea moves, so one turn there and one back. East Indies → sz36 or sz35 is 1.
 - To land 4 units a turn: from Japan, 4 transports = 28 IPC. From East Indies, factory 15 + 2 transports 14 = 29 IPC. **Same cost.**
-  Transports can be moved or withdrawn; the factory cannot and can be captured. Both need sz36 covered. So with a US
-  fleet in reach, Joe's doubt holds: transports from Japan are the better default (judgment). East Indies wins only
-  while the US fleet is far away, because its units arrive sooner and it needs fewer ships to guard.
+  Transports can be moved or withdrawn; the factory cannot and can be captured. Both need sz36 covered. Simulated
+  below: East Indies wins early (J3); Joe's doubt is right once a US fleet can shut sz36/sz37.
 - After India falls, its own factory adds 3 units a turn with no ships at all. That is the main feed for Caucasus.
 - German help: Germany can take or thin Caucasus just before Japan moves (order: Soviet, Germany, UK, Japan). The UK
   moves in between, so check its counter. Germany must not hold it alone waiting for Japan.
@@ -312,3 +311,38 @@ Use this as the starting plan for the next game and test it as we go. Joe's poin
 
 **Check at the start of each Axis round:** India date on track? Persia open? US fleet distance to sz36 and sz60?
 Income against the targets above (80+ by R4, level by R6)?
+
+### Simulation of the India, then Caucasus opening (2026-12-17)
+
+Scripts: `games/opening-india.js`, `opening-india2.js` (local). 3,000 battles per India line; Caucasus chains 300 India
+results x 20 counters. India's garrison is what Robert really had at each Japan turn of game 2.
+**Assumed, not simulated:** 5 of Japan's 6 starting fighters, the bomber and both battleships survive J1; Burma falls J1
+for 1 infantry; no UK ship blocks sz36; Robert's garrison does not react unless the line says so; US threats to Tokyo.
+
+**J1 setup:** both starting transports land 4 units in Burma beside the French Indochina 2 inf 1 art. Burma then has about
+3 inf 2 art 1 tank. J2 adds 3 inf by sea (East Indies 2, Malaya 1), planes and 2 battleship bombards.
+
+| Attack on India | Robert as in game 2 | he adds 3 inf + 2 fighters |
+|---|--:|--:|
+| J2, starting units only | 96% (35 / 59) | 23% |
+| J3, J1 buys East Indies factory + 2 transports | 99% (44 / 100) | 48% |
+| J3, J1 buys 3 transports + 3 inf | 90% (97% with 2 Kiangsu inf) | 19% (37%) |
+| J3, J1 buys 3 fighters | 78% | 7% |
+
+(IPC lost: Japan / UK+Soviet.) J2 by what he adds: +1 fighter 87%, +2 inf 81%, +2 fighters 70%, +3 inf 68%, +3 inf 1 fighter 44%.
+- **Take India at J2 if the count allows, otherwise J3 with the East Indies factory.** In game 2 Burma held only 3 inf at J2.
+- If a US fleet shuts sz36/sz37 before J3, the East Indies units don't arrive: 23%, against 47% for transports from Japan.
+- A J2 capture leaves only about 2 land units. A UK counter of 1 inf 1 tank 1 fighter retakes it 66% of the time, so
+  follow-up units in Burma at J2 matter (the new transports bring them).
+
+**Caucasus, hold against the whole Soviet stack (game 2 size, 25% bigger in brackets), Japan's 4 fighters there:**
+
+| Japan arrives | no Germans | + 4 German inf | + 8 German inf |
+|---|--:|--:|--:|
+| J4 (survivors + 3 tanks from India) | 1% | 15% | 55% (10%) |
+| J5 (+ 6 inf via Burma, 6 tanks) | 37% | 77% (8%) | 94% (35%) |
+| J6 (+ 3 more tanks, Soviets bigger) | 19% | 58% | 88% (27%) |
+
+- Japan cannot hold Caucasus alone. **J5 with about 8 German infantry is the window**; a round later is worse.
+- Planes are essential (without them J5 + 8 Germans is 60%), and they cannot land in land captured that turn. So Germany
+  takes Caucasus first and holds through the UK, and Japan reinforces it in noncombat.
