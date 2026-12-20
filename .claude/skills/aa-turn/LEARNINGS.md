@@ -405,3 +405,123 @@ Hold %:
   then empty and the US can walk in from Anhwei.) If a Soviet fighter is staged in reach, add more.
 - India without Manchuria's fighter (4 fighters, bomber): J2 90%, J3 97% (with the Kwangtung and Philippines units).
 
+
+## Axis as one team (2026-12-20, for the next game: Joe = Axis vs Robert)
+
+Numbers: `node tools/studies/axis-team.js` (standard setup, committed, re-runnable) and the game 2 boards.
+"Seen" = what Robert really had in game 2 at that round. "Turtle" = the most he can have (8 infantry a turn, none lost).
+
+**What game 2's early boards show.** Robert opened all-in on West Russia and Ukraine, then left Caucasus and Karelia
+almost empty and stood in Moscow: 11 inf 4 art at R2, 10 inf 4 art R3, 7 inf 4 art R4, 6 inf 3 art R5, 11 inf 6 art R6.
+Caucasus held 1 UK inf (G2), 4 inf 1 art (G3), 2 inf 1 art (G4), 3 inf 1 art (G5), 1 inf (G6). Soviet fighters sat in India.
+Germany meanwhile bought a Mediterranean fleet, kept 4-5 tanks in France and never had its tanks, infantry and planes in
+one place. Moscow at R4-R6 needed 2-8 German tanks on top of 10 inf, 2 art and the air force. **The window was open
+for four rounds and we did not use it.** India fell on J8.
+
+**One target, in this order: Caucasus, then Moscow. Everything either power does is judged by that.**
+
+| Round | Germany | Japan |
+|---|---|---|
+| 1 | Sink sz7 (BB, transport). Egypt with the bomber. Buy tanks first (they reach Ukraine G2, Caucasus G3) | Sink sz35. Stack Burma. Fighters end in FIC or on a carrier in sz35 (both reach Caucasus) |
+| 2 | Everything east into Ukraine. Retake what the Soviets took. No Med fleet | India if the count allows; otherwise set it up for J3 |
+| 3-4 | **Take Caucasus** with infantry, artillery and planes; tanks walk in after the battle | **Fly 4+ fighters into Caucasus** the same round. India by J3 |
+| 4+ | Build 4 a turn at Caucasus. Take West Russia, Archangel, Karelia: Soviet income toward 8 | India factory: 3 tanks a turn through Persia. Siberia grabs with the Manchuria infantry |
+| 6+ | **Moscow, Germany first, Japan second, same round** | attacks what Germany left |
+
+**Why Japan's fighters are the key.** Order is Germany, UK, Japan, US, Soviets. Germany captures, Japan lands fighters
+there before the Soviets can answer, and they defend at 4. Hold % against the Soviet counter:
+
+| Soviet counter | 7 inf 5 tank | + 4 JP ftr | 10 inf 2 art 6 tank | + 4 JP ftr | 14 inf 2 art 10 tank | + 4 JP ftr | 18 inf 3 art 14 tank | + 4 JP ftr |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| R3 seen (10 inf 4 art 5 ftr) | 1% | 52% | 53% | 99% | 100% | 100% | 100% | 100% |
+| R3 turtle (19 inf 4 art 3 ftr) | 0% | 6% | 6% | 76% | 94% | 100% | 100% | 100% |
+| R4 turtle (27 inf 4 art 3 ftr) | 0% | 0% | 0% | 11% | 36% | 93% | 100% | 100% |
+| R5 turtle (33 inf 6 art 3 ftr) | 0% | 0% | 0% | 0% | 1% | 28% | 67% | 98% |
+
+- **G2 is too early** even though Caucasus is empty: what Germany can bring (7 inf 5 tank) dies to the Moscow stack.
+- **G3 if Robert plays as in game 2**: take it 100% for 3 IPC, 12 tanks walk in, 4 Japanese fighters land: holds 100%,
+  Soviets lose 83 IPC to our 25. Against a full turtle the same move is 17-55%.
+- **G4 against a turtle**: 18 inf 3 art 14 tank + 4 fighters holds 98%.
+- **The rule for the turn: count Soviet land units that reach Caucasus. Go when Germany can put the same number of land
+  units there (half of them tanks or artillery) and Japan can land 4 fighters. Run `tools/odds.js --defend` on the real counts.**
+- Fighters fly from FIC (4 moves), Burma or a carrier in sz35 (3), India (2). From Caucasus they still hit India (2 out,
+  2 back), so basing them there costs Japan nothing against India.
+- Tanks stay out of the capture and walk in during noncombat (land units may enter land captured that turn; planes may not).
+
+**Moscow.** German tanks needed for 75%, with 10 inf, 2 art, 5 fighters and the bomber:
+
+| Moscow holds | Germany alone | Germany, then Japan (4 tanks, 4 ftr, bomber) |
+|---|--:|--:|
+| R4 seen (7 inf 4 art 3 ftr 2 AA) | 2 | 0 |
+| R6 seen (11 inf 6 art 3 ftr 2 AA) | 8 | 4 |
+| R4 turtle (27 inf) | 18 | 16 |
+| R5 turtle (33 inf) | 24 | 22 |
+| R6 turtle (39 inf + 2 UK ftr) | 32 | 30 |
+
+- **Count Moscow every round** (Russia + everything that can reach it, plus Allied fighters in range). If it is at game 2's
+  size, go at once with what is there. A turtle cannot be rushed: it grows 8 a turn at 24 income, so cut the income first.
+- Soviet land outside Moscow is worth 16 of their 24: Caucasus 4, Karelia 2, West Russia 2, Kazakh 2, Vologda 2, and one
+  each for Archangel, Novosibirsk, Evenki, Yakut, Buryatia, Soviet Far East. Germany takes the west, Japan the east
+  with single infantry. At 8 income he adds 2-3 infantry a turn and the turtle stops growing.
+- The one-two punch (Germany attacks, Japan attacks what is left) is worth about 2-4 tanks. `odds.js --follow`.
+  The UK moves between them and can fly fighters in: `--reinforce "2 ftr"`.
+- Marked as judgment, not simulated: whether Moscow falls before the UK and US landings bite depends on how much Robert
+  sends to Europe. Check the Atlantic table every round.
+
+**G1.**
+
+| Battle | WIN | IPC lost us / them |
+|---|--:|--:|
+| sz7 BB + transport: 2 subs, 2 fighters (bomber goes to Egypt) | 99% | 3 / 27 |
+| sz7 with the bomber too | 100% | 3 / 27 |
+| sz7: 1 sub, 2 fighters (other sub to sz10) | 94% | 5 / 25 |
+| sz10 destroyer + transport: 1 sub | 60% | 2 / 9 |
+| sz17 destroyer: battleship | 94% | 1 / 8 |
+| Egypt: Libya inf + tank, landing inf + art, fighter, **bomber** | 92% | 13 / 22 |
+| Egypt without the bomber | 65% | 16 / 19 |
+
+- **Bomber to Egypt** (65% -> 92%); sz7 does not need it. Egypt closes Suez, kills the UK fighter and is +2.
+- If a Soviet sub sits in sz7 (Robert did this), planes cannot hit it. Only our 2 subs can, so keep both on sz7.
+- With sz7 sunk the UK cannot land in France on UK1 (it could at 87% with that battleship and transport alive).
+- Buy for the east: tanks first on G1. No carrier, no Med fleet: the US alone sank it 99% by R4 in game 2.
+
+**J1: Pearl Harbor, corrected.** The sz44 submarine touches sz53. The 2026-12-17 study left it out.
+
+| Attack on sz53 | WIN | IPC lost us / them |
+|---|--:|--:|
+| Sub, cruiser, carrier, 2 fighters, bomber | 87% | 24 / 37 |
+| Same, carrier held back | 53% | 26 / 33 |
+| No sub (old study) | 66% | 30 / 36 |
+
+- What stays in sz53 is sunk by the US counter (BB, DD, 2 ftr, bomber) 95-100%. Whole exchange: we lose 39 ±9, they lose
+  43 ±13. Even trade, but the US has no carrier in the Pacific and needs about two rounds of income to threaten Tokyo.
+- Cost is unchanged: 2 fighters and the bomber are out of place for India (J2 90% -> 52%, J3 97% -> 80%).
+- **Decide on J1 from what the UK did on UK1, which Japan sees first.** India as in game 2 (3 inf, AA, 2 fighters):
+  skip Pearl, India J2. India reinforced so that J2 is under 70%: Pearl with the sub, India J3.
+
+**The US, both oceans.**
+- Pacific: the Tokyo table above (US lands 2 turns after it buys at Western US). Count US transports every US turn.
+  Never empty Tokyo. Fighters based in Caucasus are 2 turns from Tokyo, so Tokyo's defence is infantry.
+- Atlantic: infantry France or Berlin needs for 90% against the UK and then the US in a row (on top of AA and 2 tanks;
+  UK with 3 fighters, a bomber and a battleship shot, US with 2 fighters and a bomber):
+
+| UK lands | US lands | Infantry | IPC |
+|--:|--:|--:|--:|
+| 2 | 0 | 7 | 21 |
+| 4 | 0 | 9 | 27 |
+| 4 | 4 | 14 | 42 |
+| 8 | 4 | 17 | 51 |
+| 8 | 8 | 20 | 60 |
+
+- Units a transport fleet lands = 2 per transport. Count Allied transports in sz8, sz6, sz7, sz10, sz13 every round.
+- **Berlin gets that number before anything goes east. France does not**: hold it only while it costs under ~27 IPC,
+  then trade it (let a small force take it, retake from Germany). Every infantry in France is one not at Moscow.
+- In game 2 the first landings were R4 (Finland, Norway, 4 UK + 4 US units), so R1-R3 Germany needs only Berlin's
+  7 infantry at home.
+
+**Income targets** (from territory values, not simulated). Germany: Egypt +2, Karelia +2 by G2, Caucasus +4 by G4,
+Archangel and Trans-Jordan +2: about 51. Japan: Burma, three China territories, India 3, Persia, three Siberian
+territories: about 41. **Axis about 90 by R4 against Allies about 78.** Behind that at R4: say so on line one.
+
+**What each power must not do** (all from game 2): Germany buys ships; tanks sit in France; a stack waits in Caucasus
+(go on to Moscow or leave); Japan's fighters are split three ways; India slips past J3; Tokyo is emptied.

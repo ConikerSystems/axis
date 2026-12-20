@@ -1,6 +1,26 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-16: all three games are finished, none live; next game may be either side. (Last game `robert-axis-2`: Berlin fell R24; postmortem and war-check tools)_
+_Updated: 2026-12-20: Axis team plan, `tools/odds.js`, screenshot tiles and read check. No live game; Joe plays the Axis next._
+
+## 2026-12-20: Axis team plan, the odds command, screenshot reading
+
+**Where it stands:** no live game. Joe plays the **Axis** next against Robert (Allies later too). Tools and playbook are ready.
+
+**Done**
+- `tools/odds.js`: one row per battle: WIN/HOLD %, IPC lost each side ± spread, NET with a 10-90% range. Options side by
+  side (`a / b`), `--sea`, `--land`, `--bombard`, `--then` (enemy counters in a row), `--follow` (Germany then Japan on one
+  square), `--defend`, `--pos/--at` (other side from the board). Under a second. Now the answer format for every battle.
+- `tools/shot.js` (screenshot into 12 zoomed tiles) and `tools/readcheck.js` (a read against the last board: changes,
+  stacks to recount, an ASK list). Only the ASK list goes on a form.
+- `tools/studies/axis-team.js`: the opening study. Results in `aa-turn/LEARNINGS.md`, "Axis as one team"; summary in SKILL.md section 5.
+- Found: the sz44 sub reaches Pearl (87%, was 67%); game 2's Moscow was 7-11 infantry through R6 and Caucasus nearly empty.
+- Tests: `tests/odds.test.js`, `tests/readcheck.test.js`, both in the gate (twelve suites).
+
+**Next**
+- Start the game: `node tools/game.js new <id> --side axis --opponent Robert`. Round 1 answer uses the team table.
+- Joe to decide on J1 (after seeing UK1): Pearl with the sub, or India on J2.
+- Not simulated yet: a whole-game race (Moscow against the UK/US landings); the income targets are from territory values.
+- `shot.js` was tried on one old screenshot only. Check it on the first real one and adjust the grid if stacks are still small.
 
 ## 2026-12-14 — `robert-axis-2`: Berlin fell (Soviet R24), full postmortem
 

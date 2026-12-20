@@ -39,6 +39,11 @@ Check the ratio with `tools/trend.js`.
   bait that let Japan take India).
 - Will move units into an ally's territory to stiffen it (R10: 4 inf into US Manchuria).
 
+- **His opening (R1-R6), from the saved boards:** all-in on West Russia and Ukraine on R1, then Caucasus and Karelia
+  left nearly empty (Caucasus 1-4 infantry through R6) and everything in Moscow, which stayed at 7-11 infantry and
+  4-6 artillery until R6. He bought fighters and sent them to India. So early on Moscow is small and Caucasus is
+  open: count both every round and use the window (LEARNINGS, "Axis as one team").
+
 **UK** (income ~34, saves a bank: 42 at G16)
 - London → sz5 shuttle, 4 transports, ~8 land units a turn: Finland → Karelia → Baltic → Poland.
 - (Through R18) never attacked Berlin; France only by walk-in. Attacks a German stack only when it can bring an

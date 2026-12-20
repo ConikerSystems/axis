@@ -30,8 +30,16 @@ calls, then refine. He has already moved without waiting once when the analysis 
   Japan orange. A green unit on tan land = a US unit in a UK territory (Persia, game 2 J15: UK
   land, 1 US artillery). Read the icon's shape for the type and say the color-owner pair; don't
   take a type from conversation over the icon ("that infantry" was an artillery).
-- **Counting pieces (Joe, game 2 R18: "commit to memory ... to improve piece counting").** Zoom every crowded stack
-  first: screenshots are 2732x2048 shown at 2000x1500 (x1.366); crop with `ffmpeg -vf crop=w:h:x:y`. Then:
+- **Reading a screenshot: tiles, then the check** (Joe, 2026-12-20: "improve your ability to read screenshots").
+  1. `node tools/shot.js <screenshot>` cuts it into 12 overlapping tiles at double size. Read EVERY tile and write the
+     counts per territory and sea zone, with the owner's colour. `--at x,y,w,h --zoom 3` for one crowded stack
+     (image pixels: a 2732x2048 screenshot is shown at x1.366 smaller).
+  2. Save the position file, then `node tools/readcheck.js games/<id>/<new>.json`. It compares the read with the last
+     board: what changed, stacks to zoom again, and an **ASK list** (a stack that grew for a power that has not moved,
+     more units than he could buy, planes at sea with no deck, a fleet standing unchanged after its owner moved, a
+     War Report total that disagrees: put `"report": {"germany": 63}` in the file when Joe sends the report).
+  3. **Only the ASK list and the stacks that decide this turn's odds go on a form.** Everything else is not asked.
+  Then:
   - **Plane type from the silhouette**: fighter = short (US twin-boom "H"); bomber = long straight wings on a long
     fuselage (B-17). Misread at R18: UK 2 bombers in Moscow, US 2 bombers in Manchuria, both called fighters.
   - **No Korea**: the peninsula is Manchuria. **Edge icons** can belong to the neighbour (Kazakh inf at its north
@@ -153,20 +161,34 @@ Battle file: `{"battles":[{"attacker":"uk","target":"sz5","from":{"sz8":{"cruise
 Put several options in one file and compare them in one run. For a mid-battle question (after
 round 1), write a small position with only the survivors and simulate the rest.
 
-**The counts and the odds are the answer** (Joe, 2026-12-02: "The counts and odds of each
-attack or prep for a next round defense is key"). Every attack Joe could make, and every stack
-he is setting up to survive the enemy's next round, gets the unit counts on both sides and the
-simulated odds. A recommendation without them is incomplete.
+**`tools/odds.js` is the answer format for every battle** (Joe, 2026-12-20: "the odds needs to be a command that shows
+probability of win loss, and ipc win loss with a variance. be statistical and simple. hide the complexity"). It runs in
+under a second, needs no file, and prints one row per option:
 
-**Every battle shown to Joe gets the grid** (the analyzer prints it):
+```bash
+node tools/odds.js "6 inf 2 art 4 tank 3 ftr" "5 inf 1 art 1 aa 2 ftr" --ipc 4              # attack
+node tools/odds.js "3 inf 3 tank / 3 inf 3 tank 2 ftr" "4 inf 1 ftr"                          # options side by side
+node tools/odds.js "2 sub 2 ftr" "1 bb 1 trn" --sea                                          # sea
+node tools/odds.js "1 inf 1 tank 1 ftr" "3 inf" --land "1 inf 1 art" --bombard "1 bb"        # from transports
+node tools/odds.js "8 inf 2 art 4 ftr" "2 inf 1 art" --stay "12 tank 4 ftr" --then "27 inf 4 art 3 ftr"   # + the counter
+node tools/odds.js "10 inf 8 tank 5 ftr" "14 inf 4 art 3 ftr 2 aa" --follow "4 tank 4 ftr" --reinforce "2 ftr"  # Germany, then Japan
+node tools/odds.js "10 inf 3 art 5 ftr" "12 inf 2 tank 4 ftr" --defend --then "4 inf 4 ftr"   # we defend, enemies in a row
+node tools/odds.js "6 inf 4 tank 3 ftr" --pos games/<id>/<pos>.json --at caucasus --as germany   # other side from the board
+```
 
-| Side | Unit | # | Value | # × value | Hits to kill |
-|---|---|--:|--:|--:|--:|
+| WIN | IPC lost: us | them | NET (10–90%) | We usually keep |
+|--:|--:|--:|--:|---|
+| **87%** | 23 ±12 | 44 ±1 | **+25** (+12 to +36) | 2 art 4 tank 3 ftr |
 
-plus totals: **Strength X vs Y** (sum of attack values vs sum of defense values), X/6 vs Y/6
-expected hits per round, hit points each side, then **win %**, expected IPC lost each side, and
-the casualty order. Joe asked for this for every attack AND every defensive position
-("fighter attacks at 3, defends at 4 — so it is 3 vs 4").
+- **Show that table and nothing else for a battle**: no unit grid, no hits per round, no outcome lists. `--grid` adds
+  the unit values only when Joe asks for the arithmetic.
+- **When a move is made, by Joe or by Robert, post its row at once**, then one line on what it changes. Robert's attack on
+  us: `--defend` (HOLD, what we lose, what he loses).
+- Every attack on land we mean to keep gets `--then` with each enemy power that moves before our next turn, in order,
+  and `--stay` for what we move in. Read NET total, not the first NET.
+- `--ipc` is the territory's value. ± is one standard deviation; the range holds 8 battles in 10.
+- Counts come from the confirmed board. `battle.js` (2c) still finds the enemy's max counter from the board by itself;
+  use it when the counter's size is the question, and `odds.js` for everything else.
 
 If the iPad's own label ("UNLIKELY", "LIKELY") disagrees with the simulation, say so plainly
 and trust the simulation once the unit counts match the battle screen. The sz5 attack the iPad
@@ -227,7 +249,7 @@ both parties, and then probability of holding with IPC losses."
    - A transport and 2 infantry left the Pacific short when Japan grew its navy.
    - Subs placed in sz56 cannot hit sz60 next turn, because it is 3 moves away. Bombers from
      Western US can, then land on Iwo Jima at exactly 6 moves.
-3. **Combat**, each attack with its grid and odds, plus the counterattack it invites.
+3. **Combat**, each attack as an `odds.js` row with `--then` for the counterattack it invites.
 4. **Casualties.** Default order: cheapest attack value first (carrier 1, then destroyer 2,
    then cruiser/fighter 3, bomber 4), with these exceptions:
    - a plane that **cannot reach a landing spot** (fuel 1/4 with no carrier) dies anyway: take
@@ -304,11 +326,22 @@ they must win income early before the US arrives.
   while the US is still building up. Moscow falling turns off Russia's income; then London.
 - **Defend the capitals**: watch the US+UK shuck into France/Germany and US pressure on Tokyo.
   Every Axis turn checks Berlin's and Tokyo's defense against everything that can reach.
-- **Joe's preferred plan** (2026-12-17, under review): Japan takes India, then Caucasus through Persia with German help,
-  early; Germany faces the US front. Simulated: India at J2-J3 (East Indies factory on J1), Caucasus J5 with ~8 German
-  infantry already there; transports from Japan instead once a US fleet can shut sz36/sz37. Skip Pearl on J1 (67%, then sunk; costs India 2 fighters and the bomber). Manchuria ends J1 with
-  5 inf + fighter against the Soviet infantry. Tokyo keeps its 4 infantry and has 10 by the end of J2; count
-  US transports every US turn (table at the end of `LEARNINGS.md`). As the Allies: last long and win on production. Details and review: end of `LEARNINGS.md`.
+- **The team plan (2026-12-20; numbers and tables in `LEARNINGS.md`, "Axis as one team").** One target for both
+  powers: Caucasus, then Moscow.
+  - Germany takes Caucasus (G3 if the Moscow stack is game 2's size, G4 against a turtle) with infantry, artillery and
+    planes; tanks walk in after. **Japan flies 4+ fighters in the same round** (from FIC, Burma, sz35 or India). Without
+    them it does not hold; with them it holds 93-100%.
+  - Go when Germany's land units in Caucasus match the Soviet land units that can reach it. Check with `odds.js --defend`.
+  - Japan: sz35 on J1, India by J2-J3 (East Indies factory if J3), then 3 tanks a turn from India through Persia, and
+    single infantry into Siberia. Fighters based in Caucasus still reach India and back.
+  - Moscow: count it every round. At game 2's size (7-11 inf) go at once; a turtle is starved first (Soviet land outside
+    Moscow is 16 of 24 income). Germany attacks, then Japan attacks what is left: `odds.js --follow`.
+  - Germany buys no ships. G1: sz7 with 2 subs + 2 fighters (99%), bomber to Egypt (92%), tanks first.
+  - US: Berlin gets the in-a-row infantry number (Atlantic table) before anything goes east; France is traded, not
+    held, past ~27 IPC. Tokyo keeps its infantry; count US transports every US turn (Tokyo table).
+  - Pearl on J1 is 87% with the sz44 sub. Decide after UK1: India weak -> skip, India J2; India reinforced -> Pearl, India J3.
+  - Targets: Axis ~90 IPC by R4. Line one of every Axis turn: Caucasus date, Moscow count, Berlin and Tokyo numbers, income.
+- **As the Allies** (Joe, 2026-12-17): last long and win on production. Details: end of `LEARNINGS.md`.
 
 ## 6. Keep it improving
 
