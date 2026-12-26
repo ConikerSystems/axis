@@ -230,6 +230,20 @@ counters. **No narration of how pieces move between zones**: Joe knows the board
 numbers. Joe's words: "I need a simple set of metrics: probability of winning with IPC losses on
 both parties, and then probability of holding with IPC losses."
 
+## 2d. The counter-strike list: what can we destroy after his attack (Joe, 2026-12-26)
+
+Joe: *"if he attacks Manchuria and lands above Manchuria with his plane, I can take out his plane with my transport and
+landmen. So incorporate that as an option where I can inflict the maximum IPC losses to the opponent."*
+
+- **On an enemy turn**, for each attack he is likely to make: where do his planes LAND (fighter 4, bomber 6, less the
+  moves used), what stands guard there, and what of ours reaches it next turn (land, transports, planes, bombard)? Give
+  that strike as an `odds.js` row beside the threat. An attack that looks cheap for him may cost him the plane.
+- **On Joe's turn**, look for lightly guarded value first: planes with 0-2 infantry, lone transports and carriers, tanks
+  left in front after an attack. Rank the options by **NET IPC**, not by territory value, and show the top 2-3.
+- Take the counter into account (`--then`), and say what the strike delays (transports sent north are not in Burma).
+- A strike needs NET above zero AND a trade ratio better than their income / ours (section 1b). A small net gain that
+  slips India or a capital's defense is not worth it: say so.
+
 ## 3. Answer in this order (Joe's turn)
 
 1. **The move, one line**, with the odds.
