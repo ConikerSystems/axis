@@ -525,3 +525,10 @@ territories: about 41. **Axis about 90 by R4 against Allies about 78.** Behind t
 
 **What each power must not do** (all from game 2): Germany buys ships; tanks sit in France; a stack waits in Caucasus
 (go on to Moscow or leave); Japan's fighters are split three ways; India slips past J3; Tokyo is emptied.
+
+## robert-axis-3, round 1: the setup is not the printed one (2026-12-26)
+
+- After Soviet R1 (Joe confirmed the counts): **no German bomber, 1 sub in sz5 (not 2), a UK destroyer in sz7, India 5 inf (not 3).**
+  Whether the bomber was missing from the start or lost in Ukraine is not known. Read the first board, don't assume the standard setup.
+- **G1 tables above don't apply then.** No bomber: Egypt is 26%, and no German fighter can reach it and land (4 out from Germany,
+  Poland is 5). sz7 with the destroyer: 3 subs + 2 fighters 73%, **+ the sz5 cruiser 96%**.
