@@ -266,6 +266,11 @@ landmen. So incorporate that as an option where I can inflict the maximum IPC lo
    - A transport and 2 infantry left the Pacific short when Japan grew its navy.
    - Subs placed in sz56 cannot hit sz60 next turn, because it is 3 moves away. Bombers from
      Western US can, then land on Iwo Jima at exactly 6 moves.
+   **Artillery check on every offensive buy, both powers** (Joe, 2026-12-27: "do the cost-benefit analysis that all
+   the time"). Always run one option with artillery beside the tank and infantry options, at equal IPC, on the real
+   battle and at the round each unit can arrive. Buy artillery up to one per infantry in the attacking stack; count the
+   infantry that have no artillery yet. Tanks when the 2-space move wins a round; infantry when the stack must defend
+   first. Numbers: `LEARNINGS.md`, "Artillery, infantry or tanks".
 3. **Combat**, each attack as an `odds.js` row with `--then` for the counterattack it invites.
 4. **Casualties.** Default order: cheapest attack value first (carrier 1, then destroyer 2,
    then cruiser/fighter 3, bomber 4), with these exceptions:

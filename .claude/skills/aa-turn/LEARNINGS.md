@@ -532,3 +532,14 @@ territories: about 41. **Axis about 90 by R4 against Allies about 78.** Behind t
   Whether the bomber was missing from the start or lost in Ukraine is not known. Read the first board, don't assume the standard setup.
 - **G1 tables above don't apply then.** No bomber: Egypt is 26%, and no German fighter can reach it and land (4 out from Germany,
   Poland is 5). sz7 with the destroyer: 3 subs + 2 fighters 73%, **+ the sz5 cruiser 96%**.
+
+## Artillery, infantry or tanks (2026-12-27, Joe's question, `odds.js`)
+
+- One artillery beside an infantry that has none adds +3 attack for 4 IPC (0.75 per IPC). A tank adds 3 for 6 (0.5),
+  an infantry 1 for 3 (0.33). With no spare infantry an artillery adds only 2 for 4 (0.5).
+- 84 IPC attacking 18 inf 2 art: 12 inf 12 art 91% (45 / 60), 20 inf 6 art 88%, 14 inf 7 tank 63%, 28 inf 47%, 14 tank 15%.
+- 40 IPC added to 10 inf 3 art 10 tank 2 ftr against a stacked Caucasus (25 inf 1 art 5 ftr 2 AA): 8 inf 4 art 78%,
+  4 inf 7 art 78%, 10 art 73%, 13 inf 71%, 4 tank 4 art 59%, 6 tank 1 art 48%, 4 ftr 9%.
+- Defending, infantry wins: 24 IPC more in Ukraine against 13 inf 1 art 5 ftr held 86% as infantry, 63% as artillery, 42% as tanks.
+- Transports: 1 inf + 1 art attacks as hard as 1 inf + 1 tank (4) for 2 IPC less. India J5: 95% against 96%, 6 IPC saved.
+- Speed is what a tank buys: Berlin to Caucasus is 3 spaces, so foot units attack in the 3rd turn after placement, tanks in the 2nd.
