@@ -117,3 +117,6 @@ costs him N IPC vs our M, so he probably skips it."**
 | US R17 | strike on sz36 fleet 91-99% | bought 3 carriers, 4th moved in: defensive deck | defence first |
 | UK R20 | skips attacks that cost him more IPC (Poland 4%, 51 / 128) | hit Poland anyway: 9i 1a 4t 5F 2B into 20i 4a 7t, lost 99 for our 45, retreated 3F | he DOES make losing attacks next to Berlin; plan for the attack, not the skip |
 | Soviet R24 | Berlin: safe vs each power alone, 25-29% vs UK then Soviets, 5% vs all three | took Berlin | the in-a-row number is the real one; the turtle ends when he is far enough ahead |
+
+
+(Joe, 2026-12-27) Robert attacks only when he sees 70%+ odds. Rate his likely moves by that line; below it, treat the spot as safe from him.
