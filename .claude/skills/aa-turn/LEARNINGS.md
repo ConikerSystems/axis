@@ -643,7 +643,7 @@ About 1.5 IPC killed for each one lost up to J5, against the 1.2-1.3 needed.
    but only 29% if Japan lands 3 fighters and a bomber first.
 4. **The UK's turn is the window.** It is the only Allied turn between Germany's capture and Japan's planes. Keep 2 infantry and a tank in Persia or
    Trans-Jordan, with 4 fighters and a bomber in range: they retake Caucasus from 3 inf 1 art 3 tank **82%** (29 / 37). Planes alone cannot take it,
-   but they kill about 17 IPC, and then the Soviets win 58% even with Japan's planes there. **That reserve never goes to Kazakh.**
+   and fought to the end they lose about 49 IPC to kill 17. It opens the Soviet attack (58% even with Japan's planes there), so only do it when the Soviets follow. **That reserve never goes to Kazakh.**
 5. **Go after Japan's planes.** No planes, no Caucasus (98% falls to 47%). A US fleet near Tokyo from R3 pins them; US bombers in Moscow hit
    carriers left without fighters.
 6. **If India falls to a thin stack, retake it the same round** (2 art: 99%, 8 / 3), then rebuild 3 a turn.
