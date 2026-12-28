@@ -655,3 +655,14 @@ About 1.5 IPC killed for each one lost up to J5, against the 1.2-1.3 needed.
 - Where is the UK reserve (India + Persia + Trans-Jordan), and what would move it?
 - How many Japanese planes can end their turn in Caucasus?
 - For each attack: IPC us / them, then the counter in a row, then both added together. Under 70% or under the trade ratio we need: skip it.
+
+## Where the IPC goes: what is left behind (game 3, rounds 7-8, 2026-12-28)
+
+- Our own attacks lost 43 and killed about 74. Their attacks on what we left behind cost us 22 and them about 6. The leak is
+  the garrison, not the attack.
+- France was even over two rounds (about 43 / 42 in the west) while round 8's attacks elsewhere were 6 / 32. In round 8 it was
+  taken for 6 / 22, then the 4 infantry and 1 artillery left there died for about 6.
+- France held by 2 infantry and 2 artillery, attack plus the UK counter: 7 inf 1 art 3 fighters 25 / 22, 4 inf 1 art 3 fighters
+  16 / 17, both win over 99%. The smaller force also leaves 3 more men in Berlin.
+- Manchuria the same way: send 2-3 men and planes, not the whole stack.
+- An attack at 92% (India, round 7) still failed. Stopping after a bad first round held it to 16 / 6; it was retaken a round later for 3 / 20.

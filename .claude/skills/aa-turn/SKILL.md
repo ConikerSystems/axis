@@ -147,7 +147,15 @@ node tools/ledger.js <id> score                    # how good our odds and our r
    its job for the next two turns or move it. 24 tanks sat in Caucasus for six rounds.
 5. **Log every prediction** with `ledger.js add` when you give it and `ledger.js result` when the next
    screenshot shows the outcome: battles, and Robert's moves ("UK hits Poland 30%").
-6. Put the War Report's production in the position file as `"income": {"germany": 19, ...}`.
+6. **Scorecard: what each fight cost** (Joe, 2026-12-28: "reduce my losses and increase the opponent's losses and bake that
+   into the strategy"). When a fight's result is known, record it with its front and who attacked, and the land that changed
+   hands: `node tools/scorecard.js <id> add 8 uk west them "UK retakes France" 16/6 --land -6`. At the end of each round show
+   `scorecard.js <id> show` to Joe: by round, by front, by who attacked. `trend.js` only infers losses from income, so a factory
+   or saved money looks like a loss there. Judge a round on BOTH units (they lose per 1 we lose) and land (IPC a turn).
+7. **Count the whole trade, not just our attack.** For a territory they will retake, pick the size with the best NET TOTAL from
+   `odds.js --then "<their counter>"`, not the highest win %: the smallest force that still wins 95%+. Every extra man
+   who survives there is one more they kill. Planes do the work and fly home.
+8. Put the War Report's production in the position file as `"income": {"germany": 19, ...}`.
    Save one start-of-round board per round (`r<round>-germany.json` or `r<round>-g.json`), or the trend has holes.
 
 ## 2. Run the numbers
