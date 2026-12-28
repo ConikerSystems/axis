@@ -3,6 +3,7 @@
 Game 1 (`vs-brother`): Joe = Allies, Robert = Germany + Japan, last saved board round 20, finished: **Joe won as the Allies**.
 Game 2 (`robert-axis-2`): Joe = Axis, Robert = Allies, started 2026-12-03; Berlin fell R24 (2026-12-14): **Robert won as the Allies**. So the Allies have won both games. Add its lessons here,
 and say which game each lesson came from.
+Game 3 (`robert-axis-3`): Joe = Axis, started 2026-12-26, in progress; the Axis held Caucasus and India at the end of G6.
 
 Read this with `SKILL.md` before advising. It holds what one full game of screenshots, questions
 and corrections showed: the board, the timing, how Robert plays, how Joe plays, and the mistakes
@@ -543,3 +544,114 @@ territories: about 41. **Axis about 90 by R4 against Allies about 78.** Behind t
 - Defending, infantry wins: 24 IPC more in Ukraine against 13 inf 1 art 5 ftr held 86% as infantry, 63% as artillery, 42% as tanks.
 - Transports: 1 inf + 1 art attacks as hard as 1 inf + 1 tank (4) for 2 IPC less. India J5: 95% against 96%, 6 IPC saved.
 - Speed is what a tank buys: Berlin to Caucasus is 3 spaces, so foot units attack in the 3rd turn after placement, tanks in the 2nd.
+
+## Choke points: Caucasus and India, for either side (game 3, rounds 1-6, written 2026-12-28)
+
+Joe: *"we want to take one or the other or both and always maximize the IPC ... and to be able to protect the counter"*, and
+*"apply it to the allies ... learn how to counter this from occurring."* What-if numbers: `node tools/studies/choke-points.js`.
+**Status: game 3 is not won.** After G6 Allied units are 601 to 472 and income 93 to 75. The two gates are taken, not yet secured.
+
+### What they are worth (map values)
+
+| Area | IPC a turn | Note |
+|---|--:|---|
+| Caucasus 4 + India 3 | 7 | both have factories (4 and 3 units a turn, already at the front) |
+| Behind them: Burma, Persia, Trans-Jordan, Kazakh | 5 | taken by single units |
+| UK Africa (Egypt, South Africa 2 each; six others 1 each) | 10 | needs units walked or shipped there; not collected yet in game 3 |
+| East Indies 4 + Borneo 4 + Philippines 3 | 11 | Japan's bank; **more income than the two gates** |
+| Manchuria | 3 | |
+
+So the islands are secondary as battlefields, not as money. The gates decide where armies can go; the islands pay for them. Hold both.
+Every IPC taken from him counts twice in the income gap.
+
+### How it was won
+
+| Turn | What happened | IPC Axis / Allies |
+|---|---|--:|
+| G3 | 5 fighters sank the sz14 fleet, so the Med was quiet | 30 / 53 |
+| J3 | Japan took Kazakh from China: a third threat, for nothing | 0 / 3 |
+| UK4 | **UK spent its Persia, Trans-Jordan and India tanks on Kazakh**, not Caucasus | 13 / 3 |
+| J4 | Japan took Kazakh back | 3 / 16 |
+| G4 | Germany hit Caucasus with 7 tanks: **5 Soviet fighters died there** (their 2 AA guns had left) | 43 / 69 |
+| R5 | Soviets retook it from the 2 tanks left; no Japanese planes were there | ~12 / ~4 |
+| G5 | Second bite: Caucasus against 2 inf 1 art | 0 / 10 |
+| UK5 | **India's garrison walked out to kill 3 inf 2 art in Burma** | 17 / 7 |
+| J5 | India, now 4 inf 2 ftr AA, taken from the sea; all planes lived and landed in Caucasus | 12 / 37 |
+| R6 | Soviets did not attack Caucasus | 0 / 0 |
+| G6 | Persia, Baltic, Norway's bomber | small / ~24 |
+
+About 1.5 IPC killed for each one lost up to J5, against the 1.2-1.3 needed.
+
+**Four causes, in order of weight:**
+1. **Two gates, one reserve.** The UK's reserve sits between them (India, Persia, Trans-Jordan). It could answer one threat and answered a bait.
+2. **Baits worth less than the gate behind them.** Kazakh (2 IPC) and Burma (5 units) pulled the defenders out.
+3. **Japan's planes do both jobs.** Hit India, land in Caucasus (2 moves). They defend at 4, and no Axis land unit had to walk there.
+4. **Two bites.** The first attack kills the fighters, the second takes the ground cheaply.
+
+### AXIS: how to do it again, cheaper
+
+1. **Threaten both gates every turn from R3.** Take whichever the reserve leaves. Never announce one by stacking only there.
+2. **Take a gate only when the holder arrives before the counter.** Order: Germany, UK, Japan, US, Soviets. After a German capture
+   only the UK moves before Japan's planes land. Caucasus against the Soviets:
+
+| Left in Caucasus | HOLD | IPC Axis / Allies |
+|---|--:|--:|
+| 2 tanks (R5, what we did) | <1% | 12 / 4 |
+| 2 tanks + Japan's 3 ftr and bomber | 87% | 30 / 25 |
+| 3 inf 1 art 3 tank | 47% | 24 / 26 |
+| 3 inf 1 art 3 tank + 2 Japanese ftr and bomber (R6, what we did) | 98% | 19 / 35 |
+
+   **Our main mistake: on J4 the planes did not land in Caucasus.** That cost the 2 tanks and a full round.
+3. **Tanks do not lead.** G4 traded 43 for 69, a good trade only because of 5 fighters. Against 5 inf 1 art without them, 7 / 19 and 100%.
+   Infantry and artillery first, tanks walk in, unless the target holds 30+ IPC of planes.
+4. **Count AA and infantry right before attacking.** 2 more infantry or 2 AA guns turn G4 from 68% to 32-35%. Under 70%, wait.
+5. **India needs a holder too.** 2 artillery hold <1% against Burma's 3 inf 2 art; 4 inf 2 art 78%; 6 inf 2 art 97%. So kill Burma's stack first,
+   or treat India as a trade and keep the planes in range to retake it. It still pays: the UK cannot build there while it is ours at the start of its turn.
+6. **Feed it from Japan by transport** (Joe's rule), carrier and 2 fighters with the transports. Tokyo keeps the infantry number.
+7. **A bait must be cheap, and cost him more than us or move his reserve.** Burma cost us 17 for 7 and won India (12 / 37): worth it. As a plain battle it was not.
+8. **After both fall:** Persia joins them, then cut Kazakh and West Russia, then Africa with 1-2 units. Don't sit (game 2, R12-R17).
+
+### ALLIES: how to stop it
+
+**The rule: the Axis needs both gates threatened and Japan's planes free. Break either one.**
+
+1. **India never walks out.** Japan's sea force at J5 (4 inf 2 art, 3 ftr, bomber) against India:
+
+| India holds | Japan wins | IPC Axis / Allies |
+|---|--:|--:|
+| 4 inf, AA, 2 ftr (after the walk to Burma) | 88% | 27 / 35 |
+| 7 inf, AA, 2 ftr (UK also buys 3 there) | 39% | 51 / 32 |
+| 6 inf 2 art, AA, 2 ftr (UK stays home) | 22% | 57 / 30 |
+| 4 inf, AA, 5 ftr (3 US or Soviet ftr land) | 17% | 59 / 35 |
+| 9 inf 2 art, AA, 2 ftr (stays home and buys 3) | 2% | 62 / 21 |
+
+   If Japan also has 3 inf 2 art in Burma and 2 battleships, even the last row is 69%. So **buy 3 infantry in India every turn from UK1**, and hit
+   Burma only with what can be spared above the number India needs, or when it kills the stack and India still holds.
+2. **One destroyer in sz36** (8 IPC). The transports' only 2-move route from sz61 to sz35 goes through it; any other is 4. A blocker costs Japan that turn's landing.
+   Place it from India into sz35 a turn ahead. It usually dies.
+3. **Caucasus: infantry and AA guns, or nothing. Never fighters with thin infantry.**
+
+| Caucasus holds | Germany (3 inf 1 art 7 tank 2 ftr) wins | IPC Axis / Allies |
+|---|--:|--:|
+| 5 inf 1 art 5 ftr (what he had) | 68% | 53 / 61 |
+| same + the 2 AA guns | 35% | 66 / 55 |
+| same + 2 inf | 32% | 67 / 50 |
+| same + 4 inf | 9% | 73 / 37 |
+| 1 inf (everything else in Moscow) | 100% | 1 / 3 |
+
+   The last row is a real choice: Moscow's 7 inf 3 art 6 ftr then retake it from 3 inf 1 art 7 tanks **96%** (54 / 33 in our favour),
+   but only 29% if Japan lands 3 fighters and a bomber first.
+4. **The UK's turn is the window.** It is the only Allied turn between Germany's capture and Japan's planes. Keep 2 infantry and a tank in Persia or
+   Trans-Jordan, with 4 fighters and a bomber in range: they retake Caucasus from 3 inf 1 art 3 tank **82%** (29 / 37). Planes alone cannot take it,
+   but they kill about 17 IPC, and then the Soviets win 58% even with Japan's planes there. **That reserve never goes to Kazakh.**
+5. **Go after Japan's planes.** No planes, no Caucasus (98% falls to 47%). A US fleet near Tokyo from R3 pins them; US bombers in Moscow hit
+   carriers left without fighters.
+6. **If India falls to a thin stack, retake it the same round** (2 art: 99%, 8 / 3), then rebuild 3 a turn.
+7. **Buy order while both gates are threatened:** India 3 inf, Persia reserve, then London. The US pays for the Pacific pin, Russia for infantry.
+
+### Questions for every turn (either side)
+
+- Which gate is weaker right now, and who can reach it before its holder arrives?
+- Where is the UK reserve (India + Persia + Trans-Jordan), and what would move it?
+- How many Japanese planes can end their turn in Caucasus?
+- For each attack: IPC us / them, then the counter in a row, then both added together. Under 70% or under the trade ratio we need: skip it.

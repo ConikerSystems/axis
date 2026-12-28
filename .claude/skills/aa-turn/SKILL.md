@@ -363,6 +363,10 @@ they must win income early before the US arrives.
     held, past ~27 IPC. Tokyo keeps its infantry; count US transports every US turn (Tokyo table).
   - Pearl on J1 is 87% with the sz44 sub. Decide after UK1: India weak -> skip, India J2; India reinforced -> Pearl, India J3.
   - Targets: Axis ~90 IPC by R4. Line one of every Axis turn: Caucasus date, Moscow count, Berlin and Tokyo numbers, income.
+- **The two gates, either side (game 3, 2026-12-28; `LEARNINGS.md`, "Choke points"; `tools/studies/choke-points.js`).** Every turn answer its
+  four questions. Axis: threaten Caucasus and India together, take the one the UK reserve leaves, and land Japan's planes in Caucasus the same
+  round. Allies: India stays home and buys 3 infantry a turn; AA and infantry in Caucasus, never fighters with thin cover; the Persia and
+  Trans-Jordan reserve is kept for retaking Caucasus on the UK's turn; one destroyer in sz36 blocks Japan's transports.
 - **As the Allies** (Joe, 2026-12-17): last long and win on production. Details: end of `LEARNINGS.md`.
 
 ## 6. Keep it improving

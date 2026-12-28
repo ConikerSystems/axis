@@ -120,3 +120,7 @@ costs him N IPC vs our M, so he probably skips it."**
 
 
 (Joe, 2026-12-27) Robert attacks only when he sees 70%+ odds. Rate his likely moves by that line; below it, treat the spot as safe from him.
+
+(Game 3, R1-R6, 2026-12-28) Three habits that opened Caucasus and India: he sends the UK reserve at the nearest cheap stack (Kazakh UK4, Burma UK5)
+even when a gate is behind it; he parks fighters in the threatened square (5 in Caucasus, lost G4) after moving the AA guns to Moscow; the Soviets
+wait in Moscow and retake only thin captures (R5 yes, R6 no against 98%). Expect him to fix the first one once he sees it.

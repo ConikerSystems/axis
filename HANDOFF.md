@@ -1,6 +1,16 @@
 # HANDOFF — Axis 1942
 
-_Updated: 2026-12-20: Axis team plan, `tools/odds.js`, screenshot tiles and read check. No live game; Joe plays the Axis next._
+_Updated: 2026-12-28: live game `robert-axis-3` (Joe = Axis), round 6, UK turn. Choke-point playbook for both sides added._
+
+## 2026-12-28: `robert-axis-3` live, choke-point playbook
+
+**Where it stands:** round 6, UK's purchase. Germany holds Caucasus and Persia, Japan holds India (2 artillery, likely to be retaken).
+Last board: `games/robert-axis-3/r6-uk.json` (local). Predictions are in the game's ledger.
+
+**Done:** `aa-turn/LEARNINGS.md` "Choke points" (how both gates fell, the Axis plan, the Allied counter), numbers from
+`tools/studies/choke-points.js`; summary in SKILL.md section 5; Robert's new habits in ROBERT.md.
+
+**Next:** Japan 6: retake or fill India, 4 infantry and 4 subs at Tokyo, carrier fighters to Caucasus, sz35 ships home.
 
 ## 2026-12-20: Axis team plan, the odds command, screenshot reading
 
