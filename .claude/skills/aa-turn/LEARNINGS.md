@@ -672,8 +672,9 @@ About 1.5 IPC killed for each one lost up to J5, against the 1.2-1.3 needed.
 Joe, from football and business school: everyone can move the ball between the 20s; games are won inside the 20, by inches.
 Here the inches are the 1-IPC lands around Africa and Asia, and the two gates, Caucasus and India.
 
-- **What was missed:** two German tanks sat in Africa for rounds beside empty UK land. At G13 our board file showed South
-  Africa (2), Rhodesia (1), Italian East Africa (1) and French West Africa (1) empty. Two tanks can take 4 IPC in one turn: a swing of 8.
+- **What was missed:** two German tanks stood in Africa beside empty UK land. The real G13 board: Italian East Africa (1) and French
+  West Africa (1) empty. (I first said South Africa and Rhodesia too. Both were already German: the board file was out of date.
+  **Check who OWNS an off-screen land, not only who stands there, before calling it an edge.**)
 - **Why:** the turn checks ranked fights by size, so an empty 1-IPC land never reached the top. `tools/edges.js` lists them every turn.
 - **Axis:** take the gates, then spread single units outward from them. **Allies:** hold the gates, and keep one infantry in
   each small land the Axis could drive through.
@@ -687,4 +688,6 @@ Here the inches are the 1-IPC lands around Africa and Asia, and the two gates, C
   (5 moves) and can only land in French West Africa, where the Sudan tank hits it. Without cover the raid costs us about 5 and
   the UK 7; with cover about 6 and 11. The aim is that he never sends it.
 - **My miss:** I called both tanks idle and planned to move them without asking what they were guarding.
-- Insurance can end. In South Africa and Rhodesia both tanks are 6 moves from London, so the bomber could hit them but never land.
+- **Take the edge and keep the insurance:** a tank can drive into an empty enemy land and back to where it started. Sudan -> Italian
+  East Africa -> Sudan, French Equatorial Africa -> French West Africa -> back: +2 IPC and both tanks still cover each other.
+  French West Africa was also the bomber's only landing place, so taking it ends the raid.
