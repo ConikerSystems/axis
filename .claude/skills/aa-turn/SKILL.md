@@ -158,6 +158,33 @@ node tools/ledger.js <id> score                    # how good our odds and our r
 8. Put the War Report's production in the position file as `"income": {"germany": 19, ...}`.
    Save one start-of-round board per round (`r<round>-germany.json` or `r<round>-g.json`), or the trend has holes.
 
+## 1c. Inside the 20: the edges (Joe, 2026-12-29)
+
+Joe: *"the game is played inside the 20 ... The game is on the edges ... it's a game of inches ... the edges is the one points
+around Africa in Asia."* The basics are the 80% both players already know. The game is won in the last 20%.
+
+**The 80% is done silently.** Basic defense, IPC won and lost, counterattacks, capitals, legal landings: run them every turn,
+show the numbers an attack needs, and speak up only when something is wrong or changes the move. Don't teach it back to him.
+
+**The 20% is the answer.** Every turn, both sides' powers, run:
+
+```bash
+node tools/edges.js games/<id>/<pos>.json        # TAKE, LEAK, and who holds the two gates
+```
+
+1. **One IPC is worth two.** Taking a 1-IPC land moves the gap by 2 every round it stays ours. An infantry (3 IPC) sent to
+   hold one has paid for itself in the gap after two rounds.
+2. **Free land first**: empty, nobody can take it back. A tank that drives through two empty lands takes both. Then lands he must
+   spend a real unit to retake. Then trades of 1 infantry. Size any fight with `odds.js`.
+3. **Plug the leaks** that one infantry or a lone tank could walk into, if the plug costs less than the leak. Don't plug all.
+4. **Never pay for an edge from the middle.** No edge takes a unit that drops Caucasus, Berlin or Tokyo under Joe's floor.
+5. **Know which side we are.** Caucasus and India are the gates. **Axis: take them, then hold them. Allies: hold them, and
+   take them back at once if lost.** Axis takes Africa and Asia's small lands to close the income gap. Allies deny them: one
+   infantry in each empty land costs the Axis a turn and a unit.
+6. **End with the edge line:** income before and after, us and him, e.g. "edges this turn: us +4, him -4".
+
+The tool shows reach, not odds, and trusts the board file: confirm "empty" lands that are off the screenshots.
+
 ## 2. Run the numbers
 
 ```bash

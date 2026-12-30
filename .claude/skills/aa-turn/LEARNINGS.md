@@ -666,3 +666,14 @@ About 1.5 IPC killed for each one lost up to J5, against the 1.2-1.3 needed.
   16 / 17, both win over 99%. The smaller force also leaves 3 more men in Berlin.
 - Manchuria the same way: send 2-3 men and planes, not the whole stack.
 - An attack at 92% (India, round 7) still failed. Stopping after a bad first round held it to 16 / 6; it was retaken a round later for 3 / 20.
+
+## Inside the 20: the edges (Joe, 2026-12-29, game 3 round 13)
+
+Joe, from football and business school: everyone can move the ball between the 20s; games are won inside the 20, by inches.
+Here the inches are the 1-IPC lands around Africa and Asia, and the two gates, Caucasus and India.
+
+- **What was missed:** two German tanks sat in Africa for rounds beside empty UK land. At G13 our board file showed South
+  Africa (2), Rhodesia (1), Italian East Africa (1) and French West Africa (1) empty. Two tanks can take 4 IPC in one turn: a swing of 8.
+- **Why:** the turn checks ranked fights by size, so an empty 1-IPC land never reached the top. `tools/edges.js` lists them every turn.
+- **Axis:** take the gates, then spread single units outward from them. **Allies:** hold the gates, and keep one infantry in
+  each small land the Axis could drive through.
