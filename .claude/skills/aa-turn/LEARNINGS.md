@@ -691,3 +691,13 @@ Here the inches are the 1-IPC lands around Africa and Asia, and the two gates, C
 - **Take the edge and keep the insurance:** a tank can drive into an empty enemy land and back to where it started. Sudan -> Italian
   East Africa -> Sudan, French Equatorial Africa -> French West Africa -> back: +2 IPC and both tanks still cover each other.
   French West Africa was also the bomber's only landing place, so taking it ends the raid.
+
+## Retreating in the app (from the app's own Help, 2026-12-30, game 3 round 15)
+
+- **A land attack can retreat, infantry and artillery included**, after any round, all together, to a territory next to the battle that
+  units came from. Checked in play: 14 infantry and 7 artillery came back from France to Berlin. Troops landed from ships cannot.
+- **Planes do not go back with the retreat.** They leave the battle but stay over it until the noncombat move, and each must be
+  flown home then with the movement it has left. Always remind Joe before he ends noncombat.
+- **Say the stop point before the battle, not after the bad round.** France was 80%, the AA gun took a fighter and round 1 went
+  4 hits to 10: retreating cost 40 / 12 and kept Berlin at 100%; fighting to the end lost Berlin 45% of the time we did not win.
+- **A factory builds only for the power that owned the land when its turn began.** Taking a land stops him building there next turn.
