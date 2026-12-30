@@ -310,7 +310,9 @@ landmen. So incorporate that as an option where I can inflict the maximum IPC lo
    infantry that have no artillery yet. Tanks when the 2-space move wins a round; infantry when the stack must defend
    first. Numbers: `LEARNINGS.md`, "Artillery, infantry or tanks".
 3. **Combat**, each attack as an `odds.js` row with `--then` for the counterattack it invites.
-4. **Casualties.** Default order: cheapest attack value first (carrier 1, then destroyer 2,
+4. **Casualties.** When Joe DEFENDS, the app follows his defense profile and he cannot choose: before he ends a turn that
+   leaves a fleet in reach, run `node tools/profile.js "<their attack>" "<his fleet>"` and tell him any setting to change
+   ([DEFENSE_PROFILE.md](DEFENSE_PROFILE.md) has every switch). When he ATTACKS, default order: cheapest attack value first (carrier 1, then destroyer 2,
    then cruiser/fighter 3, bomber 4), with these exceptions:
    - a plane that **cannot reach a landing spot** (fuel 1/4 with no carrier) dies anyway: take
      it first;

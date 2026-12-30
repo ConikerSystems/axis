@@ -52,14 +52,14 @@ function battle(attack, defense, prof, rng) {
     const aDD = A.n.destroyer > 0, dDD = D.n.destroyer > 0;
     const hit = (s, foe, h, by, ownDD) => remove(s, h, by === "sub" ? (t) => !air(t) : by === "air" && !ownDD ? (t) => !isSub(t) : () => true, foe.n.submarine > 0);
     // Subs shoot first unless the other side has a destroyer.
-    const aSub = firepower(A, ATK, isSub, rng), dSub = firepower(D, DEF, isSub, rng);
-    if (!dDD) hit(D, A, aSub, "sub");
-    if (!aDD) hit(A, D, dSub, "sub");
+    const aFirst = dDD ? 0 : firepower(A, ATK, isSub, rng), dFirst = aDD ? 0 : firepower(D, DEF, isSub, rng);
+    hit(D, A, aFirst, "sub"); hit(A, D, dFirst, "sub");
+    const aSub = dDD ? firepower(A, ATK, isSub, rng) : 0, dSub = aDD ? firepower(D, DEF, isSub, rng) : 0;
     // A side hit by a first strike fires with what is left; otherwise both fire at full strength.
     const aAir = firepower(A, ATK, air, rng), aShip = firepower(A, ATK, ship, rng);
     const dAir = firepower(D, DEF, air, rng), dShip = firepower(D, DEF, ship, rng);
-    if (dDD) hit(D, A, aSub, "sub");
-    if (aDD) hit(A, D, dSub, "sub");
+    hit(D, A, aSub, "sub");
+    hit(A, D, dSub, "sub");
     hit(D, A, aAir, "air", aDD); hit(D, A, aShip, "ship");
     hit(A, D, dAir, "air", dDD); hit(A, D, dShip, "ship");
   }

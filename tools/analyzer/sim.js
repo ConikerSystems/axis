@@ -14,7 +14,7 @@ const { Battle } = require("../../static/js/combat.js");
 
 // Order of loss. Attacker: keep punch. Defender: keep defense (bombers defend at 1, so they go early).
 const OOL_ATTACK = ["aaa", "infantry", "artillery", "tank", "submarine", "destroyer", "carrier", "cruiser", "fighter", "bomber", "battleship", "transport"];
-const OOL_DEFEND = ["aaa", "infantry", "artillery", "bomber", "tank", "submarine", "destroyer", "carrier", "cruiser", "fighter", "battleship", "transport"];
+const OOL_DEFEND = ["aaa", "infantry", "artillery", "bomber", "tank", "submarine", "destroyer", "fighter", "carrier", "cruiser", "battleship", "transport"];
 
 const cost = (t) => UNITS[t].cost;
 const tuv = (units) => units.reduce((s, u) => s + (UNITS[u.type].facility ? 0 : cost(u.type)), 0);
