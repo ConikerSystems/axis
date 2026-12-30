@@ -181,7 +181,10 @@ node tools/edges.js games/<id>/<pos>.json        # TAKE, LEAK, and who holds the
 5. **Know which side we are.** Caucasus and India are the gates. **Axis: take them, then hold them. Allies: hold them, and
    take them back at once if lost.** Axis takes Africa and Asia's small lands to close the income gap. Allies deny them: one
    infantry in each empty land costs the Axis a turn and a unit.
-6. **End with the edge line:** income before and after, us and him, e.g. "edges this turn: us +4, him -4".
+6. **Before calling a unit idle, ask what it insures** (Joe, 2026-12-30). A unit standing near another may be there to hit back at
+   whoever takes the first. Say what the cover is worth (his loss with it and without it) and whether the move still needs it.
+   A small enemy stack beside a gate may be bait: show what taking it does to the gate's hold.
+7. **End with the edge line:** income before and after, us and him, e.g. "edges this turn: us +4, him -4".
 
 The tool shows reach, not odds, and trusts the board file: confirm "empty" lands that are off the screenshots.
 

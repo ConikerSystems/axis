@@ -677,3 +677,14 @@ Here the inches are the 1-IPC lands around Africa and Asia, and the two gates, C
 - **Why:** the turn checks ranked fights by size, so an empty 1-IPC land never reached the top. `tools/edges.js` lists them every turn.
 - **Axis:** take the gates, then spread single units outward from them. **Allies:** hold the gates, and keep one infantry in
   each small land the Axis could drive through.
+
+## Bait and insurance (Joe, 2026-12-30, game 3 round 13)
+
+- **Bait.** Robert put 2 infantry and 1 artillery in Kazakh. Joe's read: he can't take Caucasus or Moscow's way out, so he wants our
+  tanks to bleed. The numbers agree. Taking Kazakh with 5 inf 2 tanks wins >99% (5 / 10), but Caucasus then holds only 58%; leaving it
+  alone and placing 4 infantry in Caucasus holds 95%. **Price a small stack beside a gate by what it does to the gate, not by its own row.**
+- **Insurance.** Joe kept a second tank in Sudan to cover the one in French Equatorial Africa. The London bomber reaches that tank
+  (5 moves) and can only land in French West Africa, where the Sudan tank hits it. Without cover the raid costs us about 5 and
+  the UK 7; with cover about 6 and 11. The aim is that he never sends it.
+- **My miss:** I called both tanks idle and planned to move them without asking what they were guarding.
+- Insurance can end. In South Africa and Rhodesia both tanks are 6 moves from London, so the bomber could hit them but never land.
