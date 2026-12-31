@@ -254,6 +254,21 @@ banks and any stack that changed, then hand the search to the `aa-forecast` suba
 alternative buys and moves for Joe's side and reports the plan that keeps the most floors).
 Put its result into the turn answer: which front the money goes to, and what it costs later.
 
+## 2a. Strategy search: ideas and idle units (Joe, 2026-12-30)
+
+Joe: *"come up with potential strategies like this and be able to optimize assets to create higher economic benefit and or
+better IPC grabs."* **Run it at the start of every turn of Joe's, on the confirmed board:**
+
+```bash
+node tools/strategy.js games/<id>/<pos>.json --rounds 4 --ideas 5     # --keep "alaska" · --free "sz64"
+```
+
+It tries every spare stack and transport over the next rounds and prints the best combined plan (odds, IPC, income added),
+other ideas, and **units with no job**. Joe's priorities live in `games/<id>/strategy.json` (weights, planes reserved);
+update it when he changes them. It prices land and IPC only, so check by hand what it cannot see: enemy stacks moving,
+planes needed on defense in Berlin and Caucasus, traps (let him walk in, then hit him), and one campaign feeding another.
+Give Joe the plan after that check, never the raw output.
+
 ## 2c. Battle cards — the format for every combat option (Joe, 2026-12-08)
 
 `node tools/battle.js games/<id>/<pos>.json cards.json` gives one row per option: **WIN %, IPC
