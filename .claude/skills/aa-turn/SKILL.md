@@ -157,6 +157,13 @@ node tools/ledger.js <id> score                    # how good our odds and our r
    who survives there is one more they kill. Planes do the work and fly home.
 8. Put the War Report's production in the position file as `"income": {"germany": 19, ...}`.
    Save one start-of-round board per round (`r<round>-germany.json` or `r<round>-g.json`), or the trend has holes.
+9. **Progress summary at the start of every Germany turn** (Joe, 2026-12-31: "I can evaluate how I'm doing every turn").
+   He sends the War Report with the board. Save it in the board file as `"war_report": {"production", "attack", "ipc",
+   "territories"}` (each by power), save one board per power's turn, and put what was placed since the previous board in
+   `"bought": {"germany": {"inf": 9, "art": 2}}`. Then run `node tools/stats.js <id> --from <round-5>`. Its last lines check
+   our count: attack power in the War Report is the sum of every piece's attack value, so a difference means a misread or
+   missed piece. Find it before giving odds on that power. Show Joe the Us / Them rows, bought and lost, and the
+   production by region: the small lands (Africa, Siberia, Asia) pay for the big ones.
 
 ## 1c. Inside the 20: the edges (Joe, 2026-12-29)
 

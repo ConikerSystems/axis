@@ -105,6 +105,9 @@ Built after game 2, where every single-power threat on Berlin read "100% hold" u
 - `node tools/trend.js <game> [--from N]`: unit value, income, implied losses and the trade ratio needed to
   break even, from the saved start-of-round boards. An optional `"income"` object in a position file overrides
   the income worked out from territories.
+- `node tools/stats.js <game> [--from N]`: progress. Pieces, value, production, cash, attack and defense per power against the
+  start of the round; bought and lost by piece; production by region round by round; lands won and lost; and a check of
+  our count against the War Report. Reads the saved boards, no database. Tests: `node tests/stats.test.js`.
 - `node tools/ledger.js <game> add|result|score`: what we predicted, what happened, how good the odds were.
   Stored in `games/<game>/ledger.json` (local).
 

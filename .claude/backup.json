@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "label": "Axis 1942",
+  "notes": "games/ holds Joe's live-game records (board positions, prediction ledger, scorecard, notes). It is gitignored on purpose, so before 2026-12-31 it was in no backup. Code is on GitHub. No database.",
+  "include": [
+    "games/"
+  ],
+  "interval_hours": 24
+}
