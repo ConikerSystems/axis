@@ -701,3 +701,15 @@ Here the inches are the 1-IPC lands around Africa and Asia, and the two gates, C
 - **Say the stop point before the battle, not after the bad round.** France was 80%, the AA gun took a fighter and round 1 went
   4 hits to 10: retreating cost 40 / 12 and kept Berlin at 100%; fighting to the end lost Berlin 45% of the time we did not win.
 - **A factory builds only for the power that owned the land when its turn began.** Taking a land stops him building there next turn.
+
+## Halfway check, game 3 round 16 (2026-12-30)
+
+Joe: *"Remember the last game we lost to Robert, he played the long game and won on economics and I played defense and didn't get
+territories to hold. Be sure we are improving here."*
+
+- **Same income as the lost game at the same round: 69 / 99.** Unit gap is wider (188 behind, against 55). Trades are better:
+  1.4 of his per 1 of ours, which is only break-even at his income.
+- In the lost game income then fell 64, 53, 48, 38, 35 from R19 to R23. That slide is the thing to prevent.
+- **Every Joe turn: show income us / them against the game's targets** (`games/<id>/strategy.json`, `income_targets`), and split new
+  land into **holds** (nobody can take it back next turn) and **trades** (one round of income). A turn that adds no held land must say so.
+- Empty transports are not part of the fleet's strength: warships stay together, transports can go take land.
